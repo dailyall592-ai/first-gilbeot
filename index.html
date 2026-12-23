@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>첫길벗 · 첫 등교 도우미</title>
-<meta name="claude:search" content="신입생이 강의실을 찾도록 돕는 첫 등교 도우미 시연 화면. 왼쪽은 스마트폰 모양의 시민 앱, 오른쪽은 점수 근거를 보여주는 분석 상황판이며 막대를 밀어 상황을 바꿔 볼 수 있다. 캠퍼스 지도와 수업 정보는 가상이다.">
+<meta name="claude:search" content="신입생이 강의실을 찾도록 돕는 첫 등교 도우미 시연 화면. 왼쪽은 스마트폰 모양의 시민 앱, 오른쪽은 점수 근거, 지도, 층 도면, 캠퍼스 상황을 보여주는 분석 상황판이다. 건물과 수업 정보는 가상이다.">
+<!-- 무료 지도 라이브러리(Leaflet). 인증 열쇠가 필요 없고, 불러오지 못하면 내장 약도를 보여줍니다. -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{
   --bg:#eef1f7; --card:#fff; --ink:#141a2a; --sub:#667089; --line:#e4e8f1;
@@ -21,6 +23,7 @@ body[data-level="red"]{--lv:var(--red);--lv-soft:var(--red-soft)}
 body{background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.45;word-break:keep-all}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible,input:focus-visible{outline:3px solid #9aa8ff;outline-offset:2px}
+[hidden]{display:none!important}
 
 header{height:60px;display:flex;align-items:center;gap:12px;padding:0 24px;background:var(--card);border-bottom:1px solid var(--line)}
 .logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#5b73ff,#2a3fc4);color:#fff;display:grid;place-items:center;font-size:18px}
@@ -29,7 +32,7 @@ header span.tag{color:var(--sub);font-size:14px}
 .demo-badge{margin-left:auto;font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:5px 11px;border-radius:99px;white-space:nowrap}
 
 .tabs{display:none}
-main{display:grid;grid-template-columns:38fr 62fr;height:calc(100vh - 60px);min-height:660px}
+main{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);height:calc(100vh - 60px);min-height:660px}
 
 /* ───── 시민 앱 ───── */
 .citizen{display:flex;align-items:center;justify-content:center;padding:14px;min-height:0}
@@ -57,7 +60,7 @@ main{display:grid;grid-template-columns:38fr 62fr;height:calc(100vh - 60px);min-
 .say h3{color:var(--lv);font-weight:800}
 .say p{font-size:17px;font-weight:700;letter-spacing:-.3px}
 .say small{display:block;margin-top:6px;font-size:13px;color:var(--sub)}
-.map{width:100%;display:block;border-radius:13px}
+.map{width:100%;height:auto;aspect-ratio:580/430;display:block;border-radius:13px}
 .btn{display:block;width:100%;padding:13px;border-radius:14px;font-weight:800;font-size:15px;text-align:center}
 .btn.primary{background:var(--brand);color:#fff;margin-top:11px}
 .btn.soft{background:var(--brand-soft);color:var(--brand)}
@@ -75,18 +78,74 @@ main{display:grid;grid-template-columns:38fr 62fr;height:calc(100vh - 60px);min-
 .toast{position:absolute;left:16px;right:16px;bottom:78px;background:#141a2a;color:#fff;font-size:13px;padding:12px 15px;border-radius:14px;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
 .toast.show{opacity:1;transform:none}
 
+.hello{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.badge{flex:none;font-size:15px;font-weight:800;padding:7px 14px;border-radius:99px;background:var(--lv);color:#fff;transition:background .25s}
+.actions{list-style:none;margin-top:10px;counter-reset:a}
+.actions li{counter-increment:a;display:flex;gap:9px;align-items:flex-start;background:#fff;border-radius:12px;padding:9px 11px;font-size:13.5px;font-weight:700}
+.actions li+li{margin-top:6px}
+.actions li::before{content:counter(a);flex:none;width:20px;height:20px;border-radius:50%;background:var(--lv);color:#fff;font-size:12px;display:grid;place-items:center}
+
+/* 음성 안내 버튼 */
+.voice{margin-top:10px;background:var(--ink);color:#fff}
+.voice.playing{background:#fff;color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.voice:disabled{opacity:.5;cursor:default}
+
+/* 현장 사진 확인 */
+.pick{display:block;cursor:pointer}
+.pick:focus-within{outline:3px solid #9aa8ff;outline-offset:2px}
+.pick input{position:absolute;width:1px;height:1px;opacity:0}
+.preview{position:relative;margin-top:10px;border-radius:14px;overflow:hidden;background:#eef0f6}
+.preview img{display:block;width:100%;height:180px;object-fit:contain}
+.preview.scanning::after{content:"";position:absolute;left:0;right:0;height:3px;background:#3550e8;box-shadow:0 0 14px 5px rgba(53,80,232,.55);animation:scan 1s linear}
+@keyframes scan{from{top:0}to{top:100%}}
+.samples{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.samples button{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;font-size:12px;font-weight:800}
+.samples img{display:block;width:100%;height:76px;object-fit:cover}
+.samples span{display:block;padding:5px}
+.samples-title{font-size:12px;color:var(--sub);font-weight:700;margin-top:12px}
+.check-result{margin-top:10px;border-radius:14px;padding:12px;background:#f5f6fa;font-size:13.5px}
+.check-result b{display:block;font-size:15px;margin-bottom:4px}
+.check-result ol{padding-left:19px;margin-top:6px;font-weight:700}
+.check-result small{display:block;margin-top:7px;color:var(--sub);font-size:11.5px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.chips button{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 4px;font-size:12.5px;font-weight:800}
+
+/* 위급 경보음 */
+.nav #alarm{grid-column:1/-1;margin:0 14px 8px;padding:11px;border-radius:14px;background:var(--red);color:#fff;font-size:15px;font-weight:800}
+.nav #alarm.on{background:#fff;color:var(--red);box-shadow:inset 0 0 0 2.5px var(--red)}
+.nav #alarm:disabled{opacity:.5;cursor:default}
+.toast{bottom:134px}
+.phone.alarming{animation:alarm-frame 1s steps(1,end) infinite}
+@keyframes alarm-frame{
+  0%{background:#ff1f36;box-shadow:0 0 0 6px rgba(255,31,54,.55),0 0 45px 12px rgba(255,31,54,.6)}
+  50%{background:#5c0a14;box-shadow:0 30px 60px rgba(20,26,42,.28)}
+}
+@media (max-width:900px){
+  .toast{bottom:140px}
+  #top-home,#top-map,#top-todo{scroll-margin:70px 0 140px}
+  /* 좁은 화면에는 휴대폰 틀이 없으므로 화면 가장자리를 깜빡입니다 */
+  .phone.alarming{animation:none;background:none;box-shadow:none}
+  .phone.alarming::after{content:"";position:fixed;inset:0;border:9px solid #ff1f36;pointer-events:none;z-index:20;animation:alarm-edge 1s steps(1,end) infinite}
+}
+@keyframes alarm-edge{50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){
+  .phone.alarming,.phone.alarming::after{animation:none}
+  .phone.alarming{background:#ff1f36}
+}
+
 /* ───── 상황판 ───── */
-.board{overflow-y:auto;padding:16px 22px 22px 6px}
+.board{overflow-y:auto;padding:16px 22px 22px 6px;min-width:0}
 .board-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
 .board-head h2{font-size:19px;letter-spacing:-.5px}
 .board-head p{font-size:13px;color:var(--sub)}
 .scenes{display:flex;gap:8px;flex-wrap:wrap}
 .scene{padding:9px 14px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);font-size:14px;font-weight:700}
 .scene.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
-.grid{display:grid;grid-template-columns:5fr 7fr;gap:12px}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px}
 .card{background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);min-width:0}
-.card h3{font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
+.card h3{font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .card h3 small{font-weight:500;color:var(--sub);font-size:12px}
+.wide{grid-column:1/-1}
 .score{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .ring{width:154px;height:154px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--lv) calc(var(--p)*1%),#edf0f6 0)}
 .ring div{width:122px;height:122px;background:#fff;border-radius:50%;display:grid;place-content:center}
@@ -97,21 +156,66 @@ main{display:grid;grid-template-columns:38fr 62fr;height:calc(100vh - 60px);min-
 .rule.hit{color:#fff;background:var(--red);padding:5px 10px;border-radius:9px;font-weight:700}
 .factor{margin-bottom:11px}
 .factor:last-of-type{margin-bottom:0}
-.factor div{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
-.factor div span:last-child{font-variant-numeric:tabular-nums;font-weight:800}
+.factor .top{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:4px}
+.factor .top span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.factor .top b{color:var(--lv)}
+.weight{display:inline-block;font-size:11px;font-weight:800;background:#f0f2f8;color:var(--sub);border-radius:6px;padding:0 5px;margin-right:4px}
 .bar{height:9px;background:#edf0f6;border-radius:9px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--brand);border-radius:9px;transition:width .25s}
+.bar i{display:block;height:100%;background:var(--lv);border-radius:9px;transition:width .25s,background .25s}
+.mapbox{box-shadow:0 0 0 3px var(--lv);transition:box-shadow .25s}
+.eta{font-size:12.5px;font-weight:700;margin-top:6px;padding:6px 10px;border-radius:10px;background:var(--lv-soft);color:var(--lv)}
 .slider{margin-bottom:9px}
 .slider label{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700}
 .slider output{color:var(--brand);font-variant-numeric:tabular-nums}
 .slider input{width:100%;accent-color:var(--brand);height:26px;cursor:pointer}
 .ends{display:flex;justify-content:space-between;font-size:11px;color:var(--sub);margin-top:-3px}
-.reason{grid-column:1/-1;border-left:5px solid var(--lv)}
+.reason{border-left:5px solid var(--lv)}
 .reason p{font-size:14.5px}
 .reason small{display:block;margin-top:6px;color:var(--sub);font-size:12px}
-.legend{display:flex;gap:14px;font-size:12px;color:var(--sub);margin-top:7px;flex-wrap:wrap}
 
-@media (max-width:1180px) and (min-width:901px){.grid{grid-template-columns:1fr}}
+/* 지도 · 도면: 높이를 고정해 찌그러지거나 빈 칸이 생기지 않게 합니다 */
+.switch{display:flex;gap:4px;background:#f0f2f8;border-radius:10px;padding:3px}
+.switch button{font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px;color:var(--sub)}
+.switch button.on{background:#fff;color:var(--brand);box-shadow:0 1px 3px rgba(20,26,42,.12)}
+.mapbox{height:300px;position:relative;isolation:isolate;border-radius:13px;overflow:hidden;background:#f0f4ee}
+.mapbox>*{position:absolute;inset:0;width:100%;height:100%}
+.mapbox .leaflet-container{background:#eaf0e6;font:inherit}
+.mapbox .leaflet-tooltip.bname{background:rgba(255,255,255,.92);border:0;box-shadow:0 1px 4px rgba(20,26,42,.2);font-size:11px;font-weight:800;padding:1px 6px;color:#2c3550}
+.mapbox .leaflet-tooltip.bname::before{display:none}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--sub);margin-top:7px;flex-wrap:wrap}
+
+/* 캠퍼스 데이터 카드 */
+.status-list{list-style:none}
+.status-list li{display:flex;align-items:center;gap:9px;padding:7px 0;font-size:13px}
+.status-list li+li{border-top:1px solid var(--line)}
+.status-list li span:nth-child(2){flex:1;min-width:0}
+.status-list small{display:block;color:var(--sub);font-size:11.5px}
+.chip{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.chip.ok{background:var(--green-soft);color:var(--green)}
+.chip.warn{background:var(--yellow-soft);color:var(--yellow)}
+.chip.bad{background:var(--red-soft);color:var(--red)}
+.chart{display:flex;align-items:flex-end;gap:6px;height:170px}
+.col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:11px;color:var(--sub);min-width:0}
+.col i{width:100%;max-width:34px;background:#c4ccf7;border-radius:6px 6px 2px 2px}
+.col.now i{background:var(--lv)}
+.col.now{color:var(--lv);font-weight:800}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:560px}
+th{text-align:left;color:var(--sub);font-weight:700;font-size:11.5px;padding:6px 8px;border-bottom:1.5px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid var(--line)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--brand-soft)}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.case{text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:12px 13px}
+.case:hover{border-color:var(--brand)}
+.case b{display:block;font-size:13.5px;margin-bottom:5px}
+.case span{display:block;font-size:12.5px;color:var(--sub)}
+.case em{display:block;font-style:normal;font-size:12px;font-weight:800;color:var(--brand);margin-top:8px}
+
+@media (max-width:1180px) and (min-width:901px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .cases{grid-template-columns:minmax(0,1fr)}
+}
 /* 노트북처럼 세로가 낮은 화면: 점수와 조절 막대가 한 화면에 보이도록 압축 */
 @media (min-width:901px) and (max-height:850px){
   .board{padding-top:10px}
@@ -119,7 +223,8 @@ main{display:grid;grid-template-columns:38fr 62fr;height:calc(100vh - 60px);min-
   .grid{gap:8px}
   .card{padding:10px 16px}
   .card h3{margin-bottom:5px}
-  #map-board{max-height:180px}
+  .mapbox{height:200px}
+  .legend{margin-top:4px}
   .ring{width:120px;height:120px}
   .ring div{width:96px;height:96px}
   .ring b{font-size:36px}
@@ -139,7 +244,6 @@ main{display:grid;grid-template-columns:38fr 62fr;height:calc(100vh - 60px);min-
   main{display:block;height:auto;min-height:0}
   body[data-tab="citizen"] .board,body[data-tab="board"] .citizen{display:none}
   .citizen{padding:0;display:block}
-  body[data-tab="board"] .citizen{display:none}
   .phone{width:100%;height:auto;max-height:none;background:none;padding:0;box-shadow:none;border-radius:0}
   .screen{height:auto;border-radius:0;overflow:visible}
   .status{display:none}
@@ -147,7 +251,9 @@ main{display:grid;grid-template-columns:38fr 62fr;height:calc(100vh - 60px);min-
   .toast{position:fixed;bottom:80px}
   .nav{position:sticky;bottom:0}
   .board{overflow:visible;padding:8px 12px 24px}
-  .grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .cases{grid-template-columns:minmax(0,1fr)}
+  .mapbox{height:280px}
 }
 </style>
 </head>
@@ -172,7 +278,14 @@ main{display:grid;grid-template-columns:38fr 62fr;height:calc(100vh - 60px);min-
       <div class="screen">
         <div class="status"><span id="clock">9:35</span><span class="island"></span><span>5G ▮▮▮</span></div>
         <div class="app" id="app">
-          <div class="hello" id="top-home"><small>새내기 김민지 님</small><h2>첫 수업, 같이 가요 👋</h2></div>
+          <div class="hello" id="top-home"><div><small>새내기 김민지 님</small><h2>첫 수업, 같이 가요</h2></div><span class="badge" id="badge">안심</span></div>
+
+          <div class="pcard say" aria-live="polite">
+            <h3 id="say-title">지금 할 일</h3>
+            <p id="say-main"></p>
+            <ol class="actions" id="actions"></ol>
+            <button class="btn voice" id="voice" type="button">🔊 음성으로 안내 듣기</button>
+          </div>
 
           <div class="pcard class-card">
             <h3>다음 수업 · 10:00</h3>
@@ -186,21 +299,31 @@ main{display:grid;grid-template-columns:38fr 62fr;height:calc(100vh - 60px);min-
             <div><b><span id="n-walk">3</span><i>분</i></b><span>예상 걸음</span></div>
           </div>
 
-          <div class="pcard say" aria-live="polite">
-            <h3 id="say-title">AI 한마디</h3>
-            <p id="say-main"></p>
-            <small id="say-sub"></small>
+          <div class="pcard" id="top-photo">
+            <h3>📷 현장 사진 확인</h3>
+            <div class="two">
+              <label class="btn soft pick">📸 사진 찍기<input type="file" id="shot" accept="image/*" capture="environment"></label>
+              <label class="btn soft pick">🖼️ 사진 고르기<input type="file" id="upload" accept="image/*"></label>
+            </div>
+            <div class="preview" id="preview" hidden><img id="preview-img" alt="선택한 현장 사진 미리보기"></div>
+            <button class="btn primary" id="check" hidden>🔍 AI 현장 확인</button>
+            <div class="check-result" id="check-result" role="status" hidden></div>
+            <p class="samples-title">예시 현장 사진 2장 체험 (그림)</p>
+            <div class="samples">
+              <button type="button" data-sample="ice"><img alt=""><span>🧊 계단 앞</span></button>
+              <button type="button" data-sample="lift"><img alt=""><span>🛗 엘리베이터 앞</span></button>
+            </div>
           </div>
 
           <div class="pcard" id="top-map">
             <h3 id="route-name">추천 길</h3>
-            <svg class="map" id="map-phone" viewBox="0 0 400 240" role="img" aria-label="가상 캠퍼스 지도"></svg>
+            <svg class="map" id="map-phone" viewBox="-70 -380 580 430" role="img" aria-label="가상 캠퍼스 약도"></svg>
             <button class="btn primary" id="go">길 안내 시작</button>
             <div class="two" style="margin-top:8px">
               <button class="btn soft" id="geo">📍 내 위치 확인</button>
-              <button class="btn soft" id="fake">시연 위치 사용</button>
+              <button class="btn soft" id="fake">🏫 가상 위치(전남과학대학교)로 체험하기</button>
             </div>
-            <p class="loc" id="loc">현재 위치: 아직 확인하지 않았어요</p>
+            <p class="loc" id="loc" role="status">현재 위치: 아직 확인하지 않았어요</p>
           </div>
 
           <div class="pcard">
@@ -220,6 +343,7 @@ main{display:grid;grid-template-columns:38fr 62fr;height:calc(100vh - 60px);min-
         </div>
         <div class="toast" id="toast" role="status"></div>
         <nav class="nav">
+          <button type="button" id="alarm" aria-pressed="false">🚨 위급 경보음 울리기</button>
           <button class="on" data-jump="top-home"><b>🏠</b>홈</button>
           <button data-jump="top-map"><b>🧭</b>길 안내</button>
           <button data-jump="top-todo"><b>✅</b>챙길 일</button>
@@ -242,18 +366,22 @@ main{display:grid;grid-template-columns:38fr 62fr;height:calc(100vh - 60px);min-
     <div class="grid">
       <div class="card score">
         <div class="ring" id="ring" style="--p:18"><div><b id="score">18</b><span>/ 100점</span></div></div>
-        <div class="level" id="level">평상시</div>
+        <div class="level" id="level">안심</div>
         <p class="rule" id="rule"></p>
       </div>
 
       <div class="card">
-        <h3>캠퍼스 지도 <small>가상 지도</small></h3>
-        <svg class="map" id="map-board" viewBox="0 0 400 240" role="img" aria-label="가상 캠퍼스 지도"></svg>
-        <div class="legend"><span>🔵 현재 위치</span><span>📍 새빛관 305호</span><span id="legend-route"></span></div>
+        <h3>새빛 캠퍼스 <span class="switch"><button class="on" data-view="map">🗺️ 지도</button><button data-view="plan">📐 3층 도면</button></span></h3>
+        <div class="mapbox">
+          <div id="map-live"></div>
+          <svg id="map-fallback" viewBox="-70 -380 580 430" role="img" aria-label="가상 캠퍼스 약도" hidden></svg>
+          <svg id="floor" viewBox="0 0 600 300" role="img" aria-label="새빛관 3층 가상 도면" hidden></svg>
+        </div>
+        <div class="legend"><span id="legend-route"></span><span id="map-note">건물을 눌러 보세요</span></div>
       </div>
 
       <div class="card">
-        <h3>점수 근거 <small>전공 점수표</small></h3>
+        <h3>AI 판단 점수표 <small>0~39 안심 · 40~69 주의 · 70~ 위험</small></h3>
         <div id="factors"></div>
       </div>
 
@@ -261,21 +389,88 @@ main{display:grid;grid-template-columns:38fr 62fr;height:calc(100vh - 60px);min-
         <h3>현장 상황 조절 <small>밀어서 바꿔 보세요</small></h3>
         <div class="slider"><label for="body">🦵 몸 불편 정도 <output id="o-body"></output></label><input type="range" id="body" min="0" max="10" value="1"><div class="ends"><span>편안함</span><span>걷기 매우 힘듦</span></div></div>
         <div class="slider"><label for="mins">⏰ 수업까지 남은 시간 <output id="o-mins"></output></label><input type="range" id="mins" min="5" max="30" value="25"><div class="ends"><span>5분</span><span>30분</span></div></div>
-        <div class="slider"><label for="dist">📍 강의실까지 거리 <output id="o-dist"></output></label><input type="range" id="dist" min="0" max="600" step="10" value="200"><div class="ends"><span>0m</span><span>600m</span></div></div>
+        <div class="slider"><label for="dist">📍 남은 거리 <output id="o-dist"></output></label><input type="range" id="dist" min="0" max="600" step="10" value="200"><div class="ends"><span>0m</span><span>600m</span></div></div>
         <div class="slider"><label for="lang">💬 길 찾기 어려움 <output id="o-lang"></output></label><input type="range" id="lang" min="0" max="10" value="1"><div class="ends"><span>혼자 가능</span><span>안내 이해가 어려움</span></div></div>
+        <p class="eta" id="eta"></p>
       </div>
 
-      <div class="card reason">
+      <div class="card reason wide">
         <h3>AI가 이렇게 판단했어요</h3>
         <p id="reason"></p>
         <small>점수는 저희 팀이 정한 초기 기준이며 검증된 의학 기준이 아니에요. 걷는 속도는 분당 70m(몸 불편 7 이상은 40m)로 가정했어요. 이 화면은 정해진 규칙으로 계산하는 시연판이에요.</small>
+      </div>
+
+      <div class="card">
+        <h3>오늘의 캠퍼스 상황 <small>가상 · 9시 기준</small></h3>
+        <ul class="status-list" id="city-status"></ul>
+      </div>
+
+      <div class="card">
+        <h3>시간대별 새빛관 앞 보행 혼잡도 <small>가상 · 100이 가장 붐빔</small></h3>
+        <div class="chart" id="chart"></div>
+      </div>
+
+      <div class="card wide">
+        <h3>건물 안내 <small>눌러서 지도에서 보기</small></h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>건물</th><th>주요 시설</th><th>층수</th><th>엘리베이터</th><th>출입구</th></tr></thead>
+            <tbody id="buildings"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card wide">
+        <h3>첫 등교 가상 사례 <small>눌러서 상황 적용</small></h3>
+        <div class="cases" id="cases"></div>
       </div>
     </div>
   </section>
 </main>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const $ = id => document.getElementById(id);
+
+/* ═════════ 가상 도시 데이터 (실제 학교 정보가 아닙니다) ═════════
+   x, y 는 정문(0,0)에서 동쪽·북쪽으로 떨어진 거리(m) */
+const CENTER = [35.2763, 127.1319];   // 지도 배경 중심: 전남 곡성 옥과 일대
+const BUILDINGS = [
+  {name:"새빛관",     x:445, y:335, w:100, h:55, color:"#8fa0f5", floors:5, lift:"2대 (1대 점검)", door:"남쪽 · 경사로", use:"강의실 301~308호, 학과 사무실"},
+  {name:"도서관",     x:70,  y:220, w:90,  h:70, color:"#b9c2d8", floors:4, lift:"1대",           door:"동쪽 · 자동문", use:"열람실, 1층 쉼터"},
+  {name:"학생회관",   x:220, y:295, w:90,  h:55, color:"#b9c2d8", floors:3, lift:"1대",           door:"남쪽 · 계단, 서쪽 경사로", use:"학생지원센터, 식당, 근로장학 안내"},
+  {name:"보건실",     x:95,  y:150, w:60,  h:30, color:"#f2a7ae", floors:1, lift:"필요 없음",     door:"턱 없음", use:"응급 처치, 휴식 침대"},
+  {name:"간호학관",   x:420, y:190, w:80,  h:60, color:"#b9c2d8", floors:4, lift:"1대",           door:"서쪽 · 경사로", use:"간호 실습실, 시뮬레이션실"},
+  {name:"재활과학관", x:400, y:70,  w:90,  h:50, color:"#b9c2d8", floors:3, lift:"1대",           door:"북쪽 · 턱 없음", use:"물리치료 실습실, 운동치료실"},
+  {name:"복지관",     x:75,  y:90,  w:70,  h:45, color:"#b9c2d8", floors:3, lift:"없음",          door:"남쪽 · 계단 3칸", use:"사회복지 상담실, 동아리방"},
+  {name:"인문관",     x:260, y:85,  w:90,  h:45, color:"#b9c2d8", floors:4, lift:"1대",           door:"남쪽 · 경사로", use:"교양 강의실, 어학 상담"}
+];
+const ROUTES = {
+  fast: [[-40,-20],[0,0],[90,20],[150,130],[230,190],[340,240],[360,300],[440,305]],
+  flat: [[-40,-20],[0,0],[90,20],[190,20],[190,150],[330,150],[330,270],[440,305]]
+};
+const PLACES = [
+  {name:"정문",              x:0,   y:0,   icon:"🚪"},
+  {name:"통학버스 정류장",   x:-45, y:35,  icon:"🚌"},
+  {name:"벤치 (쉼터 1)",     x:190, y:80,  icon:"🪑"},
+  {name:"벤치 (쉼터 2)",     x:330, y:200, icon:"🪑"},
+  {name:"계단 24칸 · 살얼음", x:285, y:215, icon:"⚠️"}
+];
+const STATUS = [
+  {icon:"🛗", name:"새빛관 1호기 엘리베이터", info:"남쪽 출입구 바로 옆",        chip:["ok","정상"]},
+  {icon:"🛠️", name:"새빛관 2호기 엘리베이터", info:"오전 11시까지 점검",          chip:["bad","점검 중"]},
+  {icon:"🧊", name:"학생회관 앞 계단",        info:"그늘진 곳에 살얼음",          chip:["bad","미끄럼 주의"]},
+  {icon:"🚧", name:"도서관 북쪽 보도",        info:"보도블록 교체 공사",          chip:["warn","돌아가기"]},
+  {icon:"🚌", name:"통학버스 2번 노선",       info:"9시 30분 정문 도착 예정",     chip:["warn","5분 지연"]},
+  {icon:"🏥", name:"보건실",                  info:"09:00~18:00 · 침대 2개 비어 있음", chip:["ok","이용 가능"]}
+];
+const CROWD = [["8시",25],["9시",78],["10시",92],["11시",55],["12시",70],["13시",88],["14시",48],["15시",35],["16시",30]];
+const CASES = [
+  {scene:0, title:"🟢 버스에서 일찍 내린 민지", text:"수업 25분 전 도착. 몸은 가볍지만 건물 이름이 아직 낯설어요.", help:"가장 빠른 길과 도서관 위치 안내"},
+  {scene:1, title:"🟡 교환학생 첫날", text:"안내판의 한국어가 어려워 학생회관 앞에서 계속 맴돌고 있어요.", help:"쉬운 말, 그림 안내, 도움 창구 연결"},
+  {scene:2, title:"🔴 발목을 다친 2학년", text:"수업 5분 전인데 정문 근처. 계단 앞에는 살얼음이 있어요.", help:"뛰지 않기, 지각 알림, 계단 없는 길"}
+];
+
 const SCENES = [
   {body:1, mins:25, dist:200, lang:1},
   {body:2, mins:15, dist:400, lang:9},
@@ -288,6 +483,7 @@ const FACTORS = [
   {name:"💬 말·길 찾기 어려움 (사회복지)",    weight:20, sub:s => s.lang * 10}
 ];
 
+/* ═════════ 판단 규칙 ═════════ */
 function judge(s){
   const points = FACTORS.map(f => f.sub(s) * f.weight / 100);
   const score = Math.round(points.reduce((a,b) => a + b, 0));
@@ -299,39 +495,211 @@ function judge(s){
   return {points, score, walk, late, safety, level};
 }
 
-function message(s, r){
-  if (r.safety) return [`뛰지 마세요. 약 ${r.walk}분 걸려요.`, "교수님께 늦는다고 알리고, 계단 없는 길로 천천히 가요."];
-  if (r.late)   return [`약 ${r.walk}분 걸려 조금 늦을 수 있어요.`, "뛰지 말고 지각 알리기를 눌러 주세요."];
-  if (r.level === "red") return ["지금 출발해요. 도움을 함께 받을까요?", "도움 창구를 누르면 안내를 받을 수 있어요."];
-  if (s.lang >= 7) return ["천천히 따라오세요. 파란 선을 따라가면 돼요. 🔵➡️📍", `걸어서 ${r.walk}분이에요. 어려우면 ‘도움 창구’를 눌러요.`];
-  if (r.level === "yellow") return [`지금 출발하면 좋아요. 약 ${r.walk}분 걸려요.`, s.body >= 5 ? "계단 없는 길로 안내할게요." : "건물 이름 ‘새빛관’을 확인하며 가요."];
-  return [`여유 있어요. 천천히 걸으면 ${r.walk}분쯤 걸려요.`, "가는 길에 도서관 위치도 익혀 두세요."];
+const LEVEL_NAME  = {green:"안심", yellow:"주의", red:"위험"};
+const LEVEL_COLOR = {green:"#0f9d6b", yellow:"#d98200", red:"#dc3545"};
+let lineColor = LEVEL_COLOR.green;   // 지도와 도면의 길 색
+
+/* 한 줄 요약과 행동 안내 3가지를 지금 상황에 맞춰 만듭니다 */
+function guide(s, r){
+  const slack = s.mins - r.walk;
+  const main =
+    r.late ? (r.safety ? `뛰지 마세요. 약 ${r.walk}분 걸려요.` : `약 ${r.walk}분 걸려 조금 늦을 수 있어요.`)
+    : r.level === "red"    ? "지금 출발해요. 도움을 함께 받을까요?"
+    : s.lang >= 7          ? "천천히 따라오세요. 🔵➡️📍"
+    : r.level === "yellow" ? `지금 출발하면 좋아요. 약 ${r.walk}분 걸려요.`
+    : `여유 있어요. 천천히 걸으면 ${r.walk}분쯤 걸려요.`;
+  const actions = [
+    r.late       ? "⏱ 뛰지 말고 ‘지각 알리기’ 누르기"
+    : slack <= 5 ? "🚶 지금 바로 출발하기"
+    : r.level !== "green" ? "🚶 곧 출발해서 천천히 걷기"
+    : `☕ 여유 ${slack}분, 천천히 출발하기`,
+    s.body >= 5 ? "🛗 계단 없는 길로 가서 1호기 엘리베이터 타기"
+                : "🧭 지도의 선을 따라 새빛관 남쪽 입구로 가기",
+    s.lang >= 7 ? "🙋 ‘도움 창구’를 눌러 함께 찾기"
+    : s.body >= 7 ? "🏥 아프면 멈추고 보건실에 도움 청하기"
+    : r.level === "red" ? "🙋 ‘도움 창구’에 동행 요청하기"
+    : "🚪 도착하면 3층 305호 확인하기"
+  ];
+  return {main, actions};
 }
 
-function drawMap(svg, flat){
-  const path = flat ? "M45 205 L150 205 L150 150 L275 150 L275 92 L330 92"
-                    : "M45 205 L105 165 L200 115 L275 92 L330 92";
-  const box = (x,y,w,h,name,fill="#dfe4ef") =>
-    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${fill}"/><text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle" font-size="12" font-weight="700" fill="#4a5470">${name}</text>`;
+/* 경로 위에서 ‘목적지까지 남은 거리’가 dist 인 지점과 남은 길을 구합니다 */
+function remaining(route, dist){
+  let left = dist;
+  for (let i = route.length - 1; i > 0; i--){
+    const [bx,by] = route[i], [ax,ay] = route[i-1];
+    const len = Math.hypot(bx-ax, by-ay);
+    if (left <= len){
+      const t = left / len;
+      const here = [bx + (ax-bx)*t, by + (ay-by)*t];
+      return {here, path:[here, ...route.slice(i)]};
+    }
+    left -= len;
+  }
+  return {here:route[0], path:route};
+}
+
+/* ═════════ 내장 약도 (휴대폰 화면 + 지도를 못 불러올 때) ═════════ */
+function drawMap(svg, key, dist){
+  const pts = list => list.map(([x,y]) => `${x},${-y}`).join(" ");
+  const {here, path} = remaining(ROUTES[key], dist);
   svg.innerHTML =
-    `<rect width="400" height="240" fill="#f0f4ee"/>
-     <path d="M0 205H400M150 0V240M0 150H400M275 0V240" stroke="#fff" stroke-width="13" fill="none"/>
-     <circle cx="370" cy="185" r="12" fill="#cfe5c8"/><circle cx="345" cy="178" r="9" fill="#cfe5c8"/>
-     ${box(30,35,95,70,"도서관")}${box(172,28,82,54,"학생회관")}${box(170,168,88,27,"인문관")}${box(32,120,78,24,"보건실","#fde2e4")}
-     ${box(296,32,86,46,"새빛관","#cfd6ff")}
-     <path d="M225 112 L245 135" stroke="#c9b9a0" stroke-width="9" stroke-dasharray="3 3"/><text x="250" y="130" font-size="10" fill="#8a7450">계단</text>
-     <path d="${path}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-     <path d="${path}" fill="none" stroke="#3550e8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-     <circle cx="45" cy="205" r="13" fill="#3550e8" opacity=".2"/><circle cx="45" cy="205" r="7" fill="#3550e8" stroke="#fff" stroke-width="3"/>
-     <text x="45" y="230" text-anchor="middle" font-size="11" fill="#4a5470">정문</text>
-     <text x="330" y="99" text-anchor="middle" font-size="24">📍</text>`;
+    `<rect x="-200" y="-500" width="900" height="700" fill="#f0f4ee"/>
+     <polyline points="${pts(ROUTES.fast)}" fill="none" stroke="#fff" stroke-width="18" stroke-linejoin="round"/>
+     <polyline points="${pts(ROUTES.flat)}" fill="none" stroke="#fff" stroke-width="18" stroke-linejoin="round"/>` +
+    BUILDINGS.map(b =>
+      `<rect x="${b.x-b.w/2}" y="${-b.y-b.h/2}" width="${b.w}" height="${b.h}" rx="9" fill="${b.color}" opacity=".55"/>
+       <text x="${b.x}" y="${-b.y+5}" text-anchor="middle" font-size="16" font-weight="700" fill="#2c3550">${b.name}</text>`).join("") +
+    `<polyline points="${pts(ROUTES[key])}" fill="none" stroke="${lineColor}" stroke-opacity=".25" stroke-width="7" stroke-linejoin="round"/>
+     <polyline points="${pts(path)}" fill="none" stroke="${lineColor}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+     <text x="285" y="-208" text-anchor="middle" font-size="22">⚠️</text>
+     <text x="0" y="26" text-anchor="middle" font-size="15" fill="#4a5470">정문</text>
+     <circle cx="${here[0]}" cy="${-here[1]}" r="18" fill="${lineColor}" opacity=".2"/>
+     <circle cx="${here[0]}" cy="${-here[1]}" r="10" fill="${lineColor}" stroke="#fff" stroke-width="4"/>
+     <text x="440" y="-305" text-anchor="middle" font-size="30">📍</text>`;
 }
 
+/* ═════════ 무료 지도 (Leaflet + OpenStreetMap) ═════════ */
+const toLatLng = ([x,y]) => [CENTER[0] + (y - 165) / 111320,
+                             CENTER[1] + (x - 215) / (111320 * Math.cos(CENTER[0] * Math.PI / 180))];
+let map = null, routeAll, routeLeft, hereDot, fitted = false;
+const buildingLayers = {};
+
+// 배경 지도는 일반 인터넷 주소에서만 뜹니다. 파일로 열거나 액자(아티팩트) 안에서는 건물과 길만 그립니다.
+const TILES = location.protocol.startsWith("http") && window.self === window.top;
+
+function initMap(){
+  if (!window.L) return;
+  // 휴대폰에서는 한 손가락으로 화면을 넘길 수 있게 지도 끌기를 끕니다 (두 손가락 확대는 가능).
+  map = L.map("map-live", {scrollWheelZoom:false, zoomSnap:.25, dragging:!L.Browser.mobile}).setView(CENTER, 16.5);
+  if (TILES) {
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+      {maxZoom:19, referrerPolicy:"strict-origin-when-cross-origin",
+       attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+  }
+  BUILDINGS.forEach(b => {
+    const bounds = [toLatLng([b.x-b.w/2, b.y-b.h/2]), toLatLng([b.x+b.w/2, b.y+b.h/2])];
+    buildingLayers[b.name] = L.rectangle(bounds, {color:b.color, weight:2, fillOpacity:.65}).addTo(map)
+      .bindTooltip(b.name, {permanent:true, direction:"center", className:"bname"})
+      .bindPopup(`<b>${b.name}</b> (가상)<br>${b.use}<br>${b.floors}층 · 엘리베이터 ${b.lift}<br>출입구: ${b.door}`);
+  });
+  PLACES.forEach(p =>
+    L.marker(toLatLng([p.x, p.y]), {icon:L.divIcon({className:"", html:`<span style="font-size:18px">${p.icon}</span>`, iconSize:[22,22]})})
+      .addTo(map).bindPopup(p.name + " (가상)"));
+  routeAll  = L.polyline([], {color:"#3550e8", weight:5, opacity:.3, dashArray:"6 8"}).addTo(map);
+  routeLeft = L.polyline([], {color:"#3550e8", weight:6}).addTo(map);
+  L.marker(toLatLng([440,305]), {icon:L.divIcon({className:"", html:'<span style="font-size:26px">📍</span>', iconSize:[28,30], iconAnchor:[14,28]})})
+    .addTo(map).bindPopup("새빛관 3층 305호 (가상)");
+  hereDot = L.circleMarker(CENTER, {radius:8, color:"#fff", weight:3, fillColor:"#3550e8", fillOpacity:1}).addTo(map).bindPopup("현재 위치 (시연)");
+
+  // 탭 전환이나 창 크기 변경 뒤에도 지도가 회색 칸으로 멈추지 않게 다시 계산합니다.
+  new ResizeObserver(fitMap).observe($("map-live"));
+}
+function fitMap(){
+  const el = $("map-live");
+  if (!map || !el.clientWidth || !el.clientHeight) return;
+  map.invalidateSize();
+  map.fitBounds([toLatLng([-60,-30]), toLatLng([500,365])], {animate:false});
+  fitted = true;
+}
+function updateMap(key, dist){
+  drawMap($("map-fallback"), key, dist);
+  if (!map) return;
+  const {here, path} = remaining(ROUTES[key], dist);
+  routeAll.setLatLngs(ROUTES[key].map(toLatLng)).setStyle({color:lineColor});
+  routeLeft.setLatLngs(path.map(toLatLng)).setStyle({color:lineColor});
+  hereDot.setLatLng(toLatLng(here)).setStyle({fillColor:lineColor}).bringToFront();
+  buildingLayers["새빛관"].setStyle({color:lineColor, fillColor:lineColor});
+  if (!fitted) fitMap();
+}
+
+/* ═════════ 새빛관 3층 도면 ═════════ */
+function drawFloor(flat){
+  const room = (x,y,w,name,target) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="88" rx="6" fill="${target ? lineColor : "#fff"}" stroke="#aeb7cf" stroke-width="2"/>
+     <text x="${x+w/2}" y="${y+50}" text-anchor="middle" font-size="15" font-weight="800" fill="${target ? "#fff" : "#4a5470"}">${name}</text>`;
+  const path = flat ? "M62 150 L348 150 L348 112" : "M540 150 L348 150 L348 112";
+  $("floor").innerHTML =
+    `<rect width="600" height="300" fill="#f5f6fa"/>
+     ${room(20,20,100,"301 강의실")}${room(124,20,100,"302 강의실")}${room(228,20,62,"화장실♿")}${room(294,20,108,"305 📍",true)}${room(406,20,86,"306 실습실")}${room(496,20,84,"학과 사무실")}
+     ${room(92,192,100,"303 강의실")}${room(196,192,100,"304 강의실")}${room(300,192,100,"307 세미나")}${room(404,192,100,"308 휴게실")}
+     <rect x="20" y="192" width="68" height="88" rx="6" fill="${flat ? "#e3f6ee" : "#fff"}" stroke="#0f9d6b" stroke-width="2"/>
+     <text x="54" y="232" text-anchor="middle" font-size="22">🛗</text><text x="54" y="260" text-anchor="middle" font-size="11" fill="#4a5470">1호기 정상</text>
+     <rect x="508" y="192" width="72" height="88" rx="6" fill="${flat ? "#fff" : "#fff2d9"}" stroke="#aeb7cf" stroke-width="2"/>
+     <path d="M518 205h52M518 217h52M518 229h52M518 241h52" stroke="#aeb7cf" stroke-width="3"/><text x="544" y="268" text-anchor="middle" font-size="12" fill="#4a5470">계단</text>
+     <text x="150" y="141" font-size="12" fill="#667089">복도 (폭 2.4m · 손잡이 있음)</text>
+     <path d="${path}" fill="none" stroke="${lineColor}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 9"/>
+     <circle cx="${flat ? 62 : 540}" cy="150" r="10" fill="${lineColor}" stroke="#fff" stroke-width="3"/>
+     <text x="${flat ? 62 : 540}" y="178" text-anchor="middle" font-size="12" font-weight="800" fill="${lineColor}">${flat ? "엘리베이터에서" : "계단에서"}</text>`;
+}
+
+/* ═════════ 캠퍼스 데이터 카드 ═════════ */
+$("city-status").innerHTML = STATUS.map(s =>
+  `<li><span>${s.icon}</span><span>${s.name}<small>${s.info}</small></span><span class="chip ${s.chip[0]}">${s.chip[1]}</span></li>`).join("");
+$("chart").innerHTML = CROWD.map(([t,v]) =>
+  `<div class="col${t === "9시" ? " now" : ""}"><span>${v}</span><i style="height:${v * 1.2}px"></i><span>${t}</span></div>`).join("");
+$("buildings").innerHTML = BUILDINGS.map(b =>
+  `<tr data-b="${b.name}" tabindex="0"><td><b>${b.name}</b></td><td>${b.use}</td><td>${b.floors}층</td><td>${b.lift}</td><td>${b.door}</td></tr>`).join("");
+$("cases").innerHTML = CASES.map(c =>
+  `<button class="case" data-scene="${c.scene}"><b>${c.title}</b><span>${c.text}</span><em>AI 도움: ${c.help}</em></button>`).join("");
+
+/* ═════════ 현재 위치 ═════════ */
+const DEST = [440,305];        // 새빛관 입구 (가상)
+let outsideKm = null;          // 캠퍼스 밖일 때의 직선거리(km)
+let myMarker = null;
+let locRequest = 0;            // 늦게 도착한 위치 응답을 무시하기 위한 번호
+
+function metersBetween(a, b){
+  const rad = d => d * Math.PI / 180;
+  const h = Math.sin(rad(b[0]-a[0]) / 2) ** 2 +
+            Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(rad(b[1]-a[1]) / 2) ** 2;
+  return 2 * 6371000 * Math.asin(Math.sqrt(h));
+}
+
+function forgetLocation(){
+  locRequest++;
+  outsideKm = null;
+  if (myMarker){ myMarker.remove(); myMarker = null; fitMap(); }
+}
+
+/* 받은 위치를 지도와 점수에 반영합니다 */
+function useLocation(latlng, label){
+  forgetLocation();
+  const meters = metersBetween(latlng, toLatLng(DEST));
+  const outside = meters > 600;
+  outsideKm = outside ? meters / 1000 : null;
+  $("dist").value = Math.min(600, Math.round(meters / 10) * 10);
+  showView("map");
+  if (map){
+    myMarker = L.circleMarker(latlng, {radius:10, color:"#fff", weight:3, fillColor:"#7c3aed", fillOpacity:1})
+      .addTo(map).bindPopup(label);
+    if (outside) map.fitBounds([latlng, toLatLng(DEST)], {padding:[30,30], animate:false});
+  }
+  render();
+  $("loc").textContent = outside
+    ? `${label}: 새빛관까지 직선 약 ${outsideKm.toFixed(1)}km (캠퍼스 밖)`
+    : `${label}: 새빛관까지 직선 약 ${Math.round(meters)}m · 점수에 반영했어요`;
+}
+
+/* 캠퍼스 밖이면 걸어가는 안내 대신 교통편 안내를 보여줍니다 */
+function showOutside(){
+  $("n-dist").textContent = outsideKm.toFixed(1);
+  $("n-walk").textContent = "–";
+  $("say-main").textContent = `캠퍼스까지 약 ${outsideKm.toFixed(1)}km 떨어져 있어요.`;
+  $("actions").innerHTML = ["🚌 버스 등 교통편 먼저 확인하기", "⏱ 늦을 것 같으면 ‘지각 알리기’ 누르기", "🏫 캠퍼스에 도착하면 위치 다시 확인하기"]
+    .map(a => `<li>${a}</li>`).join("");
+  $("eta").textContent = "⏱ 캠퍼스 밖이라 도착 시간을 계산하지 않아요";
+  $("reason").textContent = `새빛관까지 직선 약 ${outsideKm.toFixed(1)}km라 캠퍼스 밖으로 판단했어요. 점수의 거리 항목은 최댓값(600m 이상)으로 계산했어요.`;
+}
+
+/* ═════════ 화면 갱신 ═════════ */
 function render(){
   const s = {body:+$("body").value, mins:+$("mins").value, dist:+$("dist").value, lang:+$("lang").value};
   const r = judge(s);
   const flat = s.body >= 5;
-  const [main, sub] = message(s, r);
+  const key = flat ? "flat" : "fast";
+  const g = guide(s, r);
+  lineColor = LEVEL_COLOR[r.level];
 
   document.body.dataset.level = r.level;
   $("o-body").textContent = s.body + " / 10";
@@ -343,36 +711,48 @@ function render(){
   $("n-time").textContent = s.mins;
   $("n-dist").textContent = s.dist;
   $("n-walk").textContent = r.walk;
-  $("say-title").textContent = {green:"🟢 AI 한마디 · 여유", yellow:"🟡 AI 한마디 · 주의", red:"🔴 AI 한마디 · 긴급"}[r.level];
-  $("say-main").textContent = main;
-  $("say-sub").textContent = sub;
+  $("badge").textContent = {green:"🛡️ 안심", yellow:"❗ 주의", red:"🚨 위험"}[r.level];
+  $("say-title").textContent = `지금 할 일 · AI 점수 ${r.score}점`;
+  $("say-main").textContent = g.main;
+  $("actions").innerHTML = g.actions.map(a => `<li>${a}</li>`).join("");
+  const arrive = 9 * 60 + 60 - s.mins + r.walk;   // 현재 시각 + 예상 걸음 시간(분)
+  $("eta").textContent = `⏱ 예상 도착 ${Math.floor(arrive / 60)}:${String(arrive % 60).padStart(2,"0")} · ` +
+    (r.late ? `${r.walk - s.mins}분 늦을 수 있어요` : `수업 ${s.mins - r.walk}분 전`);
 
   $("score").textContent = r.score;
   $("ring").style.setProperty("--p", r.score);
-  $("level").textContent = {green:"평상시", yellow:"주의 필요", red:"긴급 상황"}[r.level];
+  $("level").textContent = LEVEL_NAME[r.level];
   $("rule").textContent = r.safety ? "⚠ 안전 규칙 작동: 몸 불편 + 제시간 도착 어려움" : "안전 규칙: 해당 없음";
   $("rule").className = r.safety ? "rule hit" : "rule";
 
-  $("factors").innerHTML = FACTORS.map((f,i) =>
-    `<div class="factor"><div><span>${f.name}</span><span>${r.points[i].toFixed(1)} / ${f.weight}</span></div><div class="bar"><i style="width:${r.points[i] / f.weight * 100}%"></i></div></div>`).join("");
+  $("factors").innerHTML = FACTORS.map((f,i) => {
+    const raw = Math.round(r.points[i] / f.weight * 100);   // 요소별 점수 (0~100)
+    return `<div class="factor"><div class="top"><span><span class="weight">${f.weight}%</span>${f.name}</span><span><b>${raw}점</b> → ${r.points[i].toFixed(1)}</span></div><div class="bar"><i style="width:${raw}%"></i></div></div>`;
+  }).join("");
 
   const top = r.points.indexOf(Math.max(...r.points));
   const topName = ["몸 상태","남은 시간","이동 거리","길 찾기 어려움"][top];
   $("reason").textContent =
     `총 ${r.score}점이에요. 가장 크게 영향을 준 요소는 ‘${topName}’(${r.points[top].toFixed(1)}점)이에요. ` +
     `예상 걸음 ${r.walk}분, 남은 시간 ${s.mins}분이라 ${r.late ? "제시간 도착이 어려워요." : "제시간에 도착할 수 있어요."} ` +
-    (r.safety ? "안전 규칙에 따라 긴급으로 판단하고, 서두르지 않도록 안내해요." : "");
+    (flat ? "계단과 살얼음을 피해 정상 운행 중인 1호기 엘리베이터 길을 골랐어요. " : "") +
+    (r.safety ? "안전 규칙에 따라 위험으로 판단하고, 서두르지 않도록 안내해요." : "");
 
   const route = flat ? "계단 없는 길" : "가장 빠른 길";
   $("route-name").textContent = "추천 길 · " + route;
-  $("legend-route").textContent = "━ " + route;
-  drawMap($("map-phone"), flat);
-  drawMap($("map-board"), flat);
+  $("legend-route").textContent = "🔵 현재 위치 ━ " + route + " 📍 305호";
+  drawMap($("map-phone"), key, s.dist);
+  updateMap(key, s.dist);
+  drawFloor(flat);
 
   document.querySelectorAll(".scene").forEach((b,i) =>
     b.classList.toggle("on", Object.entries(SCENES[i]).every(([k,v]) => s[k] === v)));
+
+  $("n-dist").nextElementSibling.textContent = outsideKm === null ? "m" : "km";
+  if (outsideKm !== null) showOutside();
 }
 
+/* ═════════ 버튼 동작 ═════════ */
 let toastTimer;
 function toast(text){
   $("toast").textContent = text;
@@ -381,11 +761,41 @@ function toast(text){
   toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2800);
 }
 
-["body","mins","dist","lang"].forEach(id => $(id).addEventListener("input", render));
-document.querySelectorAll(".scene").forEach(b => b.addEventListener("click", () => {
-  Object.entries(SCENES[b.dataset.scene]).forEach(([k,v]) => $(k).value = v);
+function showView(view){
+  const plan = view === "plan";
+  $("floor").toggleAttribute("hidden", !plan);
+  $("map-live").hidden = plan || !map;
+  $("map-fallback").toggleAttribute("hidden", plan || !!map);
+  $("map-note").textContent = plan ? "새빛관 3층 가상 도면"
+    : !map ? "지도를 불러오지 못해 내장 약도를 보여줘요"
+    : TILES ? "배경은 실제 지도, 건물·길은 가상" : "건물을 눌러 보세요 (가상 약도)";
+  document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === view));
+  if (!plan) fitMap();
+}
+
+function applyScene(i){
+  forgetLocation();
+  $("loc").textContent = "현재 위치: 대표 상황의 시연 위치";
+  Object.entries(SCENES[i]).forEach(([k,v]) => $(k).value = v);
   render();
+}
+
+["body","mins","dist","lang"].forEach(id => $(id).addEventListener("input", render));
+document.querySelectorAll(".scene").forEach(b => b.addEventListener("click", () => applyScene(b.dataset.scene)));
+document.querySelectorAll(".case").forEach(b => b.addEventListener("click", () => {
+  applyScene(b.dataset.scene);
+  document.querySelector(".board-head").scrollIntoView({behavior:"smooth"});
 }));
+document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => showView(b.dataset.view)));
+document.querySelectorAll("[data-b]").forEach(row => {
+  const open = () => {
+    showView("map");
+    document.querySelector(".mapbox").scrollIntoView({behavior:"smooth", block:"center"});
+    if (map) buildingLayers[row.dataset.b].openPopup();
+  };
+  row.addEventListener("click", open);
+  row.addEventListener("keydown", e => { if (e.key === "Enter") open(); });
+});
 document.querySelectorAll("[data-toast]").forEach(b => b.addEventListener("click", () => toast(b.dataset.toast)));
 document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => {
   document.body.dataset.tab = b.dataset.go;
@@ -396,24 +806,42 @@ document.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click"
   $(b.dataset.jump).scrollIntoView({behavior:"smooth", block:"nearest"});
   document.querySelectorAll("[data-jump]").forEach(x => x.classList.toggle("on", x === b));
 }));
-$("go").addEventListener("click", () => toast(`안내 시작! 파란 선을 따라 새빛관까지 약 ${$("n-walk").textContent}분이에요.`));
-$("fake").addEventListener("click", () => $("loc").textContent = "현재 위치: 정문 (시연 위치)");
+$("go").addEventListener("click", () => toast(`안내 시작! 지도의 선을 따라 새빛관까지 약 ${$("n-walk").textContent}분이에요.`));
+// 직접 거리 막대를 움직이면 위치 반영을 끝내고 막대 값으로 계산합니다.
+$("dist").addEventListener("input", () => {
+  forgetLocation();
+  $("loc").textContent = "현재 위치: 막대로 직접 조절 중";
+  render();
+});
+$("fake").addEventListener("click", () => useLocation(toLatLng([0,0]), "가상 위치(정문)"));
 $("geo").addEventListener("click", () => {
-  if (!navigator.geolocation) { $("loc").textContent = "이 브라우저는 위치 확인을 지원하지 않아요. ‘시연 위치 사용’을 눌러 주세요."; return; }
-  $("loc").textContent = "현재 위치 확인 중…";
+  const retry = "옆의 ‘가상 위치로 체험하기’를 눌러 주세요.";
+  if (!navigator.geolocation) { $("loc").textContent = "이 브라우저는 위치 확인을 지원하지 않아요. " + retry; return; }
+  const mine = ++locRequest;
+  $("loc").textContent = "현재 위치 확인 중… 잡히지 않으면 " + retry;
   navigator.geolocation.getCurrentPosition(
-    p => $("loc").textContent = `위치 확인 완료 (오차 약 ${Math.round(p.coords.accuracy)}m). 지도는 가상이라 반영되지 않아요.`,
-    () => $("loc").textContent = "위치를 확인하지 못했어요. ‘시연 위치 사용’을 눌러 주세요.",
-    {timeout:8000}
+    p => {
+      if (mine !== locRequest) return;
+      useLocation([p.coords.latitude, p.coords.longitude], "내 위치");
+      $("loc").textContent += ` (오차 약 ${Math.round(p.coords.accuracy)}m)`;
+    },
+    e => {
+      if (mine !== locRequest) return;
+      $("loc").textContent = (e.code === 1 ? "위치 권한이 거절됐어요. " : "실내에서는 위치가 잡히지 않을 수 있어요. ") + "괜찮아요, " + retry;
+    },
+    {enableHighAccuracy:true, timeout:8000}
   );
 });
 
 // 게시된 화면(액자 안)에서는 위치 확인이 막혀 있어 시연 위치 버튼만 보여줍니다.
 if (window.self !== window.top) {
   $("geo").hidden = true;
-  $("geo").style.display = "none";
   $("fake").style.gridColumn = "1 / -1";
 }
+
+/* ═════════ 시작 ═════════ */
+initMap();
+showView("map");
 
 // 새 버전으로 바뀌어도 막대 위치를 유지합니다.
 const IDS = ["body","mins","dist","lang"];
@@ -423,6 +851,253 @@ function start(saved){
 }
 window.claude?.hot?.snapshot(() => Object.fromEntries(IDS.map(id => [id, $(id).value])));
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+
+<script>
+/* ═════════ 음성 안내 (브라우저 기본 읽어주기 기능) ═════════
+   위의 계산 코드는 바꾸지 않고, 화면에 표시된 안내를 그대로 읽습니다. */
+(() => {
+  const button = document.getElementById("voice");
+  const synth = window.speechSynthesis;
+  if (!synth || !window.SpeechSynthesisUtterance) {
+    button.disabled = true;
+    button.textContent = "🔇 이 브라우저는 음성 안내를 지원하지 않아요";
+    return;
+  }
+
+  let session = 0;     // 멈춘 뒤에 늦게 도착하는 신호를 무시하기 위한 번호
+  let queue = [];      // 읽는 동안 문장을 보관
+  let playing = false;
+  const text = id => document.getElementById(id).textContent;
+  const clean = t => t.replace(/[\p{Extended_Pictographic}\uFE0F‘’]/gu, "").replace(/\s+/g, " ").trim();
+
+  function sentences(){
+    const level = {green:"안심", yellow:"주의", red:"위험"}[document.body.dataset.level];
+    const order = ["첫 번째", "두 번째", "세 번째"];
+    return [
+      `지금은 ${level} 단계예요. 에이아이 점수는 ${text("score")}점이에요.`,
+      clean(text("say-main")),
+      ...[...document.querySelectorAll("#actions li")].map((li, i) => `${order[i]}, ${clean(li.textContent)}.`)
+    ].filter(Boolean);
+  }
+
+  function setPlaying(on){
+    playing = on;
+    button.classList.toggle("playing", on);
+    button.textContent = on ? "⏹ 멈추기" : "🔊 음성으로 안내 듣기";
+  }
+
+  function stop(){
+    session++;
+    synth.cancel();
+    queue = [];
+    setPlaying(false);
+  }
+
+  function speak(){
+    stop();
+    const mine = session;
+    const voice = synth.getVoices().find(v => v.lang.replace("_","-").startsWith("ko"));
+    queue = sentences().map(line => {
+      const u = new SpeechSynthesisUtterance(line);
+      u.lang = "ko-KR";
+      u.rate = 0.9;                       // 또박또박 들리도록 조금 천천히
+      if (voice) u.voice = voice;
+      u.onerror = () => {
+        if (mine !== session) return;
+        stop();
+        toast("음성을 재생하지 못했어요. 기기의 소리와 한국어 음성을 확인해 주세요.");
+      };
+      return u;
+    });
+    queue[queue.length - 1].onend = () => { if (mine === session) setPlaying(false); };
+    // 일부 휴대폰 앱 속 브라우저는 소리 없이 가만히 있으므로, 4초 안에 시작하지 않으면 안내합니다.
+    let started = false;
+    queue[0].onstart = () => started = true;
+    setTimeout(() => {
+      if (mine !== session || started) return;
+      stop();
+      toast("음성이 시작되지 않았어요. Safari나 Chrome에서 열고 소리를 확인해 주세요. 안내는 위 글로도 볼 수 있어요.");
+    }, 4000);
+    setPlaying(true);
+    queue.forEach(u => synth.speak(u));
+  }
+
+  button.addEventListener("click", () => playing ? stop() : speak());
+
+  // 읽는 중에 상황이 바뀌면 예전 안내를 멈춥니다.
+  let last = "";
+  new MutationObserver(() => {
+    const now = text("say-main") + text("actions") + document.body.dataset.level;
+    if (playing && now !== last) stop();
+    last = now;
+  }).observe(document.querySelector(".say"), {childList:true, subtree:true, characterData:true});
+  button.addEventListener("click", () => last = text("say-main") + text("actions") + document.body.dataset.level);
+  window.addEventListener("pagehide", stop);
+})();
+</script>
+
+<script>
+/* ═════════ 현장 사진 확인 ═════════
+   사진은 이 기기 안에서만 열리고 어디에도 보내지 않습니다.
+   이 시연판에는 사진 속 물체를 알아보는 AI가 없어서, 예시 그림은 정해진 진단을,
+   직접 찍은 사진은 사용자가 고른 문제 종류에 맞는 안내를 보여줍니다. */
+(() => {
+  const el = id => document.getElementById(id);
+  const art = body => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260">${body}</svg>`);
+
+  const SAMPLES = {
+    ice: art(`<rect width="400" height="260" fill="#cfe0f2"/><rect x="230" y="20" width="150" height="130" fill="#b7a78f"/><rect x="275" y="70" width="55" height="80" fill="#5d5348"/>
+      <path d="M60 250H390V222H95V196H390V170H130V150H390V250Z" fill="#9aa1ab"/><path d="M95 222H390M130 196H390M165 170H390" stroke="#6d7480" stroke-width="5"/>
+      <ellipse cx="185" cy="219" rx="55" ry="8" fill="#e9f7ff"/><ellipse cx="280" cy="193" rx="48" ry="7" fill="#e9f7ff"/><ellipse cx="215" cy="246" rx="70" ry="8" fill="#e9f7ff"/>
+      <text x="20" y="50" font-size="24" font-weight="bold" fill="#33415c">학생회관 앞 계단</text>`),
+    lift: art(`<rect width="400" height="260" fill="#e7e3da"/><rect x="95" y="45" width="210" height="215" fill="#7d848f"/><rect x="105" y="55" width="92" height="205" fill="#b9c0ca"/><rect x="203" y="55" width="92" height="205" fill="#b9c0ca"/>
+      <rect x="125" y="105" width="150" height="70" rx="6" fill="#ffd84d"/><text x="200" y="136" text-anchor="middle" font-size="24" font-weight="bold" fill="#3a2f00">점검 중</text><text x="200" y="163" text-anchor="middle" font-size="15" fill="#3a2f00">11시까지 이용 불가</text>
+      <rect x="320" y="125" width="26" height="55" rx="5" fill="#555d6b"/><circle cx="333" cy="142" r="6" fill="#ff6b6b"/><text x="200" y="32" text-anchor="middle" font-size="22" font-weight="bold" fill="#33415c">새빛관 2호기</text>`)
+  };
+
+  /* 문제 종류별 진단과 행동 안내. slow 는 걷기가 불편한 경우의 안내입니다 */
+  const CASES = {
+    ice:  {chip:"🧊 계단·빙판", title:"⚠️ 미끄러운 계단 · 넘어질 위험", text:"계단에 살얼음이 있는 상황이에요.",
+           steps:["이 계단은 피하고 평지 길로 돌아가기", "주머니에서 손을 빼고 짧은 걸음으로 걷기", "시설 담당 부서에 제설 요청하기"],
+           slow:"계단을 오르지 말고 도움 창구에 동행 요청하기"},
+    lift: {chip:"🛗 엘리베이터 고장", title:"🛠️ 엘리베이터 점검 중", text:"이 엘리베이터는 지금 탈 수 없어요.",
+           steps:["새빛관 1호기(남쪽 출입구 옆) 이용하기", "늦을 것 같으면 ‘지각 알리기’ 누르기", "강의실에 도착하면 305호 확인하기"],
+           slow:"계단 대신 1호기로 천천히 이동하기"},
+    road: {chip:"🚧 공사·막힌 길", title:"🚧 길이 막혀 있어요", text:"공사 구간은 지나가지 않는 것이 안전해요.",
+           steps:["안전선 안으로 들어가지 않기", "지도의 다른 길로 돌아가기", "늦을 것 같으면 ‘지각 알리기’ 누르기"],
+           slow:"턱이 없는 길인지 도움 창구에 확인하기"},
+    lost: {chip:"❓ 길을 모르겠음", title:"🧭 현재 위치 확인이 필요해요", text:"주변의 건물 이름이나 호수 표지판을 찾아보세요.",
+           steps:["가까운 건물 이름 확인하기", "‘내 위치 확인’ 또는 지도 보기", "‘도움 창구’를 눌러 함께 찾기"],
+           slow:"벤치에서 쉬면서 도움 요청하기"}
+  };
+
+  let kind = null;      // 예시 그림이면 종류, 직접 찍은 사진이면 null
+  let blobUrl = null;
+  let run = 0;          // 사진이 바뀌면 이전 분석 결과를 버리기 위한 번호
+  let timer;
+
+  const img = el("preview-img"), box = el("check-result");
+
+  function show(src, sample){
+    run++; clearTimeout(timer);
+    el("preview").classList.remove("scanning");
+    if (blobUrl) URL.revokeObjectURL(blobUrl);
+    blobUrl = sample ? null : src;
+    kind = sample;
+    box.hidden = true;
+    el("check").hidden = true;
+    el("check").disabled = false;
+    img.onload = () => { el("preview").hidden = false; el("check").hidden = false; if (sample) analyze(); };
+    img.onerror = () => {
+      el("preview").hidden = true; box.hidden = false;
+      box.textContent = "이 사진은 열 수 없어요. JPG나 PNG 사진을 고르거나 예시를 눌러 주세요.";
+    };
+    img.src = src;
+  }
+
+  /* 사진의 평균 밝기는 실제로 계산합니다 */
+  function isDark(){
+    const c = document.createElement("canvas");
+    c.width = c.height = 32;
+    const g = c.getContext("2d");
+    g.drawImage(img, 0, 0, 32, 32);
+    const d = g.getImageData(0, 0, 32, 32).data;
+    let sum = 0;
+    for (let i = 0; i < d.length; i += 4) sum += .299 * d[i] + .587 * d[i+1] + .114 * d[i+2];
+    return sum / 1024 < 60;
+  }
+
+  function result(key){
+    const c = CASES[key];
+    const steps = [...c.steps];
+    if (+el("body").value >= 5) steps[0] = c.slow;     // 몸 불편 정도를 안내에 반영
+    box.innerHTML = `<b>${c.title}</b>${c.text}<ol>${steps.map(s => `<li>${s}</li>`).join("")}</ol>
+      <small>${kind ? "예시 그림에 미리 정해 둔 진단이에요." : "선택한 문제 종류에 따른 안내예요."} 실제 상황은 눈으로 한 번 더 확인하세요.</small>`;
+  }
+
+  function analyze(){
+    const mine = ++run;
+    el("check").disabled = true;
+    el("preview").classList.add("scanning");
+    box.hidden = false;
+    box.textContent = "🔍 현장을 확인하고 있어요…";
+    timer = setTimeout(() => {
+      if (mine !== run) return;
+      el("preview").classList.remove("scanning");
+      el("check").disabled = false;
+      if (kind) return result(kind);
+      box.innerHTML = `<b>어떤 문제가 보이나요?</b>${isDark() ? "사진이 어두워요. 밝은 곳에서 다시 찍으면 좋아요. " : ""}시연판은 사진 속 물체를 알아보지 못해요. 골라 주시면 안내할게요.
+        <div class="chips">${Object.entries(CASES).map(([k,c]) => `<button type="button" data-kind="${k}">${c.chip}</button>`).join("")}</div>`;
+    }, 1000);
+  }
+
+  ["shot","upload"].forEach(id => el(id).addEventListener("change", e => {
+    const file = e.target.files[0];
+    if (file) show(URL.createObjectURL(file), null);
+    e.target.value = "";          // 같은 사진을 다시 골라도 반응하게
+  }));
+  document.querySelectorAll("[data-sample]").forEach(b => {
+    b.querySelector("img").src = SAMPLES[b.dataset.sample];
+    b.addEventListener("click", () => show(SAMPLES[b.dataset.sample], b.dataset.sample));
+  });
+  el("check").addEventListener("click", analyze);
+  box.addEventListener("click", e => {
+    const b = e.target.closest("[data-kind]");
+    if (b) result(b.dataset.kind);
+  });
+})();
+</script>
+
+<script>
+/* ═════════ 위급 경보음 (브라우저 소리 기능, 음원 파일 없음) ═════════ */
+(() => {
+  const button = document.getElementById("alarm");
+  const phone = document.querySelector(".phone");
+  const Audio_ = window.AudioContext || window.webkitAudioContext;
+  if (!Audio_) {
+    button.disabled = true;
+    button.textContent = "🔇 이 브라우저는 경보음을 지원하지 않아요";
+    return;
+  }
+  let ctx = null;
+
+  function setUi(on){
+    phone.classList.toggle("alarming", on);
+    button.classList.toggle("on", on);
+    button.setAttribute("aria-pressed", on);
+    button.textContent = on ? "⏹ 경보음 멈추기" : "🚨 위급 경보음 울리기";
+  }
+
+  function stop(){
+    if (ctx) ctx.close();       // 소리 장치를 닫으면 바로 멈춥니다
+    ctx = null;
+    setUi(false);
+  }
+
+  function play(){
+    const voice = document.getElementById("voice");
+    if (voice.classList.contains("playing")) voice.click();   // 음성 안내는 잠시 멈춤
+    ctx = new Audio_();
+    ctx.resume();
+    const tone = ctx.createOscillator(), swing = ctx.createOscillator();
+    const depth = ctx.createGain(), volume = ctx.createGain();
+    tone.type = "square";  tone.frequency.value = 1000;   // 기본 음
+    swing.type = "square"; swing.frequency.value = 2;     // 1초에 두 번 높낮이 전환
+    depth.gain.value = 260;                               // 740Hz ↔ 1260Hz
+    volume.gain.value = .25;
+    swing.connect(depth).connect(tone.frequency);
+    tone.connect(volume).connect(ctx.destination);
+    tone.start(); swing.start();
+    setUi(true);
+  }
+
+  button.addEventListener("click", () => ctx ? stop() : play());
+  window.addEventListener("pagehide", stop);
+  // 휴대폰에서 분석판 탭으로 가면 멈춤 버튼이 안 보이므로 경보를 끕니다.
+  document.querySelector('[data-go="board"]').addEventListener("click", stop);
+})();
 </script>
 </body>
 </html>
