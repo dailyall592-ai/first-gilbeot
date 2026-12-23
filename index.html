@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>첫길벗 · 첫 등교 도우미</title>
+<meta name="claude:search" content="신입생이 강의실을 찾도록 돕는 첫 등교 도우미 시연 화면. 왼쪽은 스마트폰 모양의 시민 앱, 오른쪽은 점수 근거를 보여주는 분석 상황판이며 막대를 밀어 상황을 바꿔 볼 수 있다. 캠퍼스 지도와 수업 정보는 가상이다.">
+<style>
+:root{
+  --bg:#eef1f7; --card:#fff; --ink:#141a2a; --sub:#667089; --line:#e4e8f1;
+  --brand:#3550e8; --brand-soft:#eaedff;
+  --green:#0f9d6b; --green-soft:#e3f6ee;
+  --yellow:#b86e00; --yellow-soft:#fff2d9;
+  --red:#dc3545; --red-soft:#fde8ea;
+  --lv:var(--green); --lv-soft:var(--green-soft);
+  --shadow:0 1px 2px rgba(20,26,42,.05),0 8px 24px rgba(20,26,42,.07);
+}
+body[data-level="yellow"]{--lv:var(--yellow);--lv-soft:var(--yellow-soft)}
+body[data-level="red"]{--lv:var(--red);--lv-soft:var(--red-soft)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.45;word-break:keep-all}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid #9aa8ff;outline-offset:2px}
+
+header{height:60px;display:flex;align-items:center;gap:12px;padding:0 24px;background:var(--card);border-bottom:1px solid var(--line)}
+.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#5b73ff,#2a3fc4);color:#fff;display:grid;place-items:center;font-size:18px}
+header b{font-size:19px;letter-spacing:-.4px}
+header span.tag{color:var(--sub);font-size:14px}
+.demo-badge{margin-left:auto;font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:5px 11px;border-radius:99px;white-space:nowrap}
+
+.tabs{display:none}
+main{display:grid;grid-template-columns:38fr 62fr;height:calc(100vh - 60px);min-height:660px}
+
+/* ───── 시민 앱 ───── */
+.citizen{display:flex;align-items:center;justify-content:center;padding:14px;min-height:0}
+.phone{width:min(390px,100%);height:100%;max-height:844px;background:#10131c;border-radius:46px;padding:10px;box-shadow:0 30px 60px rgba(20,26,42,.28),inset 0 0 0 2px #2c3244}
+.screen{height:100%;background:#f5f6fa;border-radius:37px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.status{display:flex;justify-content:space-between;align-items:center;padding:10px 24px 4px;font-size:13px;font-weight:700}
+.island{width:92px;height:24px;border-radius:20px;background:#10131c}
+.app{flex:1;overflow-y:auto;padding:8px 16px 16px;scrollbar-width:none;scroll-behavior:smooth}
+.app::-webkit-scrollbar{display:none}
+.hello{margin:4px 2px 12px}
+.hello small{color:var(--sub);font-size:13px}
+.hello h2{font-size:21px;letter-spacing:-.6px}
+.pcard{background:var(--card);border-radius:20px;padding:16px;margin-bottom:11px;box-shadow:0 1px 3px rgba(20,26,42,.06)}
+.pcard h3{font-size:13px;color:var(--sub);margin-bottom:8px}
+.class-card{background:linear-gradient(135deg,#4763f5,#2b3db8);color:#fff}
+.class-card h3{color:#cdd4ff}
+.class-card strong{font-size:22px;display:block;letter-spacing:-.5px}
+.class-card p{font-size:14px;color:#e1e5ff}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.nums div+div{border-left:1px solid var(--line)}
+.nums b{display:block;font-size:27px;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.nums b i{font-style:normal;font-size:13px;font-weight:600;margin-left:1px}
+.nums div>span{font-size:12px;color:var(--sub)}
+.say{background:var(--lv-soft);border:1.5px solid var(--lv);transition:.25s}
+.say h3{color:var(--lv);font-weight:800}
+.say p{font-size:17px;font-weight:700;letter-spacing:-.3px}
+.say small{display:block;margin-top:6px;font-size:13px;color:var(--sub)}
+.map{width:100%;display:block;border-radius:13px}
+.btn{display:block;width:100%;padding:13px;border-radius:14px;font-weight:800;font-size:15px;text-align:center}
+.btn.primary{background:var(--brand);color:#fff;margin-top:11px}
+.btn.soft{background:var(--brand-soft);color:var(--brand)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.loc{font-size:12.5px;color:var(--sub);margin-top:9px}
+.todo{display:flex;gap:11px;align-items:center}
+.todo+.todo{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.todo em{font-style:normal;width:38px;height:38px;border-radius:12px;background:var(--brand-soft);display:grid;place-items:center;flex:none}
+.todo b{display:block;font-size:14.5px}
+.todo span{font-size:12.5px;color:var(--sub)}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid var(--line);padding:8px 0 14px}
+.nav button{font-size:11.5px;font-weight:700;color:var(--sub)}
+.nav button b{display:block;font-size:18px}
+.nav button.on{color:var(--brand)}
+.toast{position:absolute;left:16px;right:16px;bottom:78px;background:#141a2a;color:#fff;font-size:13px;padding:12px 15px;border-radius:14px;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+
+/* ───── 상황판 ───── */
+.board{overflow-y:auto;padding:16px 22px 22px 6px}
+.board-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.board-head h2{font-size:19px;letter-spacing:-.5px}
+.board-head p{font-size:13px;color:var(--sub)}
+.scenes{display:flex;gap:8px;flex-wrap:wrap}
+.scene{padding:9px 14px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);font-size:14px;font-weight:700}
+.scene.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.grid{display:grid;grid-template-columns:5fr 7fr;gap:12px}
+.card{background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+.card h3{font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
+.card h3 small{font-weight:500;color:var(--sub);font-size:12px}
+.score{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring{width:154px;height:154px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--lv) calc(var(--p)*1%),#edf0f6 0)}
+.ring div{width:122px;height:122px;background:#fff;border-radius:50%;display:grid;place-content:center}
+.ring b{font-size:46px;line-height:1;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.ring span{font-size:12px;color:var(--sub)}
+.level{margin-top:11px;padding:6px 16px;border-radius:99px;background:var(--lv-soft);color:var(--lv);font-weight:800}
+.rule{margin-top:9px;font-size:12px;color:var(--sub)}
+.rule.hit{color:#fff;background:var(--red);padding:5px 10px;border-radius:9px;font-weight:700}
+.factor{margin-bottom:11px}
+.factor:last-of-type{margin-bottom:0}
+.factor div{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+.factor div span:last-child{font-variant-numeric:tabular-nums;font-weight:800}
+.bar{height:9px;background:#edf0f6;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:9px;transition:width .25s}
+.slider{margin-bottom:9px}
+.slider label{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700}
+.slider output{color:var(--brand);font-variant-numeric:tabular-nums}
+.slider input{width:100%;accent-color:var(--brand);height:26px;cursor:pointer}
+.ends{display:flex;justify-content:space-between;font-size:11px;color:var(--sub);margin-top:-3px}
+.reason{grid-column:1/-1;border-left:5px solid var(--lv)}
+.reason p{font-size:14.5px}
+.reason small{display:block;margin-top:6px;color:var(--sub);font-size:12px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--sub);margin-top:7px;flex-wrap:wrap}
+
+@media (max-width:1180px) and (min-width:901px){.grid{grid-template-columns:1fr}}
+/* 노트북처럼 세로가 낮은 화면: 점수와 조절 막대가 한 화면에 보이도록 압축 */
+@media (min-width:901px) and (max-height:850px){
+  .board{padding-top:10px}
+  .board-head{margin-bottom:8px}
+  .grid{gap:8px}
+  .card{padding:10px 16px}
+  .card h3{margin-bottom:5px}
+  #map-board{max-height:180px}
+  .ring{width:120px;height:120px}
+  .ring div{width:96px;height:96px}
+  .ring b{font-size:36px}
+  .level{margin-top:6px;padding:3px 14px}
+  .rule{margin-top:5px}
+  .factor{margin-bottom:6px}
+  .slider{margin-bottom:2px}
+  .slider input{height:18px}
+  .ends{display:none}
+}
+@media (max-width:900px){
+  header{padding:0 14px}
+  header span.tag{display:none}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 12px;position:sticky;top:0;z-index:5;background:var(--bg)}
+  .tabs button{padding:11px;border-radius:12px;font-weight:800;background:#fff;color:var(--sub)}
+  .tabs button[aria-selected="true"]{background:var(--brand);color:#fff}
+  main{display:block;height:auto;min-height:0}
+  body[data-tab="citizen"] .board,body[data-tab="board"] .citizen{display:none}
+  .citizen{padding:0;display:block}
+  body[data-tab="board"] .citizen{display:none}
+  .phone{width:100%;height:auto;max-height:none;background:none;padding:0;box-shadow:none;border-radius:0}
+  .screen{height:auto;border-radius:0;overflow:visible}
+  .status{display:none}
+  .app{overflow:visible;padding:8px 14px 16px}
+  .toast{position:fixed;bottom:80px}
+  .nav{position:sticky;bottom:0}
+  .board{overflow:visible;padding:8px 12px 24px}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body data-level="green" data-tab="citizen">
+
+<header>
+  <div class="logo">👣</div>
+  <b>첫길벗</b>
+  <span class="tag">내 몸 상태와 남은 시간까지 살피는 첫 등교 도우미</span>
+  <span class="demo-badge">시연용 · 가상 데이터</span>
+</header>
+
+<div class="tabs" role="tablist">
+  <button role="tab" data-go="citizen" aria-selected="true">📱 시민 앱</button>
+  <button role="tab" data-go="board" aria-selected="false">🖥️ AI 분석판</button>
+</div>
+
+<main>
+  <!-- 왼쪽: 시민 앱 -->
+  <section class="citizen" aria-label="시민 앱 화면">
+    <div class="phone">
+      <div class="screen">
+        <div class="status"><span id="clock">9:35</span><span class="island"></span><span>5G ▮▮▮</span></div>
+        <div class="app" id="app">
+          <div class="hello" id="top-home"><small>새내기 김민지 님</small><h2>첫 수업, 같이 가요 👋</h2></div>
+
+          <div class="pcard class-card">
+            <h3>다음 수업 · 10:00</h3>
+            <strong>간호학개론</strong>
+            <p>새빛관 3층 305호</p>
+          </div>
+
+          <div class="pcard nums">
+            <div><b><span id="n-time">25</span><i>분</i></b><span>남은 시간</span></div>
+            <div><b><span id="n-dist">200</span><i>m</i></b><span>거리</span></div>
+            <div><b><span id="n-walk">3</span><i>분</i></b><span>예상 걸음</span></div>
+          </div>
+
+          <div class="pcard say" aria-live="polite">
+            <h3 id="say-title">AI 한마디</h3>
+            <p id="say-main"></p>
+            <small id="say-sub"></small>
+          </div>
+
+          <div class="pcard" id="top-map">
+            <h3 id="route-name">추천 길</h3>
+            <svg class="map" id="map-phone" viewBox="0 0 400 240" role="img" aria-label="가상 캠퍼스 지도"></svg>
+            <button class="btn primary" id="go">길 안내 시작</button>
+            <div class="two" style="margin-top:8px">
+              <button class="btn soft" id="geo">📍 내 위치 확인</button>
+              <button class="btn soft" id="fake">시연 위치 사용</button>
+            </div>
+            <p class="loc" id="loc">현재 위치: 아직 확인하지 않았어요</p>
+          </div>
+
+          <div class="pcard">
+            <h3>도움이 필요할 때</h3>
+            <div class="two">
+              <button class="btn soft" data-toast="‘늦을 것 같아요’ 알림 예시예요. 시연 화면이라 실제로 전송되지 않아요.">⏱ 지각 알리기</button>
+              <button class="btn soft" data-toast="학생지원센터 연결 예시예요. 시연 화면이라 실제로 연결되지 않아요.">🙋 도움 창구</button>
+            </div>
+          </div>
+
+          <div class="pcard" id="top-todo">
+            <h3>이번 주 챙길 일</h3>
+            <div class="todo"><em>💼</em><div><b>근로장학 신청 확인</b><span>신청 일정과 자격은 학교 공지에서 확인해요</span></div></div>
+            <div class="todo"><em>🗺️</em><div><b>학교 건물 위치 익히기</b><span>새빛관 · 도서관 · 학생회관</span></div></div>
+            <div class="todo"><em>🏥</em><div><b>보건실 위치 확인</b><span>어지럽거나 아플 때 쉬어 가요</span></div></div>
+          </div>
+        </div>
+        <div class="toast" id="toast" role="status"></div>
+        <nav class="nav">
+          <button class="on" data-jump="top-home"><b>🏠</b>홈</button>
+          <button data-jump="top-map"><b>🧭</b>길 안내</button>
+          <button data-jump="top-todo"><b>✅</b>챙길 일</button>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- 오른쪽: AI 상황판 -->
+  <section class="board" aria-label="AI 도시 분석 상황판">
+    <div class="board-head">
+      <div><h2>AI 도시 분석 상황판</h2><p>지금 이 학생에게 도움이 얼마나 급한가?</p></div>
+      <div class="scenes">
+        <button class="scene on" data-scene="0">🟢 여유 있는 신입생</button>
+        <button class="scene" data-scene="1">🟡 길 잃은 유학생</button>
+        <button class="scene" data-scene="2">🔴 다리가 불편한 학생</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card score">
+        <div class="ring" id="ring" style="--p:18"><div><b id="score">18</b><span>/ 100점</span></div></div>
+        <div class="level" id="level">평상시</div>
+        <p class="rule" id="rule"></p>
+      </div>
+
+      <div class="card">
+        <h3>캠퍼스 지도 <small>가상 지도</small></h3>
+        <svg class="map" id="map-board" viewBox="0 0 400 240" role="img" aria-label="가상 캠퍼스 지도"></svg>
+        <div class="legend"><span>🔵 현재 위치</span><span>📍 새빛관 305호</span><span id="legend-route"></span></div>
+      </div>
+
+      <div class="card">
+        <h3>점수 근거 <small>전공 점수표</small></h3>
+        <div id="factors"></div>
+      </div>
+
+      <div class="card">
+        <h3>현장 상황 조절 <small>밀어서 바꿔 보세요</small></h3>
+        <div class="slider"><label for="body">🦵 몸 불편 정도 <output id="o-body"></output></label><input type="range" id="body" min="0" max="10" value="1"><div class="ends"><span>편안함</span><span>걷기 매우 힘듦</span></div></div>
+        <div class="slider"><label for="mins">⏰ 수업까지 남은 시간 <output id="o-mins"></output></label><input type="range" id="mins" min="5" max="30" value="25"><div class="ends"><span>5분</span><span>30분</span></div></div>
+        <div class="slider"><label for="dist">📍 강의실까지 거리 <output id="o-dist"></output></label><input type="range" id="dist" min="0" max="600" step="10" value="200"><div class="ends"><span>0m</span><span>600m</span></div></div>
+        <div class="slider"><label for="lang">💬 길 찾기 어려움 <output id="o-lang"></output></label><input type="range" id="lang" min="0" max="10" value="1"><div class="ends"><span>혼자 가능</span><span>안내 이해가 어려움</span></div></div>
+      </div>
+
+      <div class="card reason">
+        <h3>AI가 이렇게 판단했어요</h3>
+        <p id="reason"></p>
+        <small>점수는 저희 팀이 정한 초기 기준이며 검증된 의학 기준이 아니에요. 걷는 속도는 분당 70m(몸 불편 7 이상은 40m)로 가정했어요. 이 화면은 정해진 규칙으로 계산하는 시연판이에요.</small>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const SCENES = [
+  {body:1, mins:25, dist:200, lang:1},
+  {body:2, mins:15, dist:400, lang:9},
+  {body:8, mins:5,  dist:400, lang:3}
+];
+const FACTORS = [
+  {name:"🦵 몸 상태·걷기 불편 (물리치료·간호)", weight:30, sub:s => s.body * 10},
+  {name:"⏰ 시간의 촉박함 (간호)",            weight:30, sub:s => (30 - s.mins) * 4},
+  {name:"📍 이동 거리 부담 (물리치료)",       weight:20, sub:s => s.dist / 6},
+  {name:"💬 말·길 찾기 어려움 (사회복지)",    weight:20, sub:s => s.lang * 10}
+];
+
+function judge(s){
+  const points = FACTORS.map(f => f.sub(s) * f.weight / 100);
+  const score = Math.round(points.reduce((a,b) => a + b, 0));
+  const speed = s.body >= 7 ? 40 : 70;
+  const walk = Math.ceil(s.dist / speed);
+  const late = s.dist / speed > s.mins;
+  const safety = s.body >= 7 && late;
+  const level = (safety || score >= 70) ? "red" : score >= 40 ? "yellow" : "green";
+  return {points, score, walk, late, safety, level};
+}
+
+function message(s, r){
+  if (r.safety) return [`뛰지 마세요. 약 ${r.walk}분 걸려요.`, "교수님께 늦는다고 알리고, 계단 없는 길로 천천히 가요."];
+  if (r.late)   return [`약 ${r.walk}분 걸려 조금 늦을 수 있어요.`, "뛰지 말고 지각 알리기를 눌러 주세요."];
+  if (r.level === "red") return ["지금 출발해요. 도움을 함께 받을까요?", "도움 창구를 누르면 안내를 받을 수 있어요."];
+  if (s.lang >= 7) return ["천천히 따라오세요. 파란 선을 따라가면 돼요. 🔵➡️📍", `걸어서 ${r.walk}분이에요. 어려우면 ‘도움 창구’를 눌러요.`];
+  if (r.level === "yellow") return [`지금 출발하면 좋아요. 약 ${r.walk}분 걸려요.`, s.body >= 5 ? "계단 없는 길로 안내할게요." : "건물 이름 ‘새빛관’을 확인하며 가요."];
+  return [`여유 있어요. 천천히 걸으면 ${r.walk}분쯤 걸려요.`, "가는 길에 도서관 위치도 익혀 두세요."];
+}
+
+function drawMap(svg, flat){
+  const path = flat ? "M45 205 L150 205 L150 150 L275 150 L275 92 L330 92"
+                    : "M45 205 L105 165 L200 115 L275 92 L330 92";
+  const box = (x,y,w,h,name,fill="#dfe4ef") =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${fill}"/><text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle" font-size="12" font-weight="700" fill="#4a5470">${name}</text>`;
+  svg.innerHTML =
+    `<rect width="400" height="240" fill="#f0f4ee"/>
+     <path d="M0 205H400M150 0V240M0 150H400M275 0V240" stroke="#fff" stroke-width="13" fill="none"/>
+     <circle cx="370" cy="185" r="12" fill="#cfe5c8"/><circle cx="345" cy="178" r="9" fill="#cfe5c8"/>
+     ${box(30,35,95,70,"도서관")}${box(172,28,82,54,"학생회관")}${box(170,168,88,27,"인문관")}${box(32,120,78,24,"보건실","#fde2e4")}
+     ${box(296,32,86,46,"새빛관","#cfd6ff")}
+     <path d="M225 112 L245 135" stroke="#c9b9a0" stroke-width="9" stroke-dasharray="3 3"/><text x="250" y="130" font-size="10" fill="#8a7450">계단</text>
+     <path d="${path}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+     <path d="${path}" fill="none" stroke="#3550e8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+     <circle cx="45" cy="205" r="13" fill="#3550e8" opacity=".2"/><circle cx="45" cy="205" r="7" fill="#3550e8" stroke="#fff" stroke-width="3"/>
+     <text x="45" y="230" text-anchor="middle" font-size="11" fill="#4a5470">정문</text>
+     <text x="330" y="99" text-anchor="middle" font-size="24">📍</text>`;
+}
+
+function render(){
+  const s = {body:+$("body").value, mins:+$("mins").value, dist:+$("dist").value, lang:+$("lang").value};
+  const r = judge(s);
+  const flat = s.body >= 5;
+  const [main, sub] = message(s, r);
+
+  document.body.dataset.level = r.level;
+  $("o-body").textContent = s.body + " / 10";
+  $("o-mins").textContent = s.mins + "분";
+  $("o-dist").textContent = s.dist + "m";
+  $("o-lang").textContent = s.lang + " / 10";
+
+  $("clock").textContent = "9:" + String(60 - s.mins).padStart(2,"0");
+  $("n-time").textContent = s.mins;
+  $("n-dist").textContent = s.dist;
+  $("n-walk").textContent = r.walk;
+  $("say-title").textContent = {green:"🟢 AI 한마디 · 여유", yellow:"🟡 AI 한마디 · 주의", red:"🔴 AI 한마디 · 긴급"}[r.level];
+  $("say-main").textContent = main;
+  $("say-sub").textContent = sub;
+
+  $("score").textContent = r.score;
+  $("ring").style.setProperty("--p", r.score);
+  $("level").textContent = {green:"평상시", yellow:"주의 필요", red:"긴급 상황"}[r.level];
+  $("rule").textContent = r.safety ? "⚠ 안전 규칙 작동: 몸 불편 + 제시간 도착 어려움" : "안전 규칙: 해당 없음";
+  $("rule").className = r.safety ? "rule hit" : "rule";
+
+  $("factors").innerHTML = FACTORS.map((f,i) =>
+    `<div class="factor"><div><span>${f.name}</span><span>${r.points[i].toFixed(1)} / ${f.weight}</span></div><div class="bar"><i style="width:${r.points[i] / f.weight * 100}%"></i></div></div>`).join("");
+
+  const top = r.points.indexOf(Math.max(...r.points));
+  const topName = ["몸 상태","남은 시간","이동 거리","길 찾기 어려움"][top];
+  $("reason").textContent =
+    `총 ${r.score}점이에요. 가장 크게 영향을 준 요소는 ‘${topName}’(${r.points[top].toFixed(1)}점)이에요. ` +
+    `예상 걸음 ${r.walk}분, 남은 시간 ${s.mins}분이라 ${r.late ? "제시간 도착이 어려워요." : "제시간에 도착할 수 있어요."} ` +
+    (r.safety ? "안전 규칙에 따라 긴급으로 판단하고, 서두르지 않도록 안내해요." : "");
+
+  const route = flat ? "계단 없는 길" : "가장 빠른 길";
+  $("route-name").textContent = "추천 길 · " + route;
+  $("legend-route").textContent = "━ " + route;
+  drawMap($("map-phone"), flat);
+  drawMap($("map-board"), flat);
+
+  document.querySelectorAll(".scene").forEach((b,i) =>
+    b.classList.toggle("on", Object.entries(SCENES[i]).every(([k,v]) => s[k] === v)));
+}
+
+let toastTimer;
+function toast(text){
+  $("toast").textContent = text;
+  $("toast").classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2800);
+}
+
+["body","mins","dist","lang"].forEach(id => $(id).addEventListener("input", render));
+document.querySelectorAll(".scene").forEach(b => b.addEventListener("click", () => {
+  Object.entries(SCENES[b.dataset.scene]).forEach(([k,v]) => $(k).value = v);
+  render();
+}));
+document.querySelectorAll("[data-toast]").forEach(b => b.addEventListener("click", () => toast(b.dataset.toast)));
+document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => {
+  document.body.dataset.tab = b.dataset.go;
+  document.querySelectorAll("[data-go]").forEach(x => x.setAttribute("aria-selected", x === b));
+  window.scrollTo(0,0);
+}));
+document.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click", () => {
+  $(b.dataset.jump).scrollIntoView({behavior:"smooth", block:"nearest"});
+  document.querySelectorAll("[data-jump]").forEach(x => x.classList.toggle("on", x === b));
+}));
+$("go").addEventListener("click", () => toast(`안내 시작! 파란 선을 따라 새빛관까지 약 ${$("n-walk").textContent}분이에요.`));
+$("fake").addEventListener("click", () => $("loc").textContent = "현재 위치: 정문 (시연 위치)");
+$("geo").addEventListener("click", () => {
+  if (!navigator.geolocation) { $("loc").textContent = "이 브라우저는 위치 확인을 지원하지 않아요. ‘시연 위치 사용’을 눌러 주세요."; return; }
+  $("loc").textContent = "현재 위치 확인 중…";
+  navigator.geolocation.getCurrentPosition(
+    p => $("loc").textContent = `위치 확인 완료 (오차 약 ${Math.round(p.coords.accuracy)}m). 지도는 가상이라 반영되지 않아요.`,
+    () => $("loc").textContent = "위치를 확인하지 못했어요. ‘시연 위치 사용’을 눌러 주세요.",
+    {timeout:8000}
+  );
+});
+
+// 게시된 화면(액자 안)에서는 위치 확인이 막혀 있어 시연 위치 버튼만 보여줍니다.
+if (window.self !== window.top) {
+  $("geo").hidden = true;
+  $("geo").style.display = "none";
+  $("fake").style.gridColumn = "1 / -1";
+}
+
+// 새 버전으로 바뀌어도 막대 위치를 유지합니다.
+const IDS = ["body","mins","dist","lang"];
+function start(saved){
+  IDS.forEach(id => { if (saved && saved[id] !== undefined) $(id).value = saved[id]; });
+  render();
+}
+window.claude?.hot?.snapshot(() => Object.fromEntries(IDS.map(id => [id, $(id).value])));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>
