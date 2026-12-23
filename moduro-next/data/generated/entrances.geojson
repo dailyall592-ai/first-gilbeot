@@ -1,0 +1,230 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "ent-main-1",
+   "properties": {
+    "building": "main",
+    "status": "estimated"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.1317372,
+     35.2753545
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ent-b2-1",
+   "properties": {
+    "building": "b2",
+    "status": "estimated"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.1318796,
+     35.2745369
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ent-b2-2",
+   "properties": {
+    "building": "b2",
+    "status": "estimated"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.1320363,
+     35.2743108
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ent-b3-1",
+   "properties": {
+    "building": "b3",
+    "status": "estimated"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.1316435,
+     35.2748297
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ent-esports-1",
+   "properties": {
+    "building": "esports",
+    "status": "estimated"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.1315908,
+     35.276253
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ent-pureun-1",
+   "properties": {
+    "building": "pureun",
+    "status": "estimated"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.1321931,
+     35.2762021
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ent-okseol-1",
+   "properties": {
+    "building": "okseol",
+    "status": "estimated"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.1318633,
+     35.2761378
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ent-gyomun-1",
+   "properties": {
+    "building": "gyomun",
+    "status": "estimated"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.1326147,
+     35.2746478
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ent-gyomun-2",
+   "properties": {
+    "building": "gyomun",
+    "status": "estimated"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.1321079,
+     35.2744088
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ent-cheyuk-1",
+   "properties": {
+    "building": "cheyuk",
+    "status": "estimated"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.1321158,
+     35.2779737
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ent-uam-1",
+   "properties": {
+    "building": "uam",
+    "status": "estimated"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.1313839,
+     35.2760122
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ent-seungji-1",
+   "properties": {
+    "building": "seungji",
+    "status": "estimated"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.1310854,
+     35.2755929
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ent-cheongnam-1",
+   "properties": {
+    "building": "cheongnam",
+    "status": "estimated"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.132799,
+     35.2775281
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ent-galmoe-1",
+   "properties": {
+    "building": "galmoe",
+    "status": "estimated"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.1318269,
+     35.2770636
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ent-seolsan-1",
+   "properties": {
+    "building": "seolsan",
+    "status": "estimated"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.1317988,
+     35.2777107
+    ]
+   }
+  }
+ ]
+}

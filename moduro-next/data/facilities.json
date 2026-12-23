@@ -1,0 +1,352 @@
+[
+ {
+  "id": "f1",
+  "building": "main",
+  "floor": 1,
+  "name": [
+   "교무입학처",
+   "Academic & Admissions Office",
+   "教务入学处",
+   "Phòng Đào tạo và Tuyển sinh"
+  ],
+  "kw": "교무처 입학처 수강신청 휴학 복학 성적증명서 admission",
+  "status": "documented",
+  "source": "기존 프로토타입 '안에서 길찾기'(학교 공식 층별 안내 기준)"
+ },
+ {
+  "id": "f2",
+  "building": "main",
+  "floor": 1,
+  "name": [
+   "학생취업처",
+   "Student & Career Office",
+   "学生就业处",
+   "Phòng Sinh viên và Việc làm"
+  ],
+  "kw": "학생처 취업 장학금 학생증 career scholarship",
+  "status": "documented",
+  "source": "기존 프로토타입 '안에서 길찾기'(학교 공식 층별 안내 기준)"
+ },
+ {
+  "id": "f3",
+  "building": "main",
+  "floor": 1,
+  "name": [
+   "행정처",
+   "Administration Office",
+   "行政处",
+   "Phòng Hành chính"
+  ],
+  "kw": "행정 admin",
+  "status": "documented",
+  "source": "기존 프로토타입 '안에서 길찾기'(학교 공식 층별 안내 기준)"
+ },
+ {
+  "id": "f4",
+  "building": "main",
+  "floor": 2,
+  "name": [
+   "총장실",
+   "President's Office",
+   "校长室",
+   "Văn phòng Hiệu trưởng"
+  ],
+  "kw": "",
+  "status": "documented",
+  "source": "기존 프로토타입 '안에서 길찾기'(학교 공식 층별 안내 기준)"
+ },
+ {
+  "id": "f5",
+  "building": "main",
+  "floor": 2,
+  "name": [
+   "기획처",
+   "Planning Office",
+   "企划处",
+   "Phòng Kế hoạch"
+  ],
+  "kw": "",
+  "status": "documented",
+  "source": "기존 프로토타입 '안에서 길찾기'(학교 공식 층별 안내 기준)"
+ },
+ {
+  "id": "f6",
+  "building": "main",
+  "floor": 2,
+  "name": [
+   "학생상담지원센터",
+   "Student Counseling Center",
+   "学生咨询中心",
+   "Trung tâm Tư vấn Sinh viên"
+  ],
+  "kw": "상담 counseling",
+  "status": "documented",
+  "source": "기존 프로토타입 '안에서 길찾기'(학교 공식 층별 안내 기준)"
+ },
+ {
+  "id": "f7",
+  "building": "main",
+  "floor": 3,
+  "name": [
+   "전산종합실습실",
+   "Computer Lab",
+   "计算机实训室",
+   "Phòng thực hành máy tính"
+  ],
+  "kw": "컴퓨터 computer",
+  "status": "documented",
+  "source": "기존 프로토타입 '안에서 길찾기'(학교 공식 층별 안내 기준)"
+ },
+ {
+  "id": "f8",
+  "building": "main",
+  "floor": 4,
+  "name": [
+   "산학협력단",
+   "Industry Cooperation Office",
+   "产学合作团",
+   "Văn phòng Hợp tác Doanh nghiệp"
+  ],
+  "kw": "산학",
+  "status": "documented",
+  "source": "기존 프로토타입 '안에서 길찾기'(학교 공식 층별 안내 기준)"
+ },
+ {
+  "id": "f9",
+  "building": "b2",
+  "floor": 1,
+  "name": [
+   "총학생회의실",
+   "Student Council Room",
+   "学生会室",
+   "Phòng Hội sinh viên"
+  ],
+  "kw": "학생회",
+  "status": "documented",
+  "source": "기존 프로토타입 '안에서 길찾기'(학교 공식 층별 안내 기준)"
+ },
+ {
+  "id": "f10",
+  "building": "b2",
+  "floor": 1,
+  "name": [
+   "전공동아리실",
+   "Major Club Room",
+   "专业社团室",
+   "Phòng CLB chuyên ngành"
+  ],
+  "kw": "동아리 club",
+  "status": "documented",
+  "source": "기존 프로토타입 '안에서 길찾기'(학교 공식 층별 안내 기준)"
+ },
+ {
+  "id": "f11",
+  "building": "b2",
+  "floor": 2,
+  "name": [
+   "기능훈련실습실",
+   "Physical Therapy Training Lab",
+   "功能训练室",
+   "Phòng thực hành phục hồi"
+  ],
+  "kw": "물리치료과",
+  "status": "documented",
+  "source": "기존 프로토타입 '안에서 길찾기'(학교 공식 층별 안내 기준)"
+ },
+ {
+  "id": "f12",
+  "building": "b2",
+  "floor": 2,
+  "name": [
+   "유공압실습실",
+   "Hydraulics Lab",
+   "液压实训室",
+   "Phòng thực hành thủy khí"
+  ],
+  "kw": "특수장비",
+  "status": "documented",
+  "source": "기존 프로토타입 '안에서 길찾기'(학교 공식 층별 안내 기준)"
+ },
+ {
+  "id": "f13",
+  "building": "b2",
+  "floor": 3,
+  "name": [
+   "드론과 기초실습실",
+   "Drone Basic Lab",
+   "无人机基础室",
+   "Phòng thực hành drone"
+  ],
+  "kw": "드론 drone",
+  "status": "documented",
+  "source": "기존 프로토타입 '안에서 길찾기'(학교 공식 층별 안내 기준)"
+ },
+ {
+  "id": "f14",
+  "building": "b2",
+  "floor": 4,
+  "name": [
+   "드론과 유무선실습실",
+   "Drone Communication Lab",
+   "无人机通信室",
+   "Phòng thực hành truyền thông drone"
+  ],
+  "kw": "드론 drone",
+  "status": "documented",
+  "source": "기존 프로토타입 '안에서 길찾기'(학교 공식 층별 안내 기준)"
+ },
+ {
+  "id": "f15",
+  "building": "b2",
+  "floor": 5,
+  "name": [
+   "치위생과 실습실",
+   "Dental Hygiene Lab",
+   "口腔卫生实训室",
+   "Phòng thực hành nha khoa"
+  ],
+  "kw": "치위생 dental",
+  "status": "documented",
+  "source": "기존 프로토타입 '안에서 길찾기'(학교 공식 층별 안내 기준)"
+ },
+ {
+  "id": "f16",
+  "building": "b3",
+  "floor": 1,
+  "name": [
+   "건축과",
+   "Architecture",
+   "建筑系",
+   "Khoa Kiến trúc"
+  ],
+  "kw": "건축 architecture",
+  "status": "documented",
+  "source": "기존 프로토타입 '안에서 길찾기'(학교 공식 층별 안내 기준)"
+ },
+ {
+  "id": "f17",
+  "building": "b3",
+  "floor": 2,
+  "name": [
+   "물리치료과",
+   "Physical Therapy",
+   "物理治疗系",
+   "Khoa Vật lý trị liệu"
+  ],
+  "kw": "물리치료 physical therapy",
+  "status": "documented",
+  "source": "기존 프로토타입 '안에서 길찾기'(학교 공식 층별 안내 기준)"
+ },
+ {
+  "id": "f18",
+  "building": "b3",
+  "floor": 3,
+  "name": [
+   "대체의학과",
+   "Alternative Medicine",
+   "替代医学系",
+   "Khoa Y học thay thế"
+  ],
+  "kw": "대체의학",
+  "status": "documented",
+  "source": "기존 프로토타입 '안에서 길찾기'(학교 공식 층별 안내 기준)"
+ },
+ {
+  "id": "f19",
+  "building": "b3",
+  "floor": 3,
+  "name": [
+   "치위생과",
+   "Dental Hygiene",
+   "口腔卫生系",
+   "Khoa Vệ sinh răng miệng"
+  ],
+  "kw": "치위생 dental",
+  "status": "documented",
+  "source": "기존 프로토타입 '안에서 길찾기'(학교 공식 층별 안내 기준)"
+ },
+ {
+  "id": "f20",
+  "building": "b3",
+  "floor": 3,
+  "name": [
+   "전투부사관과",
+   "Military NCO Studies",
+   "军士系",
+   "Khoa Hạ sĩ quan"
+  ],
+  "kw": "부사관 군사",
+  "status": "documented",
+  "source": "기존 프로토타입 '안에서 길찾기'(학교 공식 층별 안내 기준)"
+ },
+ {
+  "id": "f21",
+  "building": "b3",
+  "floor": 5,
+  "name": [
+   "학생휴게실",
+   "Student Lounge",
+   "学生休息室",
+   "Phòng nghỉ sinh viên"
+  ],
+  "kw": "휴식 쉬는 곳 휴게실 lounge",
+  "status": "documented",
+  "source": "기존 프로토타입 '안에서 길찾기'(학교 공식 층별 안내 기준)"
+ },
+ {
+  "id": "f22",
+  "building": "esports",
+  "floor": 1,
+  "name": [
+   "e-sports Arena",
+   "e-Sports Arena",
+   "电竞馆",
+   "Nhà thi đấu e-Sports"
+  ],
+  "kw": "이스포츠 경기장",
+  "status": "documented",
+  "source": "기존 프로토타입 '안에서 길찾기'(학교 공식 층별 안내 기준)"
+ },
+ {
+  "id": "cafeteria",
+  "building": "seungji",
+  "floor": -1,
+  "name": [
+   "학생식당",
+   "Student Cafeteria",
+   "学生食堂",
+   "Nhà ăn sinh viên"
+  ],
+  "kw": "식당 밥 점심 cafeteria food căng tin",
+  "status": "documented",
+  "source": "사용자 제공 기존 QR 기록"
+ },
+ {
+  "id": "library",
+  "building": "seungji",
+  "floor": null,
+  "name": [
+   "중앙도서관",
+   "Central Library",
+   "中央图书馆",
+   "Thư viện trung tâm"
+  ],
+  "kw": "도서관 책 열람실 library",
+  "status": "documented",
+  "source": "사용자 제공 기존 QR 기록"
+ },
+ {
+  "id": "uamoffice",
+  "building": "uam",
+  "floor": null,
+  "name": [
+   "우암관 학과사무실",
+   "Department Office (Uam)",
+   "友岩馆系办公室",
+   "Văn phòng khoa (Uam)"
+  ],
+  "kw": "학과 사무실 department office",
+  "status": "documented",
+  "source": "사용자 제공 기존 QR 기록"
+ }
+]

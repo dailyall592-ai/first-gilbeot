@@ -1,0 +1,7874 @@
+{
+ "virtual": true,
+ "note": "가상 비콘 데이터. 실제로 설치된 비콘이 아님. 위치, 번호, 신호 값은 모두 시험용으로 만든 것. 학교의 실제 비콘 자료를 받으면 beacons 목록을 바꿀 것",
+ "created": "2026-12-23",
+ "uuid": "00000000-0000-4000-8000-000000000001",
+ "majorRule": "건물 번호 x 100 + 층. 지하 1층은 91, 지하 2층은 92",
+ "positionUnit": "캠퍼스 로컬 미터(원점 기준 동쪽 x, 북쪽 y)",
+ "signalModel": {
+  "txPowerAt1m": -59,
+  "pathLossExponent": 2.2,
+  "floorLossDb": 18,
+  "noiseDb": 3,
+  "minRssi": -92,
+  "note": "모두 가정한 값. 1픽셀 0.03m도 실제로 잰 값이 아님"
+ },
+ "count": 561,
+ "status": "demo",
+ "beacons": [
+  {
+   "id": "VB-101-01",
+   "major": 101,
+   "minor": 1,
+   "building": "main",
+   "floor": 1,
+   "level": "main:1",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    -31.58,
+    -149.69
+   ]
+  },
+  {
+   "id": "VB-101-02",
+   "major": 101,
+   "minor": 2,
+   "building": "main",
+   "floor": 1,
+   "level": "main:1",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    34.9,
+    -74
+   ]
+  },
+  {
+   "id": "VB-101-03",
+   "major": 101,
+   "minor": 3,
+   "building": "main",
+   "floor": 1,
+   "level": "main:1",
+   "type": "stair",
+   "name": "가운데 계단",
+   "at": [
+    -2.12,
+    -108.53
+   ]
+  },
+  {
+   "id": "VB-101-04",
+   "major": 101,
+   "minor": 4,
+   "building": "main",
+   "floor": 1,
+   "level": "main:1",
+   "type": "entrance",
+   "name": "로비 입구",
+   "at": [
+    4.42,
+    -114.27
+   ]
+  },
+  {
+   "id": "VB-101-05",
+   "major": 101,
+   "minor": 5,
+   "building": "main",
+   "floor": 1,
+   "level": "main:1",
+   "type": "corridor",
+   "name": "1108 근처",
+   "at": [
+    -32.8,
+    -146.82
+   ]
+  },
+  {
+   "id": "VB-101-06",
+   "major": 101,
+   "minor": 6,
+   "building": "main",
+   "floor": 1,
+   "level": "main:1",
+   "type": "corridor",
+   "name": "1108 근처",
+   "at": [
+    -25.77,
+    -138.82
+   ]
+  },
+  {
+   "id": "VB-101-07",
+   "major": 101,
+   "minor": 7,
+   "building": "main",
+   "floor": 1,
+   "level": "main:1",
+   "type": "corridor",
+   "name": "1106 근처",
+   "at": [
+    -18.74,
+    -130.81
+   ]
+  },
+  {
+   "id": "VB-101-08",
+   "major": 101,
+   "minor": 8,
+   "building": "main",
+   "floor": 1,
+   "level": "main:1",
+   "type": "corridor",
+   "name": "1106 근처",
+   "at": [
+    -11.7,
+    -122.8
+   ]
+  },
+  {
+   "id": "VB-101-09",
+   "major": 101,
+   "minor": 9,
+   "building": "main",
+   "floor": 1,
+   "level": "main:1",
+   "type": "corridor",
+   "name": "로비 근처",
+   "at": [
+    -4.67,
+    -114.8
+   ]
+  },
+  {
+   "id": "VB-101-10",
+   "major": 101,
+   "minor": 10,
+   "building": "main",
+   "floor": 1,
+   "level": "main:1",
+   "type": "corridor",
+   "name": "로비 근처",
+   "at": [
+    2.36,
+    -106.79
+   ]
+  },
+  {
+   "id": "VB-101-11",
+   "major": 101,
+   "minor": 11,
+   "building": "main",
+   "floor": 1,
+   "level": "main:1",
+   "type": "corridor",
+   "name": "1105 근처",
+   "at": [
+    9.39,
+    -98.78
+   ]
+  },
+  {
+   "id": "VB-101-12",
+   "major": 101,
+   "minor": 12,
+   "building": "main",
+   "floor": 1,
+   "level": "main:1",
+   "type": "corridor",
+   "name": "1105 근처",
+   "at": [
+    16.42,
+    -90.78
+   ]
+  },
+  {
+   "id": "VB-101-13",
+   "major": 101,
+   "minor": 13,
+   "building": "main",
+   "floor": 1,
+   "level": "main:1",
+   "type": "corridor",
+   "name": "복도",
+   "at": [
+    23.46,
+    -82.77
+   ]
+  },
+  {
+   "id": "VB-101-14",
+   "major": 101,
+   "minor": 14,
+   "building": "main",
+   "floor": 1,
+   "level": "main:1",
+   "type": "corridor",
+   "name": "복도",
+   "at": [
+    30.49,
+    -74.76
+   ]
+  },
+  {
+   "id": "VB-102-01",
+   "major": 102,
+   "minor": 1,
+   "building": "main",
+   "floor": 2,
+   "level": "main:2",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    -31.58,
+    -149.65
+   ]
+  },
+  {
+   "id": "VB-102-02",
+   "major": 102,
+   "minor": 2,
+   "building": "main",
+   "floor": 2,
+   "level": "main:2",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    34.9,
+    -73.96
+   ]
+  },
+  {
+   "id": "VB-102-03",
+   "major": 102,
+   "minor": 3,
+   "building": "main",
+   "floor": 2,
+   "level": "main:2",
+   "type": "stair",
+   "name": "가운데 계단",
+   "at": [
+    -4.54,
+    -106.38
+   ]
+  },
+  {
+   "id": "VB-102-04",
+   "major": 102,
+   "minor": 4,
+   "building": "main",
+   "floor": 2,
+   "level": "main:2",
+   "type": "corridor",
+   "name": "1210 근처",
+   "at": [
+    -33.29,
+    -144.64
+   ]
+  },
+  {
+   "id": "VB-102-05",
+   "major": 102,
+   "minor": 5,
+   "building": "main",
+   "floor": 2,
+   "level": "main:2",
+   "type": "corridor",
+   "name": "1210 근처",
+   "at": [
+    -26.45,
+    -136.85
+   ]
+  },
+  {
+   "id": "VB-102-06",
+   "major": 102,
+   "minor": 6,
+   "building": "main",
+   "floor": 2,
+   "level": "main:2",
+   "type": "corridor",
+   "name": "1207 근처",
+   "at": [
+    -19.6,
+    -129.05
+   ]
+  },
+  {
+   "id": "VB-102-07",
+   "major": 102,
+   "minor": 7,
+   "building": "main",
+   "floor": 2,
+   "level": "main:2",
+   "type": "corridor",
+   "name": "1207 근처",
+   "at": [
+    -12.75,
+    -121.26
+   ]
+  },
+  {
+   "id": "VB-102-08",
+   "major": 102,
+   "minor": 8,
+   "building": "main",
+   "floor": 2,
+   "level": "main:2",
+   "type": "corridor",
+   "name": "1206 근처",
+   "at": [
+    -5.91,
+    -113.46
+   ]
+  },
+  {
+   "id": "VB-102-09",
+   "major": 102,
+   "minor": 9,
+   "building": "main",
+   "floor": 2,
+   "level": "main:2",
+   "type": "corridor",
+   "name": "1206 근처",
+   "at": [
+    0.94,
+    -105.67
+   ]
+  },
+  {
+   "id": "VB-102-10",
+   "major": 102,
+   "minor": 10,
+   "building": "main",
+   "floor": 2,
+   "level": "main:2",
+   "type": "corridor",
+   "name": "1206 근처",
+   "at": [
+    7.79,
+    -97.87
+   ]
+  },
+  {
+   "id": "VB-102-11",
+   "major": 102,
+   "minor": 11,
+   "building": "main",
+   "floor": 2,
+   "level": "main:2",
+   "type": "corridor",
+   "name": "1204 근처",
+   "at": [
+    14.63,
+    -90.08
+   ]
+  },
+  {
+   "id": "VB-102-12",
+   "major": 102,
+   "minor": 12,
+   "building": "main",
+   "floor": 2,
+   "level": "main:2",
+   "type": "corridor",
+   "name": "1203 근처",
+   "at": [
+    21.48,
+    -82.28
+   ]
+  },
+  {
+   "id": "VB-102-13",
+   "major": 102,
+   "minor": 13,
+   "building": "main",
+   "floor": 2,
+   "level": "main:2",
+   "type": "corridor",
+   "name": "1201 근처",
+   "at": [
+    28.32,
+    -74.49
+   ]
+  },
+  {
+   "id": "VB-103-01",
+   "major": 103,
+   "minor": 1,
+   "building": "main",
+   "floor": 3,
+   "level": "main:3",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    -31.58,
+    -149.65
+   ]
+  },
+  {
+   "id": "VB-103-02",
+   "major": 103,
+   "minor": 2,
+   "building": "main",
+   "floor": 3,
+   "level": "main:3",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    34.9,
+    -73.96
+   ]
+  },
+  {
+   "id": "VB-103-03",
+   "major": 103,
+   "minor": 3,
+   "building": "main",
+   "floor": 3,
+   "level": "main:3",
+   "type": "stair",
+   "name": "가운데 계단",
+   "at": [
+    -4.54,
+    -106.38
+   ]
+  },
+  {
+   "id": "VB-103-04",
+   "major": 103,
+   "minor": 4,
+   "building": "main",
+   "floor": 3,
+   "level": "main:3",
+   "type": "corridor",
+   "name": "1309 근처",
+   "at": [
+    -33.29,
+    -144.64
+   ]
+  },
+  {
+   "id": "VB-103-05",
+   "major": 103,
+   "minor": 5,
+   "building": "main",
+   "floor": 3,
+   "level": "main:3",
+   "type": "corridor",
+   "name": "1308 근처",
+   "at": [
+    -26.45,
+    -136.85
+   ]
+  },
+  {
+   "id": "VB-103-06",
+   "major": 103,
+   "minor": 6,
+   "building": "main",
+   "floor": 3,
+   "level": "main:3",
+   "type": "corridor",
+   "name": "1307 근처",
+   "at": [
+    -19.6,
+    -129.05
+   ]
+  },
+  {
+   "id": "VB-103-07",
+   "major": 103,
+   "minor": 7,
+   "building": "main",
+   "floor": 3,
+   "level": "main:3",
+   "type": "corridor",
+   "name": "1306 근처",
+   "at": [
+    -12.75,
+    -121.26
+   ]
+  },
+  {
+   "id": "VB-103-08",
+   "major": 103,
+   "minor": 8,
+   "building": "main",
+   "floor": 3,
+   "level": "main:3",
+   "type": "corridor",
+   "name": "1304 근처",
+   "at": [
+    -5.91,
+    -113.46
+   ]
+  },
+  {
+   "id": "VB-103-09",
+   "major": 103,
+   "minor": 9,
+   "building": "main",
+   "floor": 3,
+   "level": "main:3",
+   "type": "corridor",
+   "name": "1304 근처",
+   "at": [
+    0.94,
+    -105.67
+   ]
+  },
+  {
+   "id": "VB-103-10",
+   "major": 103,
+   "minor": 10,
+   "building": "main",
+   "floor": 3,
+   "level": "main:3",
+   "type": "corridor",
+   "name": "1303 근처",
+   "at": [
+    7.79,
+    -97.87
+   ]
+  },
+  {
+   "id": "VB-103-11",
+   "major": 103,
+   "minor": 11,
+   "building": "main",
+   "floor": 3,
+   "level": "main:3",
+   "type": "corridor",
+   "name": "1302 근처",
+   "at": [
+    14.63,
+    -90.08
+   ]
+  },
+  {
+   "id": "VB-103-12",
+   "major": 103,
+   "minor": 12,
+   "building": "main",
+   "floor": 3,
+   "level": "main:3",
+   "type": "corridor",
+   "name": "1301 근처",
+   "at": [
+    21.48,
+    -82.28
+   ]
+  },
+  {
+   "id": "VB-103-13",
+   "major": 103,
+   "minor": 13,
+   "building": "main",
+   "floor": 3,
+   "level": "main:3",
+   "type": "corridor",
+   "name": "STUDIO5, LIFE STUDIO 근처",
+   "at": [
+    28.32,
+    -74.49
+   ]
+  },
+  {
+   "id": "VB-104-01",
+   "major": 104,
+   "minor": 1,
+   "building": "main",
+   "floor": 4,
+   "level": "main:4",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    -31.58,
+    -149.65
+   ]
+  },
+  {
+   "id": "VB-104-02",
+   "major": 104,
+   "minor": 2,
+   "building": "main",
+   "floor": 4,
+   "level": "main:4",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    34.9,
+    -73.96
+   ]
+  },
+  {
+   "id": "VB-104-03",
+   "major": 104,
+   "minor": 3,
+   "building": "main",
+   "floor": 4,
+   "level": "main:4",
+   "type": "stair",
+   "name": "가운데 계단",
+   "at": [
+    -4.54,
+    -106.38
+   ]
+  },
+  {
+   "id": "VB-104-04",
+   "major": 104,
+   "minor": 4,
+   "building": "main",
+   "floor": 4,
+   "level": "main:4",
+   "type": "corridor",
+   "name": "1416 근처",
+   "at": [
+    -33.29,
+    -144.64
+   ]
+  },
+  {
+   "id": "VB-104-05",
+   "major": 104,
+   "minor": 5,
+   "building": "main",
+   "floor": 4,
+   "level": "main:4",
+   "type": "corridor",
+   "name": "1416 근처",
+   "at": [
+    -26.45,
+    -136.85
+   ]
+  },
+  {
+   "id": "VB-104-06",
+   "major": 104,
+   "minor": 6,
+   "building": "main",
+   "floor": 4,
+   "level": "main:4",
+   "type": "corridor",
+   "name": "1413 근처",
+   "at": [
+    -19.6,
+    -129.05
+   ]
+  },
+  {
+   "id": "VB-104-07",
+   "major": 104,
+   "minor": 7,
+   "building": "main",
+   "floor": 4,
+   "level": "main:4",
+   "type": "corridor",
+   "name": "1413 근처",
+   "at": [
+    -12.75,
+    -121.26
+   ]
+  },
+  {
+   "id": "VB-104-08",
+   "major": 104,
+   "minor": 8,
+   "building": "main",
+   "floor": 4,
+   "level": "main:4",
+   "type": "corridor",
+   "name": "1410 근처",
+   "at": [
+    -5.91,
+    -113.46
+   ]
+  },
+  {
+   "id": "VB-104-09",
+   "major": 104,
+   "minor": 9,
+   "building": "main",
+   "floor": 4,
+   "level": "main:4",
+   "type": "corridor",
+   "name": "1410 근처",
+   "at": [
+    0.94,
+    -105.67
+   ]
+  },
+  {
+   "id": "VB-104-10",
+   "major": 104,
+   "minor": 10,
+   "building": "main",
+   "floor": 4,
+   "level": "main:4",
+   "type": "corridor",
+   "name": "1408 근처",
+   "at": [
+    7.79,
+    -97.87
+   ]
+  },
+  {
+   "id": "VB-104-11",
+   "major": 104,
+   "minor": 11,
+   "building": "main",
+   "floor": 4,
+   "level": "main:4",
+   "type": "corridor",
+   "name": "1406 근처",
+   "at": [
+    14.63,
+    -90.08
+   ]
+  },
+  {
+   "id": "VB-104-12",
+   "major": 104,
+   "minor": 12,
+   "building": "main",
+   "floor": 4,
+   "level": "main:4",
+   "type": "corridor",
+   "name": "1404 근처",
+   "at": [
+    21.48,
+    -82.28
+   ]
+  },
+  {
+   "id": "VB-104-13",
+   "major": 104,
+   "minor": 13,
+   "building": "main",
+   "floor": 4,
+   "level": "main:4",
+   "type": "corridor",
+   "name": "1401 근처",
+   "at": [
+    28.32,
+    -74.49
+   ]
+  },
+  {
+   "id": "VB-201-01",
+   "major": 201,
+   "minor": 1,
+   "building": "b2",
+   "floor": 1,
+   "level": "b2:1",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    17.1,
+    -243.08
+   ]
+  },
+  {
+   "id": "VB-201-02",
+   "major": 201,
+   "minor": 2,
+   "building": "b2",
+   "floor": 1,
+   "level": "b2:1",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    -11.85,
+    -198.87
+   ]
+  },
+  {
+   "id": "VB-201-03",
+   "major": 201,
+   "minor": 3,
+   "building": "b2",
+   "floor": 1,
+   "level": "b2:1",
+   "type": "corridor",
+   "name": "2116 근처",
+   "at": [
+    10.1,
+    -242.3
+   ]
+  },
+  {
+   "id": "VB-201-04",
+   "major": 201,
+   "minor": 4,
+   "building": "b2",
+   "floor": 1,
+   "level": "b2:1",
+   "type": "corridor",
+   "name": "2115 근처",
+   "at": [
+    7.91,
+    -237.21
+   ]
+  },
+  {
+   "id": "VB-201-05",
+   "major": 201,
+   "minor": 5,
+   "building": "b2",
+   "floor": 1,
+   "level": "b2:1",
+   "type": "corridor",
+   "name": "2114 근처",
+   "at": [
+    3.88,
+    -231.06
+   ]
+  },
+  {
+   "id": "VB-201-06",
+   "major": 201,
+   "minor": 6,
+   "building": "b2",
+   "floor": 1,
+   "level": "b2:1",
+   "type": "corridor",
+   "name": "2112 근처",
+   "at": [
+    -0.8,
+    -223.92
+   ]
+  },
+  {
+   "id": "VB-201-07",
+   "major": 201,
+   "minor": 7,
+   "building": "b2",
+   "floor": 1,
+   "level": "b2:1",
+   "type": "corridor",
+   "name": "2110 근처",
+   "at": [
+    -5.48,
+    -216.77
+   ]
+  },
+  {
+   "id": "VB-201-08",
+   "major": 201,
+   "minor": 8,
+   "building": "b2",
+   "floor": 1,
+   "level": "b2:1",
+   "type": "corridor",
+   "name": "2108 근처",
+   "at": [
+    -10.14,
+    -209.64
+   ]
+  },
+  {
+   "id": "VB-201-09",
+   "major": 201,
+   "minor": 9,
+   "building": "b2",
+   "floor": 1,
+   "level": "b2:1",
+   "type": "corridor",
+   "name": "2107 근처",
+   "at": [
+    -13.13,
+    -205.08
+   ]
+  },
+  {
+   "id": "VB-202-01",
+   "major": 202,
+   "minor": 1,
+   "building": "b2",
+   "floor": 2,
+   "level": "b2:2",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    17.1,
+    -243.08
+   ]
+  },
+  {
+   "id": "VB-202-02",
+   "major": 202,
+   "minor": 2,
+   "building": "b2",
+   "floor": 2,
+   "level": "b2:2",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    -11.86,
+    -198.85
+   ]
+  },
+  {
+   "id": "VB-202-03",
+   "major": 202,
+   "minor": 3,
+   "building": "b2",
+   "floor": 2,
+   "level": "b2:2",
+   "type": "corridor",
+   "name": "2201 근처",
+   "at": [
+    8.32,
+    -238.91
+   ]
+  },
+  {
+   "id": "VB-202-04",
+   "major": 202,
+   "minor": 4,
+   "building": "b2",
+   "floor": 2,
+   "level": "b2:2",
+   "type": "corridor",
+   "name": "2202 근처",
+   "at": [
+    4.74,
+    -233.44
+   ]
+  },
+  {
+   "id": "VB-202-05",
+   "major": 202,
+   "minor": 5,
+   "building": "b2",
+   "floor": 2,
+   "level": "b2:2",
+   "type": "corridor",
+   "name": "2202 근처",
+   "at": [
+    1.16,
+    -227.97
+   ]
+  },
+  {
+   "id": "VB-202-06",
+   "major": 202,
+   "minor": 6,
+   "building": "b2",
+   "floor": 2,
+   "level": "b2:2",
+   "type": "corridor",
+   "name": "2203 근처",
+   "at": [
+    -2.42,
+    -222.5
+   ]
+  },
+  {
+   "id": "VB-202-07",
+   "major": 202,
+   "minor": 7,
+   "building": "b2",
+   "floor": 2,
+   "level": "b2:2",
+   "type": "corridor",
+   "name": "2203 근처",
+   "at": [
+    -6,
+    -217.04
+   ]
+  },
+  {
+   "id": "VB-202-08",
+   "major": 202,
+   "minor": 8,
+   "building": "b2",
+   "floor": 2,
+   "level": "b2:2",
+   "type": "corridor",
+   "name": "2204 근처",
+   "at": [
+    -9.58,
+    -211.57
+   ]
+  },
+  {
+   "id": "VB-202-09",
+   "major": 202,
+   "minor": 9,
+   "building": "b2",
+   "floor": 2,
+   "level": "b2:2",
+   "type": "corridor",
+   "name": "2204 근처",
+   "at": [
+    -13.16,
+    -206.1
+   ]
+  },
+  {
+   "id": "VB-202-10",
+   "major": 202,
+   "minor": 10,
+   "building": "b2",
+   "floor": 2,
+   "level": "b2:2",
+   "type": "corridor",
+   "name": "2201 근처",
+   "at": [
+    11.19,
+    -245.78
+   ]
+  },
+  {
+   "id": "VB-203-01",
+   "major": 203,
+   "minor": 1,
+   "building": "b2",
+   "floor": 3,
+   "level": "b2:3",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    17.13,
+    -243.08
+   ]
+  },
+  {
+   "id": "VB-203-02",
+   "major": 203,
+   "minor": 2,
+   "building": "b2",
+   "floor": 3,
+   "level": "b2:3",
+   "type": "corridor",
+   "name": "2301 근처",
+   "at": [
+    8.51,
+    -239.2
+   ]
+  },
+  {
+   "id": "VB-203-03",
+   "major": 203,
+   "minor": 3,
+   "building": "b2",
+   "floor": 3,
+   "level": "b2:3",
+   "type": "corridor",
+   "name": "2301 근처",
+   "at": [
+    4.93,
+    -233.73
+   ]
+  },
+  {
+   "id": "VB-203-04",
+   "major": 203,
+   "minor": 4,
+   "building": "b2",
+   "floor": 3,
+   "level": "b2:3",
+   "type": "corridor",
+   "name": "2312 근처",
+   "at": [
+    1.35,
+    -228.26
+   ]
+  },
+  {
+   "id": "VB-203-05",
+   "major": 203,
+   "minor": 5,
+   "building": "b2",
+   "floor": 3,
+   "level": "b2:3",
+   "type": "corridor",
+   "name": "2301-1 근처",
+   "at": [
+    -2.23,
+    -222.8
+   ]
+  },
+  {
+   "id": "VB-203-06",
+   "major": 203,
+   "minor": 6,
+   "building": "b2",
+   "floor": 3,
+   "level": "b2:3",
+   "type": "corridor",
+   "name": "2302 근처",
+   "at": [
+    -5.81,
+    -217.33
+   ]
+  },
+  {
+   "id": "VB-203-07",
+   "major": 203,
+   "minor": 7,
+   "building": "b2",
+   "floor": 3,
+   "level": "b2:3",
+   "type": "corridor",
+   "name": "2302 근처",
+   "at": [
+    -9.39,
+    -211.86
+   ]
+  },
+  {
+   "id": "VB-203-08",
+   "major": 203,
+   "minor": 8,
+   "building": "b2",
+   "floor": 3,
+   "level": "b2:3",
+   "type": "corridor",
+   "name": "2307 근처",
+   "at": [
+    -12.97,
+    -206.39
+   ]
+  },
+  {
+   "id": "VB-203-09",
+   "major": 203,
+   "minor": 9,
+   "building": "b2",
+   "floor": 3,
+   "level": "b2:3",
+   "type": "corridor",
+   "name": "2303 근처",
+   "at": [
+    -16.55,
+    -200.93
+   ]
+  },
+  {
+   "id": "VB-203-10",
+   "major": 203,
+   "minor": 10,
+   "building": "b2",
+   "floor": 3,
+   "level": "b2:3",
+   "type": "corridor",
+   "name": "2304 근처",
+   "at": [
+    -20.13,
+    -195.46
+   ]
+  },
+  {
+   "id": "VB-203-11",
+   "major": 203,
+   "minor": 11,
+   "building": "b2",
+   "floor": 3,
+   "level": "b2:3",
+   "type": "corridor",
+   "name": "2301 근처",
+   "at": [
+    10.19,
+    -246.17
+   ]
+  },
+  {
+   "id": "VB-204-01",
+   "major": 204,
+   "minor": 1,
+   "building": "b2",
+   "floor": 4,
+   "level": "b2:4",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    17.13,
+    -243.08
+   ]
+  },
+  {
+   "id": "VB-204-02",
+   "major": 204,
+   "minor": 2,
+   "building": "b2",
+   "floor": 4,
+   "level": "b2:4",
+   "type": "corridor",
+   "name": "2401-1 근처",
+   "at": [
+    8.55,
+    -239.15
+   ]
+  },
+  {
+   "id": "VB-204-03",
+   "major": 204,
+   "minor": 3,
+   "building": "b2",
+   "floor": 4,
+   "level": "b2:4",
+   "type": "corridor",
+   "name": "2401 근처",
+   "at": [
+    4.97,
+    -233.68
+   ]
+  },
+  {
+   "id": "VB-204-04",
+   "major": 204,
+   "minor": 4,
+   "building": "b2",
+   "floor": 4,
+   "level": "b2:4",
+   "type": "corridor",
+   "name": "2401 근처",
+   "at": [
+    1.39,
+    -228.22
+   ]
+  },
+  {
+   "id": "VB-204-05",
+   "major": 204,
+   "minor": 5,
+   "building": "b2",
+   "floor": 4,
+   "level": "b2:4",
+   "type": "corridor",
+   "name": "2402-1 근처",
+   "at": [
+    -2.19,
+    -222.75
+   ]
+  },
+  {
+   "id": "VB-204-06",
+   "major": 204,
+   "minor": 6,
+   "building": "b2",
+   "floor": 4,
+   "level": "b2:4",
+   "type": "corridor",
+   "name": "2402-2 근처",
+   "at": [
+    -5.77,
+    -217.28
+   ]
+  },
+  {
+   "id": "VB-204-07",
+   "major": 204,
+   "minor": 7,
+   "building": "b2",
+   "floor": 4,
+   "level": "b2:4",
+   "type": "corridor",
+   "name": "2402-3 근처",
+   "at": [
+    -9.35,
+    -211.81
+   ]
+  },
+  {
+   "id": "VB-204-08",
+   "major": 204,
+   "minor": 8,
+   "building": "b2",
+   "floor": 4,
+   "level": "b2:4",
+   "type": "corridor",
+   "name": "2403 근처",
+   "at": [
+    -12.93,
+    -206.35
+   ]
+  },
+  {
+   "id": "VB-204-09",
+   "major": 204,
+   "minor": 9,
+   "building": "b2",
+   "floor": 4,
+   "level": "b2:4",
+   "type": "corridor",
+   "name": "2404 근처",
+   "at": [
+    -16.51,
+    -200.88
+   ]
+  },
+  {
+   "id": "VB-204-10",
+   "major": 204,
+   "minor": 10,
+   "building": "b2",
+   "floor": 4,
+   "level": "b2:4",
+   "type": "corridor",
+   "name": "2404 근처",
+   "at": [
+    -20.09,
+    -195.41
+   ]
+  },
+  {
+   "id": "VB-204-11",
+   "major": 204,
+   "minor": 11,
+   "building": "b2",
+   "floor": 4,
+   "level": "b2:4",
+   "type": "corridor",
+   "name": "2401-1 근처",
+   "at": [
+    10.2,
+    -246.14
+   ]
+  },
+  {
+   "id": "VB-205-01",
+   "major": 205,
+   "minor": 1,
+   "building": "b2",
+   "floor": 5,
+   "level": "b2:5",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    17.11,
+    -243.1
+   ]
+  },
+  {
+   "id": "VB-205-02",
+   "major": 205,
+   "minor": 2,
+   "building": "b2",
+   "floor": 5,
+   "level": "b2:5",
+   "type": "corridor",
+   "name": "2501-3 안",
+   "at": [
+    1.62,
+    -232.7
+   ]
+  },
+  {
+   "id": "VB-205-03",
+   "major": 205,
+   "minor": 3,
+   "building": "b2",
+   "floor": 5,
+   "level": "b2:5",
+   "type": "corridor",
+   "name": "2501-2 안",
+   "at": [
+    -7.25,
+    -220.18
+   ]
+  },
+  {
+   "id": "VB-205-04",
+   "major": 205,
+   "minor": 4,
+   "building": "b2",
+   "floor": 5,
+   "level": "b2:5",
+   "type": "corridor",
+   "name": "2501-1 안",
+   "at": [
+    -16.9,
+    -204.41
+   ]
+  },
+  {
+   "id": "VB-301-01",
+   "major": 301,
+   "minor": 1,
+   "building": "b3",
+   "floor": 1,
+   "level": "b3:1",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    -15.42,
+    -195.41
+   ]
+  },
+  {
+   "id": "VB-301-02",
+   "major": 301,
+   "minor": 2,
+   "building": "b3",
+   "floor": 1,
+   "level": "b3:1",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    -40.38,
+    -157.67
+   ]
+  },
+  {
+   "id": "VB-301-03",
+   "major": 301,
+   "minor": 3,
+   "building": "b3",
+   "floor": 1,
+   "level": "b3:1",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -11.53,
+    -191.3
+   ]
+  },
+  {
+   "id": "VB-301-04",
+   "major": 301,
+   "minor": 4,
+   "building": "b3",
+   "floor": 1,
+   "level": "b3:1",
+   "type": "corridor",
+   "name": "3106 근처",
+   "at": [
+    -20.95,
+    -193.76
+   ]
+  },
+  {
+   "id": "VB-301-05",
+   "major": 301,
+   "minor": 5,
+   "building": "b3",
+   "floor": 1,
+   "level": "b3:1",
+   "type": "corridor",
+   "name": "3106 근처",
+   "at": [
+    -27.13,
+    -184.76
+   ]
+  },
+  {
+   "id": "VB-301-06",
+   "major": 301,
+   "minor": 6,
+   "building": "b3",
+   "floor": 1,
+   "level": "b3:1",
+   "type": "corridor",
+   "name": "3102 근처",
+   "at": [
+    -34.3,
+    -174.29
+   ]
+  },
+  {
+   "id": "VB-301-07",
+   "major": 301,
+   "minor": 7,
+   "building": "b3",
+   "floor": 1,
+   "level": "b3:1",
+   "type": "corridor",
+   "name": "3103 근처",
+   "at": [
+    -38.89,
+    -167.6
+   ]
+  },
+  {
+   "id": "VB-301-08",
+   "major": 301,
+   "minor": 8,
+   "building": "b3",
+   "floor": 1,
+   "level": "b3:1",
+   "type": "corridor",
+   "name": "3103 근처",
+   "at": [
+    -42.49,
+    -162.36
+   ]
+  },
+  {
+   "id": "VB-302-01",
+   "major": 302,
+   "minor": 1,
+   "building": "b3",
+   "floor": 2,
+   "level": "b3:2",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    -15.09,
+    -195.16
+   ]
+  },
+  {
+   "id": "VB-302-02",
+   "major": 302,
+   "minor": 2,
+   "building": "b3",
+   "floor": 2,
+   "level": "b3:2",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    -40.75,
+    -157.91
+   ]
+  },
+  {
+   "id": "VB-302-03",
+   "major": 302,
+   "minor": 3,
+   "building": "b3",
+   "floor": 2,
+   "level": "b3:2",
+   "type": "corridor",
+   "name": "3201 근처",
+   "at": [
+    -23.08,
+    -196.55
+   ]
+  },
+  {
+   "id": "VB-302-04",
+   "major": 302,
+   "minor": 4,
+   "building": "b3",
+   "floor": 2,
+   "level": "b3:2",
+   "type": "corridor",
+   "name": "3203 근처",
+   "at": [
+    -41.49,
+    -169.71
+   ]
+  },
+  {
+   "id": "VB-302-05",
+   "major": 302,
+   "minor": 5,
+   "building": "b3",
+   "floor": 2,
+   "level": "b3:2",
+   "type": "corridor",
+   "name": "3201 근처",
+   "at": [
+    -29.41,
+    -187.31
+   ]
+  },
+  {
+   "id": "VB-302-06",
+   "major": 302,
+   "minor": 6,
+   "building": "b3",
+   "floor": 2,
+   "level": "b3:2",
+   "type": "corridor",
+   "name": "3201 근처",
+   "at": [
+    -36.78,
+    -176.57
+   ]
+  },
+  {
+   "id": "VB-302-07",
+   "major": 302,
+   "minor": 7,
+   "building": "b3",
+   "floor": 2,
+   "level": "b3:2",
+   "type": "corridor",
+   "name": "3203 근처",
+   "at": [
+    -45.19,
+    -164.32
+   ]
+  },
+  {
+   "id": "VB-303-01",
+   "major": 303,
+   "minor": 1,
+   "building": "b3",
+   "floor": 3,
+   "level": "b3:3",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    -15.08,
+    -195.18
+   ]
+  },
+  {
+   "id": "VB-303-02",
+   "major": 303,
+   "minor": 2,
+   "building": "b3",
+   "floor": 3,
+   "level": "b3:3",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    -40.75,
+    -157.91
+   ]
+  },
+  {
+   "id": "VB-303-03",
+   "major": 303,
+   "minor": 3,
+   "building": "b3",
+   "floor": 3,
+   "level": "b3:3",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -39.14,
+    -143.09
+   ]
+  },
+  {
+   "id": "VB-303-04",
+   "major": 303,
+   "minor": 4,
+   "building": "b3",
+   "floor": 3,
+   "level": "b3:3",
+   "type": "corridor",
+   "name": "3301 근처",
+   "at": [
+    -27.81,
+    -186.25
+   ]
+  },
+  {
+   "id": "VB-303-05",
+   "major": 303,
+   "minor": 5,
+   "building": "b3",
+   "floor": 3,
+   "level": "b3:3",
+   "type": "corridor",
+   "name": "3305 근처",
+   "at": [
+    -35.19,
+    -175.5
+   ]
+  },
+  {
+   "id": "VB-303-06",
+   "major": 303,
+   "minor": 6,
+   "building": "b3",
+   "floor": 3,
+   "level": "b3:3",
+   "type": "corridor",
+   "name": "3305 근처",
+   "at": [
+    -39.91,
+    -168.61
+   ]
+  },
+  {
+   "id": "VB-303-07",
+   "major": 303,
+   "minor": 7,
+   "building": "b3",
+   "floor": 3,
+   "level": "b3:3",
+   "type": "corridor",
+   "name": "3304 안",
+   "at": [
+    -50.92,
+    -151.29
+   ]
+  },
+  {
+   "id": "VB-304-01",
+   "major": 304,
+   "minor": 1,
+   "building": "b3",
+   "floor": 4,
+   "level": "b3:4",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    -15.08,
+    -195.18
+   ]
+  },
+  {
+   "id": "VB-304-02",
+   "major": 304,
+   "minor": 2,
+   "building": "b3",
+   "floor": 4,
+   "level": "b3:4",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    -40.75,
+    -157.91
+   ]
+  },
+  {
+   "id": "VB-304-03",
+   "major": 304,
+   "minor": 3,
+   "building": "b3",
+   "floor": 4,
+   "level": "b3:4",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -39.14,
+    -143.09
+   ]
+  },
+  {
+   "id": "VB-304-04",
+   "major": 304,
+   "minor": 4,
+   "building": "b3",
+   "floor": 4,
+   "level": "b3:4",
+   "type": "corridor",
+   "name": "3401 근처",
+   "at": [
+    -27.81,
+    -186.25
+   ]
+  },
+  {
+   "id": "VB-304-05",
+   "major": 304,
+   "minor": 5,
+   "building": "b3",
+   "floor": 4,
+   "level": "b3:4",
+   "type": "corridor",
+   "name": "3402 근처",
+   "at": [
+    -35.19,
+    -175.5
+   ]
+  },
+  {
+   "id": "VB-304-06",
+   "major": 304,
+   "minor": 6,
+   "building": "b3",
+   "floor": 4,
+   "level": "b3:4",
+   "type": "corridor",
+   "name": "3403 근처",
+   "at": [
+    -39.89,
+    -168.63
+   ]
+  },
+  {
+   "id": "VB-304-07",
+   "major": 304,
+   "minor": 7,
+   "building": "b3",
+   "floor": 4,
+   "level": "b3:4",
+   "type": "corridor",
+   "name": "3404 안",
+   "at": [
+    -50.55,
+    -151.03
+   ]
+  },
+  {
+   "id": "VB-305-01",
+   "major": 305,
+   "minor": 1,
+   "building": "b3",
+   "floor": 5,
+   "level": "b3:5",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    -15.08,
+    -195.18
+   ]
+  },
+  {
+   "id": "VB-305-02",
+   "major": 305,
+   "minor": 2,
+   "building": "b3",
+   "floor": 5,
+   "level": "b3:5",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    -40.75,
+    -157.91
+   ]
+  },
+  {
+   "id": "VB-305-03",
+   "major": 305,
+   "minor": 3,
+   "building": "b3",
+   "floor": 5,
+   "level": "b3:5",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -39.14,
+    -143.09
+   ]
+  },
+  {
+   "id": "VB-305-04",
+   "major": 305,
+   "minor": 4,
+   "building": "b3",
+   "floor": 5,
+   "level": "b3:5",
+   "type": "corridor",
+   "name": "3509 근처",
+   "at": [
+    -27.81,
+    -186.25
+   ]
+  },
+  {
+   "id": "VB-305-05",
+   "major": 305,
+   "minor": 5,
+   "building": "b3",
+   "floor": 5,
+   "level": "b3:5",
+   "type": "corridor",
+   "name": "3506 근처",
+   "at": [
+    -35.19,
+    -175.5
+   ]
+  },
+  {
+   "id": "VB-305-06",
+   "major": 305,
+   "minor": 6,
+   "building": "b3",
+   "floor": 5,
+   "level": "b3:5",
+   "type": "corridor",
+   "name": "3503 근처",
+   "at": [
+    -39.89,
+    -168.63
+   ]
+  },
+  {
+   "id": "VB-305-07",
+   "major": 305,
+   "minor": 7,
+   "building": "b3",
+   "floor": 5,
+   "level": "b3:5",
+   "type": "corridor",
+   "name": "3504 안",
+   "at": [
+    -50.85,
+    -151.4
+   ]
+  },
+  {
+   "id": "VB-401-01",
+   "major": 401,
+   "minor": 1,
+   "building": "esports",
+   "floor": 1,
+   "level": "esports:1",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    -20.42,
+    -25.3
+   ]
+  },
+  {
+   "id": "VB-401-02",
+   "major": 401,
+   "minor": 2,
+   "building": "esports",
+   "floor": 1,
+   "level": "esports:1",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -6.23,
+    6.98
+   ]
+  },
+  {
+   "id": "VB-401-03",
+   "major": 401,
+   "minor": 3,
+   "building": "esports",
+   "floor": 1,
+   "level": "esports:1",
+   "type": "corridor",
+   "name": "4101 근처",
+   "at": [
+    -24.01,
+    -24.94
+   ]
+  },
+  {
+   "id": "VB-401-04",
+   "major": 401,
+   "minor": 4,
+   "building": "esports",
+   "floor": 1,
+   "level": "esports:1",
+   "type": "corridor",
+   "name": "4101 근처",
+   "at": [
+    -21.73,
+    -21.52
+   ]
+  },
+  {
+   "id": "VB-401-05",
+   "major": 401,
+   "minor": 5,
+   "building": "esports",
+   "floor": 1,
+   "level": "esports:1",
+   "type": "corridor",
+   "name": "4101 근처",
+   "at": [
+    -18.48,
+    -22.12
+   ]
+  },
+  {
+   "id": "VB-401-06",
+   "major": 401,
+   "minor": 6,
+   "building": "esports",
+   "floor": 1,
+   "level": "esports:1",
+   "type": "corridor",
+   "name": "아레나 준비실 근처",
+   "at": [
+    0.11,
+    0.85
+   ]
+  },
+  {
+   "id": "VB-401-07",
+   "major": 401,
+   "minor": 7,
+   "building": "esports",
+   "floor": 1,
+   "level": "esports:1",
+   "type": "corridor",
+   "name": "4101 안",
+   "at": [
+    -14.27,
+    -13.04
+   ]
+  },
+  {
+   "id": "VB-401-08",
+   "major": 401,
+   "minor": 8,
+   "building": "esports",
+   "floor": 1,
+   "level": "esports:1",
+   "type": "corridor",
+   "name": "아레나 준비실 안",
+   "at": [
+    -6.06,
+    -0.73
+   ]
+  },
+  {
+   "id": "VB-402-01",
+   "major": 402,
+   "minor": 1,
+   "building": "esports",
+   "floor": 2,
+   "level": "esports:2",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    -20.2,
+    -26.32
+   ]
+  },
+  {
+   "id": "VB-402-02",
+   "major": 402,
+   "minor": 2,
+   "building": "esports",
+   "floor": 2,
+   "level": "esports:2",
+   "type": "corridor",
+   "name": "4203 근처",
+   "at": [
+    -19.05,
+    -20.07
+   ]
+  },
+  {
+   "id": "VB-402-03",
+   "major": 402,
+   "minor": 3,
+   "building": "esports",
+   "floor": 2,
+   "level": "esports:2",
+   "type": "corridor",
+   "name": "4203 근처",
+   "at": [
+    -16.97,
+    -16.94
+   ]
+  },
+  {
+   "id": "VB-402-04",
+   "major": 402,
+   "minor": 4,
+   "building": "esports",
+   "floor": 2,
+   "level": "esports:2",
+   "type": "corridor",
+   "name": "4201 근처",
+   "at": [
+    -23.99,
+    -24.92
+   ]
+  },
+  {
+   "id": "VB-402-05",
+   "major": 402,
+   "minor": 5,
+   "building": "esports",
+   "floor": 2,
+   "level": "esports:2",
+   "type": "corridor",
+   "name": "4202 안",
+   "at": [
+    -9.14,
+    -5.1
+   ]
+  },
+  {
+   "id": "VB-403-01",
+   "major": 403,
+   "minor": 1,
+   "building": "esports",
+   "floor": 3,
+   "level": "esports:3",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    -20.2,
+    -26.32
+   ]
+  },
+  {
+   "id": "VB-403-02",
+   "major": 403,
+   "minor": 2,
+   "building": "esports",
+   "floor": 3,
+   "level": "esports:3",
+   "type": "corridor",
+   "name": "4301 근처",
+   "at": [
+    -19.05,
+    -20.07
+   ]
+  },
+  {
+   "id": "VB-403-03",
+   "major": 403,
+   "minor": 3,
+   "building": "esports",
+   "floor": 3,
+   "level": "esports:3",
+   "type": "corridor",
+   "name": "4309 근처",
+   "at": [
+    -16.97,
+    -16.94
+   ]
+  },
+  {
+   "id": "VB-403-04",
+   "major": 403,
+   "minor": 4,
+   "building": "esports",
+   "floor": 3,
+   "level": "esports:3",
+   "type": "corridor",
+   "name": "4308 근처",
+   "at": [
+    -14.88,
+    -13.81
+   ]
+  },
+  {
+   "id": "VB-403-05",
+   "major": 403,
+   "minor": 5,
+   "building": "esports",
+   "floor": 3,
+   "level": "esports:3",
+   "type": "corridor",
+   "name": "4308 근처",
+   "at": [
+    -12.8,
+    -10.69
+   ]
+  },
+  {
+   "id": "VB-403-06",
+   "major": 403,
+   "minor": 6,
+   "building": "esports",
+   "floor": 3,
+   "level": "esports:3",
+   "type": "corridor",
+   "name": "4307 근처",
+   "at": [
+    -10.71,
+    -7.56
+   ]
+  },
+  {
+   "id": "VB-403-07",
+   "major": 403,
+   "minor": 7,
+   "building": "esports",
+   "floor": 3,
+   "level": "esports:3",
+   "type": "corridor",
+   "name": "4307 근처",
+   "at": [
+    -8.63,
+    -4.43
+   ]
+  },
+  {
+   "id": "VB-403-08",
+   "major": 403,
+   "minor": 8,
+   "building": "esports",
+   "floor": 3,
+   "level": "esports:3",
+   "type": "corridor",
+   "name": "4305 근처",
+   "at": [
+    -6.54,
+    -1.31
+   ]
+  },
+  {
+   "id": "VB-403-09",
+   "major": 403,
+   "minor": 9,
+   "building": "esports",
+   "floor": 3,
+   "level": "esports:3",
+   "type": "corridor",
+   "name": "학생휴게실 근처",
+   "at": [
+    -24,
+    -24.93
+   ]
+  },
+  {
+   "id": "VB-404-01",
+   "major": 404,
+   "minor": 1,
+   "building": "esports",
+   "floor": 4,
+   "level": "esports:4",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    -20.2,
+    -26.32
+   ]
+  },
+  {
+   "id": "VB-404-02",
+   "major": 404,
+   "minor": 2,
+   "building": "esports",
+   "floor": 4,
+   "level": "esports:4",
+   "type": "corridor",
+   "name": "4411 근처",
+   "at": [
+    -19.22,
+    -19.96
+   ]
+  },
+  {
+   "id": "VB-404-03",
+   "major": 404,
+   "minor": 3,
+   "building": "esports",
+   "floor": 4,
+   "level": "esports:4",
+   "type": "corridor",
+   "name": "4411 근처",
+   "at": [
+    -17.13,
+    -16.83
+   ]
+  },
+  {
+   "id": "VB-404-04",
+   "major": 404,
+   "minor": 4,
+   "building": "esports",
+   "floor": 4,
+   "level": "esports:4",
+   "type": "corridor",
+   "name": "4410 근처",
+   "at": [
+    -15.05,
+    -13.7
+   ]
+  },
+  {
+   "id": "VB-404-05",
+   "major": 404,
+   "minor": 5,
+   "building": "esports",
+   "floor": 4,
+   "level": "esports:4",
+   "type": "corridor",
+   "name": "4409 근처",
+   "at": [
+    -12.97,
+    -10.58
+   ]
+  },
+  {
+   "id": "VB-404-06",
+   "major": 404,
+   "minor": 6,
+   "building": "esports",
+   "floor": 4,
+   "level": "esports:4",
+   "type": "corridor",
+   "name": "4408 근처",
+   "at": [
+    -10.88,
+    -7.45
+   ]
+  },
+  {
+   "id": "VB-404-07",
+   "major": 404,
+   "minor": 7,
+   "building": "esports",
+   "floor": 4,
+   "level": "esports:4",
+   "type": "corridor",
+   "name": "4402 근처",
+   "at": [
+    -8.8,
+    -4.32
+   ]
+  },
+  {
+   "id": "VB-404-08",
+   "major": 404,
+   "minor": 8,
+   "building": "esports",
+   "floor": 4,
+   "level": "esports:4",
+   "type": "corridor",
+   "name": "4406 근처",
+   "at": [
+    -6.71,
+    -1.2
+   ]
+  },
+  {
+   "id": "VB-404-09",
+   "major": 404,
+   "minor": 9,
+   "building": "esports",
+   "floor": 4,
+   "level": "esports:4",
+   "type": "corridor",
+   "name": "4405 근처",
+   "at": [
+    -4.63,
+    1.93
+   ]
+  },
+  {
+   "id": "VB-404-10",
+   "major": 404,
+   "minor": 10,
+   "building": "esports",
+   "floor": 4,
+   "level": "esports:4",
+   "type": "corridor",
+   "name": "4411 근처",
+   "at": [
+    -23.99,
+    -24.92
+   ]
+  },
+  {
+   "id": "VB-404-11",
+   "major": 404,
+   "minor": 11,
+   "building": "esports",
+   "floor": 4,
+   "level": "esports:4",
+   "type": "corridor",
+   "name": "학생휴게실 근처",
+   "at": [
+    -14.17,
+    -20.6
+   ]
+  },
+  {
+   "id": "VB-591-01",
+   "major": 591,
+   "minor": 1,
+   "building": "pureun",
+   "floor": -1,
+   "level": "pureun:-1",
+   "type": "stair",
+   "name": "오른쪽 계단 (위쪽)",
+   "at": [
+    38.66,
+    -27.45
+   ]
+  },
+  {
+   "id": "VB-591-02",
+   "major": 591,
+   "minor": 2,
+   "building": "pureun",
+   "floor": -1,
+   "level": "pureun:-1",
+   "type": "stair",
+   "name": "오른쪽 계단 (아래쪽)",
+   "at": [
+    34.81,
+    -31.88
+   ]
+  },
+  {
+   "id": "VB-591-03",
+   "major": 591,
+   "minor": 3,
+   "building": "pureun",
+   "floor": -1,
+   "level": "pureun:-1",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    38.27,
+    -33.87
+   ]
+  },
+  {
+   "id": "VB-591-04",
+   "major": 591,
+   "minor": 4,
+   "building": "pureun",
+   "floor": -1,
+   "level": "pureun:-1",
+   "type": "corridor",
+   "name": "5001 근처",
+   "at": [
+    26.06,
+    -32.16
+   ]
+  },
+  {
+   "id": "VB-591-05",
+   "major": 591,
+   "minor": 5,
+   "building": "pureun",
+   "floor": -1,
+   "level": "pureun:-1",
+   "type": "corridor",
+   "name": "5001 안",
+   "at": [
+    19.95,
+    -26.56
+   ]
+  },
+  {
+   "id": "VB-501-01",
+   "major": 501,
+   "minor": 1,
+   "building": "pureun",
+   "floor": 1,
+   "level": "pureun:1",
+   "type": "stair",
+   "name": "가운데 계단",
+   "at": [
+    22.82,
+    10.35
+   ]
+  },
+  {
+   "id": "VB-501-02",
+   "major": 501,
+   "minor": 2,
+   "building": "pureun",
+   "floor": 1,
+   "level": "pureun:1",
+   "type": "stair",
+   "name": "오른쪽 계단 (위쪽)",
+   "at": [
+    36.88,
+    -29.43
+   ]
+  },
+  {
+   "id": "VB-501-03",
+   "major": 501,
+   "minor": 3,
+   "building": "pureun",
+   "floor": 1,
+   "level": "pureun:1",
+   "type": "stair",
+   "name": "오른쪽 계단 (아래쪽)",
+   "at": [
+    34.8,
+    -31.89
+   ]
+  },
+  {
+   "id": "VB-501-04",
+   "major": 501,
+   "minor": 4,
+   "building": "pureun",
+   "floor": 1,
+   "level": "pureun:1",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    23.39,
+    -18.39
+   ]
+  },
+  {
+   "id": "VB-501-05",
+   "major": 501,
+   "minor": 5,
+   "building": "pureun",
+   "floor": 1,
+   "level": "pureun:1",
+   "type": "corridor",
+   "name": "5107 근처",
+   "at": [
+    24.21,
+    21.02
+   ]
+  },
+  {
+   "id": "VB-501-06",
+   "major": 501,
+   "minor": 6,
+   "building": "pureun",
+   "floor": 1,
+   "level": "pureun:1",
+   "type": "corridor",
+   "name": "5110 근처",
+   "at": [
+    26.38,
+    -0.59
+   ]
+  },
+  {
+   "id": "VB-501-07",
+   "major": 501,
+   "minor": 7,
+   "building": "pureun",
+   "floor": 1,
+   "level": "pureun:1",
+   "type": "corridor",
+   "name": "5119 근처",
+   "at": [
+    35.34,
+    -15.5
+   ]
+  },
+  {
+   "id": "VB-501-08",
+   "major": 501,
+   "minor": 8,
+   "building": "pureun",
+   "floor": 1,
+   "level": "pureun:1",
+   "type": "corridor",
+   "name": "5119 근처",
+   "at": [
+    29.19,
+    -19.75
+   ]
+  },
+  {
+   "id": "VB-501-09",
+   "major": 501,
+   "minor": 9,
+   "building": "pureun",
+   "floor": 1,
+   "level": "pureun:1",
+   "type": "corridor",
+   "name": "5119 근처",
+   "at": [
+    29.92,
+    -26.95
+   ]
+  },
+  {
+   "id": "VB-502-01",
+   "major": 502,
+   "minor": 1,
+   "building": "pureun",
+   "floor": 2,
+   "level": "pureun:2",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    20.43,
+    37.1
+   ]
+  },
+  {
+   "id": "VB-502-02",
+   "major": 502,
+   "minor": 2,
+   "building": "pureun",
+   "floor": 2,
+   "level": "pureun:2",
+   "type": "stair",
+   "name": "가운데 계단",
+   "at": [
+    23.21,
+    9.93
+   ]
+  },
+  {
+   "id": "VB-502-03",
+   "major": 502,
+   "minor": 3,
+   "building": "pureun",
+   "floor": 2,
+   "level": "pureun:2",
+   "type": "stair",
+   "name": "오른쪽 계단 왼쪽부터 1번째",
+   "at": [
+    29.28,
+    -11.69
+   ]
+  },
+  {
+   "id": "VB-502-04",
+   "major": 502,
+   "minor": 4,
+   "building": "pureun",
+   "floor": 2,
+   "level": "pureun:2",
+   "type": "stair",
+   "name": "오른쪽 계단 왼쪽부터 2번째",
+   "at": [
+    36.97,
+    -29.35
+   ]
+  },
+  {
+   "id": "VB-502-05",
+   "major": 502,
+   "minor": 5,
+   "building": "pureun",
+   "floor": 2,
+   "level": "pureun:2",
+   "type": "stair",
+   "name": "오른쪽 계단 왼쪽부터 3번째",
+   "at": [
+    34.92,
+    -31.81
+   ]
+  },
+  {
+   "id": "VB-502-06",
+   "major": 502,
+   "minor": 6,
+   "building": "pureun",
+   "floor": 2,
+   "level": "pureun:2",
+   "type": "corridor",
+   "name": "5202 근처",
+   "at": [
+    23.85,
+    25.95
+   ]
+  },
+  {
+   "id": "VB-502-07",
+   "major": 502,
+   "minor": 7,
+   "building": "pureun",
+   "floor": 2,
+   "level": "pureun:2",
+   "type": "corridor",
+   "name": "5204 근처",
+   "at": [
+    24.58,
+    18.75
+   ]
+  },
+  {
+   "id": "VB-502-08",
+   "major": 502,
+   "minor": 8,
+   "building": "pureun",
+   "floor": 2,
+   "level": "pureun:2",
+   "type": "corridor",
+   "name": "5215 근처",
+   "at": [
+    35.49,
+    -15.6
+   ]
+  },
+  {
+   "id": "VB-502-09",
+   "major": 502,
+   "minor": 9,
+   "building": "pureun",
+   "floor": 2,
+   "level": "pureun:2",
+   "type": "corridor",
+   "name": "5215 근처",
+   "at": [
+    29.28,
+    -19.82
+   ]
+  },
+  {
+   "id": "VB-502-10",
+   "major": 502,
+   "minor": 10,
+   "building": "pureun",
+   "floor": 2,
+   "level": "pureun:2",
+   "type": "corridor",
+   "name": "지역아동센터 근처",
+   "at": [
+    29.99,
+    -26.92
+   ]
+  },
+  {
+   "id": "VB-502-11",
+   "major": 502,
+   "minor": 11,
+   "building": "pureun",
+   "floor": 2,
+   "level": "pureun:2",
+   "type": "corridor",
+   "name": "5207 근처",
+   "at": [
+    25.29,
+    3.13
+   ]
+  },
+  {
+   "id": "VB-502-12",
+   "major": 502,
+   "minor": 12,
+   "building": "pureun",
+   "floor": 2,
+   "level": "pureun:2",
+   "type": "corridor",
+   "name": "5207 근처",
+   "at": [
+    25.93,
+    -3.28
+   ]
+  },
+  {
+   "id": "VB-503-01",
+   "major": 503,
+   "minor": 1,
+   "building": "pureun",
+   "floor": 3,
+   "level": "pureun:3",
+   "type": "stair",
+   "name": "가운데 계단",
+   "at": [
+    23.05,
+    10.77
+   ]
+  },
+  {
+   "id": "VB-503-02",
+   "major": 503,
+   "minor": 2,
+   "building": "pureun",
+   "floor": 3,
+   "level": "pureun:3",
+   "type": "stair",
+   "name": "오른쪽 계단 왼쪽부터 1번째",
+   "at": [
+    29.34,
+    -11.32
+   ]
+  },
+  {
+   "id": "VB-503-03",
+   "major": 503,
+   "minor": 3,
+   "building": "pureun",
+   "floor": 3,
+   "level": "pureun:3",
+   "type": "stair",
+   "name": "오른쪽 계단 왼쪽부터 2번째",
+   "at": [
+    36.91,
+    -29.35
+   ]
+  },
+  {
+   "id": "VB-503-04",
+   "major": 503,
+   "minor": 4,
+   "building": "pureun",
+   "floor": 3,
+   "level": "pureun:3",
+   "type": "stair",
+   "name": "오른쪽 계단 왼쪽부터 3번째",
+   "at": [
+    34.85,
+    -31.86
+   ]
+  },
+  {
+   "id": "VB-503-05",
+   "major": 503,
+   "minor": 5,
+   "building": "pureun",
+   "floor": 3,
+   "level": "pureun:3",
+   "type": "corridor",
+   "name": "5303 근처",
+   "at": [
+    26.22,
+    1.19
+   ]
+  },
+  {
+   "id": "VB-503-06",
+   "major": 503,
+   "minor": 6,
+   "building": "pureun",
+   "floor": 3,
+   "level": "pureun:3",
+   "type": "corridor",
+   "name": "5304 근처",
+   "at": [
+    26.94,
+    -6.01
+   ]
+  },
+  {
+   "id": "VB-503-07",
+   "major": 503,
+   "minor": 7,
+   "building": "pureun",
+   "floor": 3,
+   "level": "pureun:3",
+   "type": "corridor",
+   "name": "5313 근처",
+   "at": [
+    28.39,
+    -20.41
+   ]
+  },
+  {
+   "id": "VB-503-08",
+   "major": 503,
+   "minor": 8,
+   "building": "pureun",
+   "floor": 3,
+   "level": "pureun:3",
+   "type": "corridor",
+   "name": "5312 근처",
+   "at": [
+    29.11,
+    -27.62
+   ]
+  },
+  {
+   "id": "VB-503-09",
+   "major": 503,
+   "minor": 9,
+   "building": "pureun",
+   "floor": 3,
+   "level": "pureun:3",
+   "type": "corridor",
+   "name": "5310 근처",
+   "at": [
+    36.04,
+    -16.2
+   ]
+  },
+  {
+   "id": "VB-503-10",
+   "major": 503,
+   "minor": 10,
+   "building": "pureun",
+   "floor": 3,
+   "level": "pureun:3",
+   "type": "corridor",
+   "name": "연습실 근처",
+   "at": [
+    23.11,
+    21.56
+   ]
+  },
+  {
+   "id": "VB-503-11",
+   "major": 503,
+   "minor": 11,
+   "building": "pureun",
+   "floor": 3,
+   "level": "pureun:3",
+   "type": "corridor",
+   "name": "앙상블2 근처",
+   "at": [
+    20.59,
+    28.29
+   ]
+  },
+  {
+   "id": "VB-504-01",
+   "major": 504,
+   "minor": 1,
+   "building": "pureun",
+   "floor": 4,
+   "level": "pureun:4",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    12.94,
+    34.51
+   ]
+  },
+  {
+   "id": "VB-504-02",
+   "major": 504,
+   "minor": 2,
+   "building": "pureun",
+   "floor": 4,
+   "level": "pureun:4",
+   "type": "stair",
+   "name": "가운데 계단 (아래쪽)",
+   "at": [
+    22.38,
+    -1.64
+   ]
+  },
+  {
+   "id": "VB-504-03",
+   "major": 504,
+   "minor": 3,
+   "building": "pureun",
+   "floor": 4,
+   "level": "pureun:4",
+   "type": "stair",
+   "name": "가운데 계단 (위쪽)",
+   "at": [
+    26.13,
+    -4.65
+   ]
+  },
+  {
+   "id": "VB-504-04",
+   "major": 504,
+   "minor": 4,
+   "building": "pureun",
+   "floor": 4,
+   "level": "pureun:4",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    35.83,
+    -30.63
+   ]
+  },
+  {
+   "id": "VB-504-05",
+   "major": 504,
+   "minor": 5,
+   "building": "pureun",
+   "floor": 4,
+   "level": "pureun:4",
+   "type": "corridor",
+   "name": "5407 근처",
+   "at": [
+    25.08,
+    -12.69
+   ]
+  },
+  {
+   "id": "VB-504-06",
+   "major": 504,
+   "minor": 6,
+   "building": "pureun",
+   "floor": 4,
+   "level": "pureun:4",
+   "type": "corridor",
+   "name": "5407 근처",
+   "at": [
+    35,
+    -23.93
+   ]
+  },
+  {
+   "id": "VB-504-07",
+   "major": 504,
+   "minor": 7,
+   "building": "pureun",
+   "floor": 4,
+   "level": "pureun:4",
+   "type": "corridor",
+   "name": "농공플랜트드론과 실습준비실 근처",
+   "at": [
+    29.46,
+    -26.27
+   ]
+  },
+  {
+   "id": "VB-504-08",
+   "major": 504,
+   "minor": 8,
+   "building": "pureun",
+   "floor": 4,
+   "level": "pureun:4",
+   "type": "corridor",
+   "name": "5405 근처",
+   "at": [
+    24.31,
+    -25.51
+   ]
+  },
+  {
+   "id": "VB-504-09",
+   "major": 504,
+   "minor": 9,
+   "building": "pureun",
+   "floor": 4,
+   "level": "pureun:4",
+   "type": "corridor",
+   "name": "5401 근처",
+   "at": [
+    20.05,
+    7.15
+   ]
+  },
+  {
+   "id": "VB-504-10",
+   "major": 504,
+   "minor": 10,
+   "building": "pureun",
+   "floor": 4,
+   "level": "pureun:4",
+   "type": "corridor",
+   "name": "5404 근처",
+   "at": [
+    19.11,
+    -8.67
+   ]
+  },
+  {
+   "id": "VB-504-11",
+   "major": 504,
+   "minor": 11,
+   "building": "pureun",
+   "floor": 4,
+   "level": "pureun:4",
+   "type": "corridor",
+   "name": "5401 안",
+   "at": [
+    14.59,
+    19.94
+   ]
+  },
+  {
+   "id": "VB-601-01",
+   "major": 601,
+   "minor": 1,
+   "building": "okseol",
+   "floor": 1,
+   "level": "okseol:1",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    -2.72,
+    -14.72
+   ]
+  },
+  {
+   "id": "VB-601-02",
+   "major": 601,
+   "minor": 2,
+   "building": "okseol",
+   "floor": 1,
+   "level": "okseol:1",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    11.41,
+    -26.63
+   ]
+  },
+  {
+   "id": "VB-601-03",
+   "major": 601,
+   "minor": 3,
+   "building": "okseol",
+   "floor": 1,
+   "level": "okseol:1",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -5.59,
+    -32.31
+   ]
+  },
+  {
+   "id": "VB-601-04",
+   "major": 601,
+   "minor": 4,
+   "building": "okseol",
+   "floor": 1,
+   "level": "okseol:1",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    14.12,
+    -29.95
+   ]
+  },
+  {
+   "id": "VB-601-05",
+   "major": 601,
+   "minor": 5,
+   "building": "okseol",
+   "floor": 1,
+   "level": "okseol:1",
+   "type": "corridor",
+   "name": "전시실 근처",
+   "at": [
+    -0.74,
+    -19.77
+   ]
+  },
+  {
+   "id": "VB-601-06",
+   "major": 601,
+   "minor": 6,
+   "building": "okseol",
+   "floor": 1,
+   "level": "okseol:1",
+   "type": "corridor",
+   "name": "전시실 근처",
+   "at": [
+    1.39,
+    -21.56
+   ]
+  },
+  {
+   "id": "VB-601-07",
+   "major": 601,
+   "minor": 7,
+   "building": "okseol",
+   "floor": 1,
+   "level": "okseol:1",
+   "type": "corridor",
+   "name": "전시실 근처",
+   "at": [
+    3.53,
+    -23.36
+   ]
+  },
+  {
+   "id": "VB-601-08",
+   "major": 601,
+   "minor": 8,
+   "building": "okseol",
+   "floor": 1,
+   "level": "okseol:1",
+   "type": "corridor",
+   "name": "전시실 근처",
+   "at": [
+    5.66,
+    -25.15
+   ]
+  },
+  {
+   "id": "VB-601-09",
+   "major": 601,
+   "minor": 9,
+   "building": "okseol",
+   "floor": 1,
+   "level": "okseol:1",
+   "type": "corridor",
+   "name": "전시실 근처",
+   "at": [
+    -2.98,
+    -22.43
+   ]
+  },
+  {
+   "id": "VB-601-10",
+   "major": 601,
+   "minor": 10,
+   "building": "okseol",
+   "floor": 1,
+   "level": "okseol:1",
+   "type": "corridor",
+   "name": "전시실 근처",
+   "at": [
+    -0.85,
+    -24.23
+   ]
+  },
+  {
+   "id": "VB-601-11",
+   "major": 601,
+   "minor": 11,
+   "building": "okseol",
+   "floor": 1,
+   "level": "okseol:1",
+   "type": "corridor",
+   "name": "전시실 근처",
+   "at": [
+    1.28,
+    -26.02
+   ]
+  },
+  {
+   "id": "VB-601-12",
+   "major": 601,
+   "minor": 12,
+   "building": "okseol",
+   "floor": 1,
+   "level": "okseol:1",
+   "type": "corridor",
+   "name": "전시실 근처",
+   "at": [
+    3.41,
+    -27.82
+   ]
+  },
+  {
+   "id": "VB-601-13",
+   "major": 601,
+   "minor": 13,
+   "building": "okseol",
+   "floor": 1,
+   "level": "okseol:1",
+   "type": "corridor",
+   "name": "다도실 근처",
+   "at": [
+    3.99,
+    -19.24
+   ]
+  },
+  {
+   "id": "VB-601-14",
+   "major": 601,
+   "minor": 14,
+   "building": "okseol",
+   "floor": 1,
+   "level": "okseol:1",
+   "type": "corridor",
+   "name": "전시실 근처",
+   "at": [
+    -6.11,
+    -14.15
+   ]
+  },
+  {
+   "id": "VB-601-15",
+   "major": 601,
+   "minor": 15,
+   "building": "okseol",
+   "floor": 1,
+   "level": "okseol:1",
+   "type": "corridor",
+   "name": "전시실 근처",
+   "at": [
+    4.3,
+    -30.18
+   ]
+  },
+  {
+   "id": "VB-601-16",
+   "major": 601,
+   "minor": 16,
+   "building": "okseol",
+   "floor": 1,
+   "level": "okseol:1",
+   "type": "corridor",
+   "name": "전시실 근처",
+   "at": [
+    -5.74,
+    -22.91
+   ]
+  },
+  {
+   "id": "VB-601-17",
+   "major": 601,
+   "minor": 17,
+   "building": "okseol",
+   "floor": 1,
+   "level": "okseol:1",
+   "type": "corridor",
+   "name": "전시실 근처",
+   "at": [
+    -3.63,
+    -26.41
+   ]
+  },
+  {
+   "id": "VB-601-18",
+   "major": 601,
+   "minor": 18,
+   "building": "okseol",
+   "floor": 1,
+   "level": "okseol:1",
+   "type": "corridor",
+   "name": "전시실 근처",
+   "at": [
+    -0.1,
+    -29.4
+   ]
+  },
+  {
+   "id": "VB-602-01",
+   "major": 602,
+   "minor": 1,
+   "building": "okseol",
+   "floor": 2,
+   "level": "okseol:2",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    -2.72,
+    -14.72
+   ]
+  },
+  {
+   "id": "VB-602-02",
+   "major": 602,
+   "minor": 2,
+   "building": "okseol",
+   "floor": 2,
+   "level": "okseol:2",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    11.41,
+    -26.63
+   ]
+  },
+  {
+   "id": "VB-602-03",
+   "major": 602,
+   "minor": 3,
+   "building": "okseol",
+   "floor": 2,
+   "level": "okseol:2",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -4.58,
+    -31.26
+   ]
+  },
+  {
+   "id": "VB-602-04",
+   "major": 602,
+   "minor": 4,
+   "building": "okseol",
+   "floor": 2,
+   "level": "okseol:2",
+   "type": "corridor",
+   "name": "수석전시실 근처",
+   "at": [
+    -0.38,
+    -16.98
+   ]
+  },
+  {
+   "id": "VB-602-05",
+   "major": 602,
+   "minor": 5,
+   "building": "okseol",
+   "floor": 2,
+   "level": "okseol:2",
+   "type": "corridor",
+   "name": "수석전시실 근처",
+   "at": [
+    1.57,
+    -18.61
+   ]
+  },
+  {
+   "id": "VB-602-06",
+   "major": 602,
+   "minor": 6,
+   "building": "okseol",
+   "floor": 2,
+   "level": "okseol:2",
+   "type": "corridor",
+   "name": "수석전시실 근처",
+   "at": [
+    3.51,
+    -20.25
+   ]
+  },
+  {
+   "id": "VB-602-07",
+   "major": 602,
+   "minor": 7,
+   "building": "okseol",
+   "floor": 2,
+   "level": "okseol:2",
+   "type": "corridor",
+   "name": "수석전시실 근처",
+   "at": [
+    5.46,
+    -21.89
+   ]
+  },
+  {
+   "id": "VB-602-08",
+   "major": 602,
+   "minor": 8,
+   "building": "okseol",
+   "floor": 2,
+   "level": "okseol:2",
+   "type": "corridor",
+   "name": "탈 전시실 근처",
+   "at": [
+    7.4,
+    -23.53
+   ]
+  },
+  {
+   "id": "VB-602-09",
+   "major": 602,
+   "minor": 9,
+   "building": "okseol",
+   "floor": 2,
+   "level": "okseol:2",
+   "type": "corridor",
+   "name": "탈 전시실 근처",
+   "at": [
+    9.34,
+    -25.16
+   ]
+  },
+  {
+   "id": "VB-602-10",
+   "major": 602,
+   "minor": 10,
+   "building": "okseol",
+   "floor": 2,
+   "level": "okseol:2",
+   "type": "corridor",
+   "name": "서양화실 근처",
+   "at": [
+    -0.48,
+    -21.04
+   ]
+  },
+  {
+   "id": "VB-602-11",
+   "major": 602,
+   "minor": 11,
+   "building": "okseol",
+   "floor": 2,
+   "level": "okseol:2",
+   "type": "corridor",
+   "name": "수석전시실 근처",
+   "at": [
+    1.46,
+    -22.68
+   ]
+  },
+  {
+   "id": "VB-602-12",
+   "major": 602,
+   "minor": 12,
+   "building": "okseol",
+   "floor": 2,
+   "level": "okseol:2",
+   "type": "corridor",
+   "name": "수석전시실 근처",
+   "at": [
+    3.41,
+    -24.32
+   ]
+  },
+  {
+   "id": "VB-602-13",
+   "major": 602,
+   "minor": 13,
+   "building": "okseol",
+   "floor": 2,
+   "level": "okseol:2",
+   "type": "corridor",
+   "name": "탈 전시실 근처",
+   "at": [
+    5.35,
+    -25.96
+   ]
+  },
+  {
+   "id": "VB-602-14",
+   "major": 602,
+   "minor": 14,
+   "building": "okseol",
+   "floor": 2,
+   "level": "okseol:2",
+   "type": "corridor",
+   "name": "서양화실 근처",
+   "at": [
+    -2.53,
+    -23.47
+   ]
+  },
+  {
+   "id": "VB-602-15",
+   "major": 602,
+   "minor": 15,
+   "building": "okseol",
+   "floor": 2,
+   "level": "okseol:2",
+   "type": "corridor",
+   "name": "복도",
+   "at": [
+    -0.58,
+    -25.11
+   ]
+  },
+  {
+   "id": "VB-602-16",
+   "major": 602,
+   "minor": 16,
+   "building": "okseol",
+   "floor": 2,
+   "level": "okseol:2",
+   "type": "corridor",
+   "name": "탈 전시실 근처",
+   "at": [
+    1.36,
+    -26.75
+   ]
+  },
+  {
+   "id": "VB-602-17",
+   "major": 602,
+   "minor": 17,
+   "building": "okseol",
+   "floor": 2,
+   "level": "okseol:2",
+   "type": "corridor",
+   "name": "탈 전시실 근처",
+   "at": [
+    3.31,
+    -28.39
+   ]
+  },
+  {
+   "id": "VB-602-18",
+   "major": 602,
+   "minor": 18,
+   "building": "okseol",
+   "floor": 2,
+   "level": "okseol:2",
+   "type": "corridor",
+   "name": "서양화실 근처",
+   "at": [
+    -6.47,
+    -27.11
+   ]
+  },
+  {
+   "id": "VB-602-19",
+   "major": 602,
+   "minor": 19,
+   "building": "okseol",
+   "floor": 2,
+   "level": "okseol:2",
+   "type": "corridor",
+   "name": "서양화실 근처",
+   "at": [
+    -4.53,
+    -28.74
+   ]
+  },
+  {
+   "id": "VB-602-20",
+   "major": 602,
+   "minor": 20,
+   "building": "okseol",
+   "floor": 2,
+   "level": "okseol:2",
+   "type": "corridor",
+   "name": "복도",
+   "at": [
+    -0.64,
+    -32.02
+   ]
+  },
+  {
+   "id": "VB-602-21",
+   "major": 602,
+   "minor": 21,
+   "building": "okseol",
+   "floor": 2,
+   "level": "okseol:2",
+   "type": "corridor",
+   "name": "서양화실 근처",
+   "at": [
+    -6.15,
+    -14.22
+   ]
+  },
+  {
+   "id": "VB-602-22",
+   "major": 602,
+   "minor": 22,
+   "building": "okseol",
+   "floor": 2,
+   "level": "okseol:2",
+   "type": "corridor",
+   "name": "서양화실 근처",
+   "at": [
+    -3.76,
+    -21.3
+   ]
+  },
+  {
+   "id": "VB-602-23",
+   "major": 602,
+   "minor": 23,
+   "building": "okseol",
+   "floor": 2,
+   "level": "okseol:2",
+   "type": "corridor",
+   "name": "탈 전시실 근처",
+   "at": [
+    4.72,
+    -30.77
+   ]
+  },
+  {
+   "id": "VB-602-24",
+   "major": 602,
+   "minor": 24,
+   "building": "okseol",
+   "floor": 2,
+   "level": "okseol:2",
+   "type": "corridor",
+   "name": "탈 전시실 근처",
+   "at": [
+    0.94,
+    -33.69
+   ]
+  },
+  {
+   "id": "VB-603-01",
+   "major": 603,
+   "minor": 1,
+   "building": "okseol",
+   "floor": 3,
+   "level": "okseol:3",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    -2.72,
+    -14.73
+   ]
+  },
+  {
+   "id": "VB-603-02",
+   "major": 603,
+   "minor": 2,
+   "building": "okseol",
+   "floor": 3,
+   "level": "okseol:3",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    11.41,
+    -26.62
+   ]
+  },
+  {
+   "id": "VB-603-03",
+   "major": 603,
+   "minor": 3,
+   "building": "okseol",
+   "floor": 3,
+   "level": "okseol:3",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    1.45,
+    -24.12
+   ]
+  },
+  {
+   "id": "VB-603-04",
+   "major": 603,
+   "minor": 4,
+   "building": "okseol",
+   "floor": 3,
+   "level": "okseol:3",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    2.27,
+    -10.83
+   ]
+  },
+  {
+   "id": "VB-603-05",
+   "major": 603,
+   "minor": 5,
+   "building": "okseol",
+   "floor": 3,
+   "level": "okseol:3",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    14.42,
+    -21.06
+   ]
+  },
+  {
+   "id": "VB-603-06",
+   "major": 603,
+   "minor": 6,
+   "building": "okseol",
+   "floor": 3,
+   "level": "okseol:3",
+   "type": "corridor",
+   "name": "객석 근처",
+   "at": [
+    4.77,
+    -10.73
+   ]
+  },
+  {
+   "id": "VB-603-07",
+   "major": 603,
+   "minor": 7,
+   "building": "okseol",
+   "floor": 3,
+   "level": "okseol:3",
+   "type": "corridor",
+   "name": "객석 근처",
+   "at": [
+    14.08,
+    -18.57
+   ]
+  },
+  {
+   "id": "VB-603-08",
+   "major": 603,
+   "minor": 8,
+   "building": "okseol",
+   "floor": 3,
+   "level": "okseol:3",
+   "type": "corridor",
+   "name": "객석 근처",
+   "at": [
+    1.53,
+    -19.1
+   ]
+  },
+  {
+   "id": "VB-603-09",
+   "major": 603,
+   "minor": 9,
+   "building": "okseol",
+   "floor": 3,
+   "level": "okseol:3",
+   "type": "corridor",
+   "name": "객석 근처",
+   "at": [
+    5.87,
+    -22.75
+   ]
+  },
+  {
+   "id": "VB-603-10",
+   "major": 603,
+   "minor": 10,
+   "building": "okseol",
+   "floor": 3,
+   "level": "okseol:3",
+   "type": "corridor",
+   "name": "객석 근처",
+   "at": [
+    -1.32,
+    -18.71
+   ]
+  },
+  {
+   "id": "VB-603-11",
+   "major": 603,
+   "minor": 11,
+   "building": "okseol",
+   "floor": 3,
+   "level": "okseol:3",
+   "type": "corridor",
+   "name": "객석 근처",
+   "at": [
+    7.22,
+    -25.9
+   ]
+  },
+  {
+   "id": "VB-604-01",
+   "major": 604,
+   "minor": 1,
+   "building": "okseol",
+   "floor": 4,
+   "level": "okseol:4",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    -2.72,
+    -14.72
+   ]
+  },
+  {
+   "id": "VB-604-02",
+   "major": 604,
+   "minor": 2,
+   "building": "okseol",
+   "floor": 4,
+   "level": "okseol:4",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    11.41,
+    -26.61
+   ]
+  },
+  {
+   "id": "VB-604-03",
+   "major": 604,
+   "minor": 3,
+   "building": "okseol",
+   "floor": 4,
+   "level": "okseol:4",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    1.31,
+    -24.26
+   ]
+  },
+  {
+   "id": "VB-604-04",
+   "major": 604,
+   "minor": 4,
+   "building": "okseol",
+   "floor": 4,
+   "level": "okseol:4",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    4.95,
+    -9.51
+   ]
+  },
+  {
+   "id": "VB-604-05",
+   "major": 604,
+   "minor": 5,
+   "building": "okseol",
+   "floor": 4,
+   "level": "okseol:4",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    15.25,
+    -18.19
+   ]
+  },
+  {
+   "id": "VB-604-06",
+   "major": 604,
+   "minor": 6,
+   "building": "okseol",
+   "floor": 4,
+   "level": "okseol:4",
+   "type": "corridor",
+   "name": "객석 근처",
+   "at": [
+    0.91,
+    -14.86
+   ]
+  },
+  {
+   "id": "VB-604-07",
+   "major": 604,
+   "minor": 7,
+   "building": "okseol",
+   "floor": 4,
+   "level": "okseol:4",
+   "type": "corridor",
+   "name": "객석 근처",
+   "at": [
+    10.67,
+    -23.08
+   ]
+  },
+  {
+   "id": "VB-604-08",
+   "major": 604,
+   "minor": 8,
+   "building": "okseol",
+   "floor": 4,
+   "level": "okseol:4",
+   "type": "corridor",
+   "name": "객석 근처",
+   "at": [
+    -1.28,
+    -18.64
+   ]
+  },
+  {
+   "id": "VB-604-09",
+   "major": 604,
+   "minor": 9,
+   "building": "okseol",
+   "floor": 4,
+   "level": "okseol:4",
+   "type": "corridor",
+   "name": "객석 근처",
+   "at": [
+    7.31,
+    -25.87
+   ]
+  },
+  {
+   "id": "VB-604-10",
+   "major": 604,
+   "minor": 10,
+   "building": "okseol",
+   "floor": 4,
+   "level": "okseol:4",
+   "type": "corridor",
+   "name": "객석 근처",
+   "at": [
+    -0.2,
+    -20.47
+   ]
+  },
+  {
+   "id": "VB-604-11",
+   "major": 604,
+   "minor": 11,
+   "building": "okseol",
+   "floor": 4,
+   "level": "okseol:4",
+   "type": "corridor",
+   "name": "객석 근처",
+   "at": [
+    1.56,
+    -21.95
+   ]
+  },
+  {
+   "id": "VB-604-12",
+   "major": 604,
+   "minor": 12,
+   "building": "okseol",
+   "floor": 4,
+   "level": "okseol:4",
+   "type": "corridor",
+   "name": "객석 근처",
+   "at": [
+    5.33,
+    -25.12
+   ]
+  },
+  {
+   "id": "VB-604-13",
+   "major": 604,
+   "minor": 13,
+   "building": "okseol",
+   "floor": 4,
+   "level": "okseol:4",
+   "type": "corridor",
+   "name": "객석 안",
+   "at": [
+    6.33,
+    -18.3
+   ]
+  },
+  {
+   "id": "VB-701-01",
+   "major": 701,
+   "minor": 1,
+   "building": "gyomun",
+   "floor": 1,
+   "level": "gyomun:1",
+   "type": "stair",
+   "name": "왼쪽 계단 (왼편)",
+   "at": [
+    82.43,
+    -188.82
+   ]
+  },
+  {
+   "id": "VB-701-02",
+   "major": 701,
+   "minor": 2,
+   "building": "gyomun",
+   "floor": 1,
+   "level": "gyomun:1",
+   "type": "stair",
+   "name": "왼쪽 계단 (오른편)",
+   "at": [
+    75.66,
+    -198.55
+   ]
+  },
+  {
+   "id": "VB-701-03",
+   "major": 701,
+   "minor": 3,
+   "building": "gyomun",
+   "floor": 1,
+   "level": "gyomun:1",
+   "type": "stair",
+   "name": "오른쪽 계단 (왼편)",
+   "at": [
+    47.3,
+    -221.56
+   ]
+  },
+  {
+   "id": "VB-701-04",
+   "major": 701,
+   "minor": 4,
+   "building": "gyomun",
+   "floor": 1,
+   "level": "gyomun:1",
+   "type": "stair",
+   "name": "오른쪽 계단 (오른편)",
+   "at": [
+    39.08,
+    -228.22
+   ]
+  },
+  {
+   "id": "VB-701-05",
+   "major": 701,
+   "minor": 5,
+   "building": "gyomun",
+   "floor": 1,
+   "level": "gyomun:1",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    31.17,
+    -230.73
+   ]
+  },
+  {
+   "id": "VB-701-06",
+   "major": 701,
+   "minor": 6,
+   "building": "gyomun",
+   "floor": 1,
+   "level": "gyomun:1",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    27.74,
+    -238.18
+   ]
+  },
+  {
+   "id": "VB-701-07",
+   "major": 701,
+   "minor": 7,
+   "building": "gyomun",
+   "floor": 1,
+   "level": "gyomun:1",
+   "type": "corridor",
+   "name": "7103 근처",
+   "at": [
+    64.49,
+    -205.09
+   ]
+  },
+  {
+   "id": "VB-701-08",
+   "major": 701,
+   "minor": 8,
+   "building": "gyomun",
+   "floor": 1,
+   "level": "gyomun:1",
+   "type": "corridor",
+   "name": "7105 근처",
+   "at": [
+    58.21,
+    -210.2
+   ]
+  },
+  {
+   "id": "VB-701-09",
+   "major": 701,
+   "minor": 9,
+   "building": "gyomun",
+   "floor": 1,
+   "level": "gyomun:1",
+   "type": "corridor",
+   "name": "7106 근처",
+   "at": [
+    51.93,
+    -215.32
+   ]
+  },
+  {
+   "id": "VB-702-01",
+   "major": 702,
+   "minor": 1,
+   "building": "gyomun",
+   "floor": 2,
+   "level": "gyomun:2",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    83.95,
+    -190.64
+   ]
+  },
+  {
+   "id": "VB-702-02",
+   "major": 702,
+   "minor": 2,
+   "building": "gyomun",
+   "floor": 2,
+   "level": "gyomun:2",
+   "type": "stair",
+   "name": "가운데 계단",
+   "at": [
+    47.63,
+    -220.2
+   ]
+  },
+  {
+   "id": "VB-702-03",
+   "major": 702,
+   "minor": 3,
+   "building": "gyomun",
+   "floor": 2,
+   "level": "gyomun:2",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    38.57,
+    -227.58
+   ]
+  },
+  {
+   "id": "VB-702-04",
+   "major": 702,
+   "minor": 4,
+   "building": "gyomun",
+   "floor": 2,
+   "level": "gyomun:2",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    22.39,
+    -237.13
+   ]
+  },
+  {
+   "id": "VB-702-05",
+   "major": 702,
+   "minor": 5,
+   "building": "gyomun",
+   "floor": 2,
+   "level": "gyomun:2",
+   "type": "corridor",
+   "name": "7202 근처",
+   "at": [
+    74.11,
+    -195.06
+   ]
+  },
+  {
+   "id": "VB-702-06",
+   "major": 702,
+   "minor": 6,
+   "building": "gyomun",
+   "floor": 2,
+   "level": "gyomun:2",
+   "type": "corridor",
+   "name": "7202 근처",
+   "at": [
+    67.97,
+    -200.06
+   ]
+  },
+  {
+   "id": "VB-702-07",
+   "major": 702,
+   "minor": 7,
+   "building": "gyomun",
+   "floor": 2,
+   "level": "gyomun:2",
+   "type": "corridor",
+   "name": "7203 근처",
+   "at": [
+    61.83,
+    -205.05
+   ]
+  },
+  {
+   "id": "VB-702-08",
+   "major": 702,
+   "minor": 8,
+   "building": "gyomun",
+   "floor": 2,
+   "level": "gyomun:2",
+   "type": "corridor",
+   "name": "7204 근처",
+   "at": [
+    55.69,
+    -210.05
+   ]
+  },
+  {
+   "id": "VB-702-09",
+   "major": 702,
+   "minor": 9,
+   "building": "gyomun",
+   "floor": 2,
+   "level": "gyomun:2",
+   "type": "corridor",
+   "name": "7207 근처",
+   "at": [
+    28.71,
+    -232.02
+   ]
+  },
+  {
+   "id": "VB-703-01",
+   "major": 703,
+   "minor": 1,
+   "building": "gyomun",
+   "floor": 3,
+   "level": "gyomun:3",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    83.95,
+    -190.64
+   ]
+  },
+  {
+   "id": "VB-703-02",
+   "major": 703,
+   "minor": 2,
+   "building": "gyomun",
+   "floor": 3,
+   "level": "gyomun:3",
+   "type": "stair",
+   "name": "가운데 계단",
+   "at": [
+    47.66,
+    -220.18
+   ]
+  },
+  {
+   "id": "VB-703-03",
+   "major": 703,
+   "minor": 3,
+   "building": "gyomun",
+   "floor": 3,
+   "level": "gyomun:3",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    38.57,
+    -227.58
+   ]
+  },
+  {
+   "id": "VB-703-04",
+   "major": 703,
+   "minor": 4,
+   "building": "gyomun",
+   "floor": 3,
+   "level": "gyomun:3",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    21.63,
+    -237.53
+   ]
+  },
+  {
+   "id": "VB-703-05",
+   "major": 703,
+   "minor": 5,
+   "building": "gyomun",
+   "floor": 3,
+   "level": "gyomun:3",
+   "type": "corridor",
+   "name": "7302 근처",
+   "at": [
+    74,
+    -195.14
+   ]
+  },
+  {
+   "id": "VB-703-06",
+   "major": 703,
+   "minor": 6,
+   "building": "gyomun",
+   "floor": 3,
+   "level": "gyomun:3",
+   "type": "corridor",
+   "name": "7303 근처",
+   "at": [
+    67.8,
+    -200.19
+   ]
+  },
+  {
+   "id": "VB-703-07",
+   "major": 703,
+   "minor": 7,
+   "building": "gyomun",
+   "floor": 3,
+   "level": "gyomun:3",
+   "type": "corridor",
+   "name": "7303 근처",
+   "at": [
+    61.6,
+    -205.24
+   ]
+  },
+  {
+   "id": "VB-703-08",
+   "major": 703,
+   "minor": 8,
+   "building": "gyomun",
+   "floor": 3,
+   "level": "gyomun:3",
+   "type": "corridor",
+   "name": "복도",
+   "at": [
+    55.39,
+    -210.29
+   ]
+  },
+  {
+   "id": "VB-703-09",
+   "major": 703,
+   "minor": 9,
+   "building": "gyomun",
+   "floor": 3,
+   "level": "gyomun:3",
+   "type": "corridor",
+   "name": "7312 근처",
+   "at": [
+    31.86,
+    -236.2
+   ]
+  },
+  {
+   "id": "VB-891-01",
+   "major": 891,
+   "minor": 1,
+   "building": "cheyuk",
+   "floor": -1,
+   "level": "cheyuk:-1",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    45.89,
+    153.72
+   ]
+  },
+  {
+   "id": "VB-891-02",
+   "major": 891,
+   "minor": 2,
+   "building": "cheyuk",
+   "floor": -1,
+   "level": "cheyuk:-1",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    12.38,
+    186.34
+   ]
+  },
+  {
+   "id": "VB-891-03",
+   "major": 891,
+   "minor": 3,
+   "building": "cheyuk",
+   "floor": -1,
+   "level": "cheyuk:-1",
+   "type": "corridor",
+   "name": "8001 근처",
+   "at": [
+    43.49,
+    158.76
+   ]
+  },
+  {
+   "id": "VB-891-04",
+   "major": 891,
+   "minor": 4,
+   "building": "cheyuk",
+   "floor": -1,
+   "level": "cheyuk:-1",
+   "type": "corridor",
+   "name": "8001 안",
+   "at": [
+    29.6,
+    166.77
+   ]
+  },
+  {
+   "id": "VB-801-01",
+   "major": 801,
+   "minor": 1,
+   "building": "cheyuk",
+   "floor": 1,
+   "level": "cheyuk:1",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    45.86,
+    153.72
+   ]
+  },
+  {
+   "id": "VB-801-02",
+   "major": 801,
+   "minor": 2,
+   "building": "cheyuk",
+   "floor": 1,
+   "level": "cheyuk:1",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    12.36,
+    186.34
+   ]
+  },
+  {
+   "id": "VB-801-03",
+   "major": 801,
+   "minor": 3,
+   "building": "cheyuk",
+   "floor": 1,
+   "level": "cheyuk:1",
+   "type": "corridor",
+   "name": "8101-1 근처",
+   "at": [
+    18.86,
+    182.35
+   ]
+  },
+  {
+   "id": "VB-801-04",
+   "major": 801,
+   "minor": 4,
+   "building": "cheyuk",
+   "floor": 1,
+   "level": "cheyuk:1",
+   "type": "corridor",
+   "name": "8103 근처",
+   "at": [
+    43.77,
+    158.41
+   ]
+  },
+  {
+   "id": "VB-801-05",
+   "major": 801,
+   "minor": 5,
+   "building": "cheyuk",
+   "floor": 1,
+   "level": "cheyuk:1",
+   "type": "corridor",
+   "name": "8101 근처",
+   "at": [
+    40.68,
+    162.13
+   ]
+  },
+  {
+   "id": "VB-801-06",
+   "major": 801,
+   "minor": 6,
+   "building": "cheyuk",
+   "floor": 1,
+   "level": "cheyuk:1",
+   "type": "corridor",
+   "name": "8101-1 안",
+   "at": [
+    23.71,
+    173.52
+   ]
+  },
+  {
+   "id": "VB-802-01",
+   "major": 802,
+   "minor": 1,
+   "building": "cheyuk",
+   "floor": 2,
+   "level": "cheyuk:2",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    45.89,
+    153.72
+   ]
+  },
+  {
+   "id": "VB-802-02",
+   "major": 802,
+   "minor": 2,
+   "building": "cheyuk",
+   "floor": 2,
+   "level": "cheyuk:2",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    12.37,
+    186.35
+   ]
+  },
+  {
+   "id": "VB-802-03",
+   "major": 802,
+   "minor": 3,
+   "building": "cheyuk",
+   "floor": 2,
+   "level": "cheyuk:2",
+   "type": "corridor",
+   "name": "8201 근처",
+   "at": [
+    16.33,
+    184.86
+   ]
+  },
+  {
+   "id": "VB-802-04",
+   "major": 802,
+   "minor": 4,
+   "building": "cheyuk",
+   "floor": 2,
+   "level": "cheyuk:2",
+   "type": "corridor",
+   "name": "8201 근처",
+   "at": [
+    44.01,
+    158.89
+   ]
+  },
+  {
+   "id": "VB-802-05",
+   "major": 802,
+   "minor": 5,
+   "building": "cheyuk",
+   "floor": 2,
+   "level": "cheyuk:2",
+   "type": "corridor",
+   "name": "8201 안",
+   "at": [
+    28.89,
+    169.01
+   ]
+  },
+  {
+   "id": "VB-803-01",
+   "major": 803,
+   "minor": 1,
+   "building": "cheyuk",
+   "floor": 3,
+   "level": "cheyuk:3",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    45.89,
+    153.72
+   ]
+  },
+  {
+   "id": "VB-803-02",
+   "major": 803,
+   "minor": 2,
+   "building": "cheyuk",
+   "floor": 3,
+   "level": "cheyuk:3",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    12.38,
+    186.34
+   ]
+  },
+  {
+   "id": "VB-803-03",
+   "major": 803,
+   "minor": 3,
+   "building": "cheyuk",
+   "floor": 3,
+   "level": "cheyuk:3",
+   "type": "corridor",
+   "name": "8308 근처",
+   "at": [
+    35.84,
+    165.86
+   ]
+  },
+  {
+   "id": "VB-803-04",
+   "major": 803,
+   "minor": 4,
+   "building": "cheyuk",
+   "floor": 3,
+   "level": "cheyuk:3",
+   "type": "corridor",
+   "name": "8308 근처",
+   "at": [
+    32.25,
+    169.36
+   ]
+  },
+  {
+   "id": "VB-803-05",
+   "major": 803,
+   "minor": 5,
+   "building": "cheyuk",
+   "floor": 3,
+   "level": "cheyuk:3",
+   "type": "corridor",
+   "name": "복도",
+   "at": [
+    25.05,
+    176.37
+   ]
+  },
+  {
+   "id": "VB-803-06",
+   "major": 803,
+   "minor": 6,
+   "building": "cheyuk",
+   "floor": 3,
+   "level": "cheyuk:3",
+   "type": "corridor",
+   "name": "복도",
+   "at": [
+    21.45,
+    179.87
+   ]
+  },
+  {
+   "id": "VB-803-07",
+   "major": 803,
+   "minor": 7,
+   "building": "cheyuk",
+   "floor": 3,
+   "level": "cheyuk:3",
+   "type": "corridor",
+   "name": "복도",
+   "at": [
+    17.86,
+    183.37
+   ]
+  },
+  {
+   "id": "VB-803-08",
+   "major": 803,
+   "minor": 8,
+   "building": "cheyuk",
+   "floor": 3,
+   "level": "cheyuk:3",
+   "type": "corridor",
+   "name": "복도",
+   "at": [
+    29.06,
+    172.78
+   ]
+  },
+  {
+   "id": "VB-804-01",
+   "major": 804,
+   "minor": 1,
+   "building": "cheyuk",
+   "floor": 4,
+   "level": "cheyuk:4",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    45.86,
+    153.72
+   ]
+  },
+  {
+   "id": "VB-804-02",
+   "major": 804,
+   "minor": 2,
+   "building": "cheyuk",
+   "floor": 4,
+   "level": "cheyuk:4",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    12.37,
+    186.33
+   ]
+  },
+  {
+   "id": "VB-804-03",
+   "major": 804,
+   "minor": 3,
+   "building": "cheyuk",
+   "floor": 4,
+   "level": "cheyuk:4",
+   "type": "corridor",
+   "name": "8401 근처",
+   "at": [
+    16.34,
+    184.8
+   ]
+  },
+  {
+   "id": "VB-804-04",
+   "major": 804,
+   "minor": 4,
+   "building": "cheyuk",
+   "floor": 4,
+   "level": "cheyuk:4",
+   "type": "corridor",
+   "name": "8402 근처",
+   "at": [
+    44,
+    158.87
+   ]
+  },
+  {
+   "id": "VB-804-05",
+   "major": 804,
+   "minor": 5,
+   "building": "cheyuk",
+   "floor": 4,
+   "level": "cheyuk:4",
+   "type": "corridor",
+   "name": "8402 근처",
+   "at": [
+    35.62,
+    167.05
+   ]
+  },
+  {
+   "id": "VB-804-06",
+   "major": 804,
+   "minor": 6,
+   "building": "cheyuk",
+   "floor": 4,
+   "level": "cheyuk:4",
+   "type": "corridor",
+   "name": "8401 안",
+   "at": [
+    19.89,
+    177.1
+   ]
+  },
+  {
+   "id": "VB-901-01",
+   "major": 901,
+   "minor": 1,
+   "building": "uam",
+   "floor": 1,
+   "level": "uam:1",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    -70.67,
+    -63.99
+   ]
+  },
+  {
+   "id": "VB-901-02",
+   "major": 901,
+   "minor": 2,
+   "building": "uam",
+   "floor": 1,
+   "level": "uam:1",
+   "type": "stair",
+   "name": "가운데 계단",
+   "at": [
+    -57.89,
+    -46.48
+   ]
+  },
+  {
+   "id": "VB-901-03",
+   "major": 901,
+   "minor": 3,
+   "building": "uam",
+   "floor": 1,
+   "level": "uam:1",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    -29.63,
+    -30.13
+   ]
+  },
+  {
+   "id": "VB-901-04",
+   "major": 901,
+   "minor": 4,
+   "building": "uam",
+   "floor": 1,
+   "level": "uam:1",
+   "type": "elevator",
+   "name": "엘리베이터(추정)",
+   "at": [
+    -53.08,
+    -45.44
+   ]
+  },
+  {
+   "id": "VB-901-05",
+   "major": 901,
+   "minor": 5,
+   "building": "uam",
+   "floor": 1,
+   "level": "uam:1",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -45.62,
+    -59.55
+   ]
+  },
+  {
+   "id": "VB-901-06",
+   "major": 901,
+   "minor": 6,
+   "building": "uam",
+   "floor": 1,
+   "level": "uam:1",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -38.81,
+    -53.95
+   ]
+  },
+  {
+   "id": "VB-901-07",
+   "major": 901,
+   "minor": 7,
+   "building": "uam",
+   "floor": 1,
+   "level": "uam:1",
+   "type": "corridor",
+   "name": "9101-4 근처",
+   "at": [
+    -52.01,
+    -50.9
+   ]
+  },
+  {
+   "id": "VB-901-08",
+   "major": 901,
+   "minor": 8,
+   "building": "uam",
+   "floor": 1,
+   "level": "uam:1",
+   "type": "corridor",
+   "name": "9102 근처",
+   "at": [
+    -47.77,
+    -47.41
+   ]
+  },
+  {
+   "id": "VB-901-09",
+   "major": 901,
+   "minor": 9,
+   "building": "uam",
+   "floor": 1,
+   "level": "uam:1",
+   "type": "corridor",
+   "name": "9102 근처",
+   "at": [
+    -43.61,
+    -52.46
+   ]
+  },
+  {
+   "id": "VB-901-10",
+   "major": 901,
+   "minor": 10,
+   "building": "uam",
+   "floor": 1,
+   "level": "uam:1",
+   "type": "corridor",
+   "name": "9101-1 근처",
+   "at": [
+    -65.97,
+    -61.87
+   ]
+  },
+  {
+   "id": "VB-901-11",
+   "major": 901,
+   "minor": 11,
+   "building": "uam",
+   "floor": 1,
+   "level": "uam:1",
+   "type": "corridor",
+   "name": "9101-2 근처",
+   "at": [
+    -61.73,
+    -58.38
+   ]
+  },
+  {
+   "id": "VB-901-12",
+   "major": 901,
+   "minor": 12,
+   "building": "uam",
+   "floor": 1,
+   "level": "uam:1",
+   "type": "corridor",
+   "name": "9101-2 근처",
+   "at": [
+    -57.49,
+    -54.89
+   ]
+  },
+  {
+   "id": "VB-901-13",
+   "major": 901,
+   "minor": 13,
+   "building": "uam",
+   "floor": 1,
+   "level": "uam:1",
+   "type": "corridor",
+   "name": "9102 근처",
+   "at": [
+    -51.75,
+    -39.83
+   ]
+  },
+  {
+   "id": "VB-901-14",
+   "major": 901,
+   "minor": 14,
+   "building": "uam",
+   "floor": 1,
+   "level": "uam:1",
+   "type": "corridor",
+   "name": "9102 근처",
+   "at": [
+    -44.09,
+    -43.26
+   ]
+  },
+  {
+   "id": "VB-901-15",
+   "major": 901,
+   "minor": 15,
+   "building": "uam",
+   "floor": 1,
+   "level": "uam:1",
+   "type": "corridor",
+   "name": "9101-3 근처",
+   "at": [
+    -64.05,
+    -71.43
+   ]
+  },
+  {
+   "id": "VB-901-16",
+   "major": 901,
+   "minor": 16,
+   "building": "uam",
+   "floor": 1,
+   "level": "uam:1",
+   "type": "corridor",
+   "name": "9101-3 근처",
+   "at": [
+    -56.02,
+    -67.48
+   ]
+  },
+  {
+   "id": "VB-901-17",
+   "major": 901,
+   "minor": 17,
+   "building": "uam",
+   "floor": 1,
+   "level": "uam:1",
+   "type": "corridor",
+   "name": "9102 안",
+   "at": [
+    -32.9,
+    -43.84
+   ]
+  },
+  {
+   "id": "VB-902-01",
+   "major": 902,
+   "minor": 1,
+   "building": "uam",
+   "floor": 2,
+   "level": "uam:2",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    -70.78,
+    -63.85
+   ]
+  },
+  {
+   "id": "VB-902-02",
+   "major": 902,
+   "minor": 2,
+   "building": "uam",
+   "floor": 2,
+   "level": "uam:2",
+   "type": "stair",
+   "name": "가운데 계단",
+   "at": [
+    -57.24,
+    -45.85
+   ]
+  },
+  {
+   "id": "VB-902-03",
+   "major": 902,
+   "minor": 3,
+   "building": "uam",
+   "floor": 2,
+   "level": "uam:2",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    -29.72,
+    -30.08
+   ]
+  },
+  {
+   "id": "VB-902-04",
+   "major": 902,
+   "minor": 4,
+   "building": "uam",
+   "floor": 2,
+   "level": "uam:2",
+   "type": "elevator",
+   "name": "엘리베이터(추정)",
+   "at": [
+    -50.51,
+    -44.6
+   ]
+  },
+  {
+   "id": "VB-902-05",
+   "major": 902,
+   "minor": 5,
+   "building": "uam",
+   "floor": 2,
+   "level": "uam:2",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -39.02,
+    -60.63
+   ]
+  },
+  {
+   "id": "VB-902-06",
+   "major": 902,
+   "minor": 6,
+   "building": "uam",
+   "floor": 2,
+   "level": "uam:2",
+   "type": "corridor",
+   "name": "호텔조리김치발효과 실습실 (30) 근처",
+   "at": [
+    -51.39,
+    -51.82
+   ]
+  },
+  {
+   "id": "VB-902-07",
+   "major": 902,
+   "minor": 7,
+   "building": "uam",
+   "floor": 2,
+   "level": "uam:2",
+   "type": "corridor",
+   "name": "호텔조리김치발효과 실습실 (30) 근처",
+   "at": [
+    -47.12,
+    -57
+   ]
+  },
+  {
+   "id": "VB-902-08",
+   "major": 902,
+   "minor": 8,
+   "building": "uam",
+   "floor": 2,
+   "level": "uam:2",
+   "type": "corridor",
+   "name": "호텔조리김치발효과 실습실 (30) 근처",
+   "at": [
+    -42.77,
+    -53.42
+   ]
+  },
+  {
+   "id": "VB-902-09",
+   "major": 902,
+   "minor": 9,
+   "building": "uam",
+   "floor": 2,
+   "level": "uam:2",
+   "type": "corridor",
+   "name": "호텔조리김치발효과 실습실 (30) 근처",
+   "at": [
+    -54.59,
+    -56.01
+   ]
+  },
+  {
+   "id": "VB-902-10",
+   "major": 902,
+   "minor": 10,
+   "building": "uam",
+   "floor": 2,
+   "level": "uam:2",
+   "type": "corridor",
+   "name": "호텔조리김치발효과 실습실 (30) 근처",
+   "at": [
+    -50.32,
+    -61.2
+   ]
+  },
+  {
+   "id": "VB-902-11",
+   "major": 902,
+   "minor": 11,
+   "building": "uam",
+   "floor": 2,
+   "level": "uam:2",
+   "type": "corridor",
+   "name": "복도",
+   "at": [
+    -31.3,
+    -36.92
+   ]
+  },
+  {
+   "id": "VB-902-12",
+   "major": 902,
+   "minor": 12,
+   "building": "uam",
+   "floor": 2,
+   "level": "uam:2",
+   "type": "corridor",
+   "name": "복도",
+   "at": [
+    -27.04,
+    -42.11
+   ]
+  },
+  {
+   "id": "VB-902-13",
+   "major": 902,
+   "minor": 13,
+   "building": "uam",
+   "floor": 2,
+   "level": "uam:2",
+   "type": "corridor",
+   "name": "복도",
+   "at": [
+    -42,
+    -32.5
+   ]
+  },
+  {
+   "id": "VB-902-14",
+   "major": 902,
+   "minor": 14,
+   "building": "uam",
+   "floor": 2,
+   "level": "uam:2",
+   "type": "corridor",
+   "name": "복도",
+   "at": [
+    -40.74,
+    -41.2
+   ]
+  },
+  {
+   "id": "VB-902-15",
+   "major": 902,
+   "minor": 15,
+   "building": "uam",
+   "floor": 2,
+   "level": "uam:2",
+   "type": "corridor",
+   "name": "복도",
+   "at": [
+    -40.98,
+    -48.1
+   ]
+  },
+  {
+   "id": "VB-902-16",
+   "major": 902,
+   "minor": 16,
+   "building": "uam",
+   "floor": 2,
+   "level": "uam:2",
+   "type": "corridor",
+   "name": "복도",
+   "at": [
+    -23.55,
+    -47.12
+   ]
+  },
+  {
+   "id": "VB-903-01",
+   "major": 903,
+   "minor": 1,
+   "building": "uam",
+   "floor": 3,
+   "level": "uam:3",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    -70.82,
+    -63.89
+   ]
+  },
+  {
+   "id": "VB-903-02",
+   "major": 903,
+   "minor": 2,
+   "building": "uam",
+   "floor": 3,
+   "level": "uam:3",
+   "type": "stair",
+   "name": "가운데 계단",
+   "at": [
+    -57.24,
+    -45.91
+   ]
+  },
+  {
+   "id": "VB-903-03",
+   "major": 903,
+   "minor": 3,
+   "building": "uam",
+   "floor": 3,
+   "level": "uam:3",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    -29.72,
+    -30.08
+   ]
+  },
+  {
+   "id": "VB-903-04",
+   "major": 903,
+   "minor": 4,
+   "building": "uam",
+   "floor": 3,
+   "level": "uam:3",
+   "type": "elevator",
+   "name": "엘리베이터(추정)",
+   "at": [
+    -50.58,
+    -44.63
+   ]
+  },
+  {
+   "id": "VB-903-05",
+   "major": 903,
+   "minor": 5,
+   "building": "uam",
+   "floor": 3,
+   "level": "uam:3",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -39.01,
+    -60.68
+   ]
+  },
+  {
+   "id": "VB-903-06",
+   "major": 903,
+   "minor": 6,
+   "building": "uam",
+   "floor": 3,
+   "level": "uam:3",
+   "type": "corridor",
+   "name": "9305 근처",
+   "at": [
+    -41.08,
+    -42.82
+   ]
+  },
+  {
+   "id": "VB-903-07",
+   "major": 903,
+   "minor": 7,
+   "building": "uam",
+   "floor": 3,
+   "level": "uam:3",
+   "type": "corridor",
+   "name": "9305 근처",
+   "at": [
+    -36.73,
+    -39.24
+   ]
+  },
+  {
+   "id": "VB-903-08",
+   "major": 903,
+   "minor": 8,
+   "building": "uam",
+   "floor": 3,
+   "level": "uam:3",
+   "type": "corridor",
+   "name": "9305 근처",
+   "at": [
+    -32.37,
+    -35.65
+   ]
+  },
+  {
+   "id": "VB-903-09",
+   "major": 903,
+   "minor": 9,
+   "building": "uam",
+   "floor": 3,
+   "level": "uam:3",
+   "type": "corridor",
+   "name": "9301-1 근처",
+   "at": [
+    -62.27,
+    -58.56
+   ]
+  },
+  {
+   "id": "VB-903-10",
+   "major": 903,
+   "minor": 10,
+   "building": "uam",
+   "floor": 3,
+   "level": "uam:3",
+   "type": "corridor",
+   "name": "9301-1 근처",
+   "at": [
+    -56.52,
+    -53.83
+   ]
+  },
+  {
+   "id": "VB-904-01",
+   "major": 904,
+   "minor": 1,
+   "building": "uam",
+   "floor": 4,
+   "level": "uam:4",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    -70.72,
+    -63.92
+   ]
+  },
+  {
+   "id": "VB-904-02",
+   "major": 904,
+   "minor": 2,
+   "building": "uam",
+   "floor": 4,
+   "level": "uam:4",
+   "type": "stair",
+   "name": "가운데 계단",
+   "at": [
+    -57.16,
+    -45.95
+   ]
+  },
+  {
+   "id": "VB-904-03",
+   "major": 904,
+   "minor": 3,
+   "building": "uam",
+   "floor": 4,
+   "level": "uam:4",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    -29.66,
+    -30.15
+   ]
+  },
+  {
+   "id": "VB-904-04",
+   "major": 904,
+   "minor": 4,
+   "building": "uam",
+   "floor": 4,
+   "level": "uam:4",
+   "type": "elevator",
+   "name": "엘리베이터(추정)",
+   "at": [
+    -50.51,
+    -44.66
+   ]
+  },
+  {
+   "id": "VB-904-05",
+   "major": 904,
+   "minor": 5,
+   "building": "uam",
+   "floor": 4,
+   "level": "uam:4",
+   "type": "corridor",
+   "name": "9411 근처",
+   "at": [
+    -66.07,
+    -62.71
+   ]
+  },
+  {
+   "id": "VB-904-06",
+   "major": 904,
+   "minor": 6,
+   "building": "uam",
+   "floor": 4,
+   "level": "uam:4",
+   "type": "corridor",
+   "name": "9411 근처",
+   "at": [
+    -61.72,
+    -59.12
+   ]
+  },
+  {
+   "id": "VB-904-07",
+   "major": 904,
+   "minor": 7,
+   "building": "uam",
+   "floor": 4,
+   "level": "uam:4",
+   "type": "corridor",
+   "name": "9410 근처",
+   "at": [
+    -57.36,
+    -55.54
+   ]
+  },
+  {
+   "id": "VB-904-08",
+   "major": 904,
+   "minor": 8,
+   "building": "uam",
+   "floor": 4,
+   "level": "uam:4",
+   "type": "corridor",
+   "name": "9410 근처",
+   "at": [
+    -53,
+    -51.95
+   ]
+  },
+  {
+   "id": "VB-904-09",
+   "major": 904,
+   "minor": 9,
+   "building": "uam",
+   "floor": 4,
+   "level": "uam:4",
+   "type": "corridor",
+   "name": "9409 근처",
+   "at": [
+    -44.29,
+    -44.79
+   ]
+  },
+  {
+   "id": "VB-904-10",
+   "major": 904,
+   "minor": 10,
+   "building": "uam",
+   "floor": 4,
+   "level": "uam:4",
+   "type": "corridor",
+   "name": "9409 근처",
+   "at": [
+    -39.93,
+    -41.2
+   ]
+  },
+  {
+   "id": "VB-904-11",
+   "major": 904,
+   "minor": 11,
+   "building": "uam",
+   "floor": 4,
+   "level": "uam:4",
+   "type": "corridor",
+   "name": "9409 근처",
+   "at": [
+    -35.57,
+    -37.62
+   ]
+  },
+  {
+   "id": "VB-905-01",
+   "major": 905,
+   "minor": 1,
+   "building": "uam",
+   "floor": 5,
+   "level": "uam:5",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    -70.74,
+    -63.93
+   ]
+  },
+  {
+   "id": "VB-905-02",
+   "major": 905,
+   "minor": 2,
+   "building": "uam",
+   "floor": 5,
+   "level": "uam:5",
+   "type": "stair",
+   "name": "가운데 계단",
+   "at": [
+    -57.17,
+    -45.94
+   ]
+  },
+  {
+   "id": "VB-905-03",
+   "major": 905,
+   "minor": 3,
+   "building": "uam",
+   "floor": 5,
+   "level": "uam:5",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    -29.65,
+    -30.14
+   ]
+  },
+  {
+   "id": "VB-905-04",
+   "major": 905,
+   "minor": 4,
+   "building": "uam",
+   "floor": 5,
+   "level": "uam:5",
+   "type": "elevator",
+   "name": "엘리베이터(추정)",
+   "at": [
+    -50.49,
+    -44.67
+   ]
+  },
+  {
+   "id": "VB-905-05",
+   "major": 905,
+   "minor": 5,
+   "building": "uam",
+   "floor": 5,
+   "level": "uam:5",
+   "type": "corridor",
+   "name": "9509 근처",
+   "at": [
+    -59.03,
+    -56.91
+   ]
+  },
+  {
+   "id": "VB-905-06",
+   "major": 905,
+   "minor": 6,
+   "building": "uam",
+   "floor": 5,
+   "level": "uam:5",
+   "type": "corridor",
+   "name": "9509 근처",
+   "at": [
+    -54.67,
+    -53.33
+   ]
+  },
+  {
+   "id": "VB-905-07",
+   "major": 905,
+   "minor": 7,
+   "building": "uam",
+   "floor": 5,
+   "level": "uam:5",
+   "type": "corridor",
+   "name": "9503 근처",
+   "at": [
+    -50.32,
+    -49.74
+   ]
+  },
+  {
+   "id": "VB-905-08",
+   "major": 905,
+   "minor": 8,
+   "building": "uam",
+   "floor": 5,
+   "level": "uam:5",
+   "type": "corridor",
+   "name": "9510 근처",
+   "at": [
+    -41.6,
+    -42.58
+   ]
+  },
+  {
+   "id": "VB-905-09",
+   "major": 905,
+   "minor": 9,
+   "building": "uam",
+   "floor": 5,
+   "level": "uam:5",
+   "type": "corridor",
+   "name": "9510 근처",
+   "at": [
+    -37.24,
+    -38.99
+   ]
+  },
+  {
+   "id": "VB-905-10",
+   "major": 905,
+   "minor": 10,
+   "building": "uam",
+   "floor": 5,
+   "level": "uam:5",
+   "type": "corridor",
+   "name": "9508 근처",
+   "at": [
+    -32.89,
+    -35.41
+   ]
+  },
+  {
+   "id": "VB-906-01",
+   "major": 906,
+   "minor": 1,
+   "building": "uam",
+   "floor": 6,
+   "level": "uam:6",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    -70.72,
+    -63.95
+   ]
+  },
+  {
+   "id": "VB-906-02",
+   "major": 906,
+   "minor": 2,
+   "building": "uam",
+   "floor": 6,
+   "level": "uam:6",
+   "type": "stair",
+   "name": "가운데 계단",
+   "at": [
+    -57.17,
+    -45.94
+   ]
+  },
+  {
+   "id": "VB-906-03",
+   "major": 906,
+   "minor": 3,
+   "building": "uam",
+   "floor": 6,
+   "level": "uam:6",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    -29.63,
+    -30.16
+   ]
+  },
+  {
+   "id": "VB-906-04",
+   "major": 906,
+   "minor": 4,
+   "building": "uam",
+   "floor": 6,
+   "level": "uam:6",
+   "type": "elevator",
+   "name": "엘리베이터(추정)",
+   "at": [
+    -50.48,
+    -44.66
+   ]
+  },
+  {
+   "id": "VB-906-05",
+   "major": 906,
+   "minor": 5,
+   "building": "uam",
+   "floor": 6,
+   "level": "uam:6",
+   "type": "corridor",
+   "name": "9615 근처",
+   "at": [
+    -66.07,
+    -62.71
+   ]
+  },
+  {
+   "id": "VB-906-06",
+   "major": 906,
+   "minor": 6,
+   "building": "uam",
+   "floor": 6,
+   "level": "uam:6",
+   "type": "corridor",
+   "name": "9615 근처",
+   "at": [
+    -61.72,
+    -59.12
+   ]
+  },
+  {
+   "id": "VB-906-07",
+   "major": 906,
+   "minor": 7,
+   "building": "uam",
+   "floor": 6,
+   "level": "uam:6",
+   "type": "corridor",
+   "name": "9614 근처",
+   "at": [
+    -57.36,
+    -55.54
+   ]
+  },
+  {
+   "id": "VB-906-08",
+   "major": 906,
+   "minor": 8,
+   "building": "uam",
+   "floor": 6,
+   "level": "uam:6",
+   "type": "corridor",
+   "name": "9614 근처",
+   "at": [
+    -53,
+    -51.95
+   ]
+  },
+  {
+   "id": "VB-906-09",
+   "major": 906,
+   "minor": 9,
+   "building": "uam",
+   "floor": 6,
+   "level": "uam:6",
+   "type": "corridor",
+   "name": "9613 근처",
+   "at": [
+    -44.29,
+    -44.79
+   ]
+  },
+  {
+   "id": "VB-906-10",
+   "major": 906,
+   "minor": 10,
+   "building": "uam",
+   "floor": 6,
+   "level": "uam:6",
+   "type": "corridor",
+   "name": "9613 근처",
+   "at": [
+    -39.93,
+    -41.2
+   ]
+  },
+  {
+   "id": "VB-906-11",
+   "major": 906,
+   "minor": 11,
+   "building": "uam",
+   "floor": 6,
+   "level": "uam:6",
+   "type": "corridor",
+   "name": "9612 근처",
+   "at": [
+    -35.57,
+    -37.62
+   ]
+  },
+  {
+   "id": "VB-907-01",
+   "major": 907,
+   "minor": 1,
+   "building": "uam",
+   "floor": 7,
+   "level": "uam:7",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    -70.81,
+    -63.88
+   ]
+  },
+  {
+   "id": "VB-907-02",
+   "major": 907,
+   "minor": 2,
+   "building": "uam",
+   "floor": 7,
+   "level": "uam:7",
+   "type": "stair",
+   "name": "가운데 계단",
+   "at": [
+    -57.22,
+    -45.91
+   ]
+  },
+  {
+   "id": "VB-907-03",
+   "major": 907,
+   "minor": 3,
+   "building": "uam",
+   "floor": 7,
+   "level": "uam:7",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    -29.72,
+    -30.08
+   ]
+  },
+  {
+   "id": "VB-907-04",
+   "major": 907,
+   "minor": 4,
+   "building": "uam",
+   "floor": 7,
+   "level": "uam:7",
+   "type": "elevator",
+   "name": "엘리베이터(추정)",
+   "at": [
+    -50.56,
+    -44.62
+   ]
+  },
+  {
+   "id": "VB-907-05",
+   "major": 907,
+   "minor": 5,
+   "building": "uam",
+   "floor": 7,
+   "level": "uam:7",
+   "type": "corridor",
+   "name": "9707 근처",
+   "at": [
+    -66.12,
+    -62.65
+   ]
+  },
+  {
+   "id": "VB-907-06",
+   "major": 907,
+   "minor": 6,
+   "building": "uam",
+   "floor": 7,
+   "level": "uam:7",
+   "type": "corridor",
+   "name": "9707 근처",
+   "at": [
+    -61.76,
+    -59.07
+   ]
+  },
+  {
+   "id": "VB-907-07",
+   "major": 907,
+   "minor": 7,
+   "building": "uam",
+   "floor": 7,
+   "level": "uam:7",
+   "type": "corridor",
+   "name": "9706 근처",
+   "at": [
+    -57.4,
+    -55.49
+   ]
+  },
+  {
+   "id": "VB-907-08",
+   "major": 907,
+   "minor": 8,
+   "building": "uam",
+   "floor": 7,
+   "level": "uam:7",
+   "type": "corridor",
+   "name": "9706 근처",
+   "at": [
+    -53.05,
+    -51.9
+   ]
+  },
+  {
+   "id": "VB-907-09",
+   "major": 907,
+   "minor": 9,
+   "building": "uam",
+   "floor": 7,
+   "level": "uam:7",
+   "type": "corridor",
+   "name": "9705 근처",
+   "at": [
+    -44.33,
+    -44.73
+   ]
+  },
+  {
+   "id": "VB-907-10",
+   "major": 907,
+   "minor": 10,
+   "building": "uam",
+   "floor": 7,
+   "level": "uam:7",
+   "type": "corridor",
+   "name": "9705 안",
+   "at": [
+    -36.43,
+    -38.73
+   ]
+  },
+  {
+   "id": "VB-908-01",
+   "major": 908,
+   "minor": 1,
+   "building": "uam",
+   "floor": 8,
+   "level": "uam:8",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    -70.75,
+    -63.89
+   ]
+  },
+  {
+   "id": "VB-908-02",
+   "major": 908,
+   "minor": 2,
+   "building": "uam",
+   "floor": 8,
+   "level": "uam:8",
+   "type": "stair",
+   "name": "가운데 계단",
+   "at": [
+    -57.17,
+    -45.94
+   ]
+  },
+  {
+   "id": "VB-908-03",
+   "major": 908,
+   "minor": 3,
+   "building": "uam",
+   "floor": 8,
+   "level": "uam:8",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    -29.66,
+    -30.09
+   ]
+  },
+  {
+   "id": "VB-908-04",
+   "major": 908,
+   "minor": 4,
+   "building": "uam",
+   "floor": 8,
+   "level": "uam:8",
+   "type": "elevator",
+   "name": "엘리베이터(추정)",
+   "at": [
+    -50.51,
+    -44.66
+   ]
+  },
+  {
+   "id": "VB-908-05",
+   "major": 908,
+   "minor": 5,
+   "building": "uam",
+   "floor": 8,
+   "level": "uam:8",
+   "type": "corridor",
+   "name": "9815 근처",
+   "at": [
+    -66.07,
+    -62.71
+   ]
+  },
+  {
+   "id": "VB-908-06",
+   "major": 908,
+   "minor": 6,
+   "building": "uam",
+   "floor": 8,
+   "level": "uam:8",
+   "type": "corridor",
+   "name": "9815 근처",
+   "at": [
+    -61.72,
+    -59.12
+   ]
+  },
+  {
+   "id": "VB-908-07",
+   "major": 908,
+   "minor": 7,
+   "building": "uam",
+   "floor": 8,
+   "level": "uam:8",
+   "type": "corridor",
+   "name": "9814 근처",
+   "at": [
+    -57.36,
+    -55.54
+   ]
+  },
+  {
+   "id": "VB-908-08",
+   "major": 908,
+   "minor": 8,
+   "building": "uam",
+   "floor": 8,
+   "level": "uam:8",
+   "type": "corridor",
+   "name": "9814 근처",
+   "at": [
+    -53,
+    -51.95
+   ]
+  },
+  {
+   "id": "VB-908-09",
+   "major": 908,
+   "minor": 9,
+   "building": "uam",
+   "floor": 8,
+   "level": "uam:8",
+   "type": "corridor",
+   "name": "9813 근처",
+   "at": [
+    -44.29,
+    -44.79
+   ]
+  },
+  {
+   "id": "VB-908-10",
+   "major": 908,
+   "minor": 10,
+   "building": "uam",
+   "floor": 8,
+   "level": "uam:8",
+   "type": "corridor",
+   "name": "9813 근처",
+   "at": [
+    -39.93,
+    -41.2
+   ]
+  },
+  {
+   "id": "VB-908-11",
+   "major": 908,
+   "minor": 11,
+   "building": "uam",
+   "floor": 8,
+   "level": "uam:8",
+   "type": "corridor",
+   "name": "9813 근처",
+   "at": [
+    -35.57,
+    -37.62
+   ]
+  },
+  {
+   "id": "VB-909-01",
+   "major": 909,
+   "minor": 1,
+   "building": "uam",
+   "floor": 9,
+   "level": "uam:9",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    -70.74,
+    -63.93
+   ]
+  },
+  {
+   "id": "VB-909-02",
+   "major": 909,
+   "minor": 2,
+   "building": "uam",
+   "floor": 9,
+   "level": "uam:9",
+   "type": "stair",
+   "name": "가운데 계단",
+   "at": [
+    -57.14,
+    -45.94
+   ]
+  },
+  {
+   "id": "VB-909-03",
+   "major": 909,
+   "minor": 3,
+   "building": "uam",
+   "floor": 9,
+   "level": "uam:9",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    -29.65,
+    -30.14
+   ]
+  },
+  {
+   "id": "VB-909-04",
+   "major": 909,
+   "minor": 4,
+   "building": "uam",
+   "floor": 9,
+   "level": "uam:9",
+   "type": "elevator",
+   "name": "엘리베이터(추정)",
+   "at": [
+    -50.48,
+    -44.66
+   ]
+  },
+  {
+   "id": "VB-909-05",
+   "major": 909,
+   "minor": 5,
+   "building": "uam",
+   "floor": 9,
+   "level": "uam:9",
+   "type": "corridor",
+   "name": "9907 근처",
+   "at": [
+    -66.07,
+    -62.71
+   ]
+  },
+  {
+   "id": "VB-909-06",
+   "major": 909,
+   "minor": 6,
+   "building": "uam",
+   "floor": 9,
+   "level": "uam:9",
+   "type": "corridor",
+   "name": "9907 근처",
+   "at": [
+    -61.72,
+    -59.12
+   ]
+  },
+  {
+   "id": "VB-909-07",
+   "major": 909,
+   "minor": 7,
+   "building": "uam",
+   "floor": 9,
+   "level": "uam:9",
+   "type": "corridor",
+   "name": "9906 근처",
+   "at": [
+    -57.36,
+    -55.54
+   ]
+  },
+  {
+   "id": "VB-909-08",
+   "major": 909,
+   "minor": 8,
+   "building": "uam",
+   "floor": 9,
+   "level": "uam:9",
+   "type": "corridor",
+   "name": "9906 근처",
+   "at": [
+    -53,
+    -51.95
+   ]
+  },
+  {
+   "id": "VB-909-09",
+   "major": 909,
+   "minor": 9,
+   "building": "uam",
+   "floor": 9,
+   "level": "uam:9",
+   "type": "corridor",
+   "name": "9905 근처",
+   "at": [
+    -44.29,
+    -44.79
+   ]
+  },
+  {
+   "id": "VB-909-10",
+   "major": 909,
+   "minor": 10,
+   "building": "uam",
+   "floor": 9,
+   "level": "uam:9",
+   "type": "corridor",
+   "name": "9905 근처",
+   "at": [
+    -39.93,
+    -41.2
+   ]
+  },
+  {
+   "id": "VB-909-11",
+   "major": 909,
+   "minor": 11,
+   "building": "uam",
+   "floor": 9,
+   "level": "uam:9",
+   "type": "corridor",
+   "name": "9905 근처",
+   "at": [
+    -35.57,
+    -37.62
+   ]
+  },
+  {
+   "id": "VB-910-01",
+   "major": 910,
+   "minor": 1,
+   "building": "uam",
+   "floor": 10,
+   "level": "uam:10",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    -70.72,
+    -63.95
+   ]
+  },
+  {
+   "id": "VB-910-02",
+   "major": 910,
+   "minor": 2,
+   "building": "uam",
+   "floor": 10,
+   "level": "uam:10",
+   "type": "stair",
+   "name": "가운데 계단",
+   "at": [
+    -57.14,
+    -45.94
+   ]
+  },
+  {
+   "id": "VB-910-03",
+   "major": 910,
+   "minor": 3,
+   "building": "uam",
+   "floor": 10,
+   "level": "uam:10",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    -29.63,
+    -30.16
+   ]
+  },
+  {
+   "id": "VB-910-04",
+   "major": 910,
+   "minor": 4,
+   "building": "uam",
+   "floor": 10,
+   "level": "uam:10",
+   "type": "elevator",
+   "name": "엘리베이터(추정)",
+   "at": [
+    -50.49,
+    -44.59
+   ]
+  },
+  {
+   "id": "VB-910-05",
+   "major": 910,
+   "minor": 5,
+   "building": "uam",
+   "floor": 10,
+   "level": "uam:10",
+   "type": "corridor",
+   "name": "91005 근처",
+   "at": [
+    -66.07,
+    -62.71
+   ]
+  },
+  {
+   "id": "VB-910-06",
+   "major": 910,
+   "minor": 6,
+   "building": "uam",
+   "floor": 10,
+   "level": "uam:10",
+   "type": "corridor",
+   "name": "준비실 근처",
+   "at": [
+    -61.72,
+    -59.12
+   ]
+  },
+  {
+   "id": "VB-910-07",
+   "major": 910,
+   "minor": 7,
+   "building": "uam",
+   "floor": 10,
+   "level": "uam:10",
+   "type": "corridor",
+   "name": "91003 근처",
+   "at": [
+    -57.36,
+    -55.54
+   ]
+  },
+  {
+   "id": "VB-910-08",
+   "major": 910,
+   "minor": 8,
+   "building": "uam",
+   "floor": 10,
+   "level": "uam:10",
+   "type": "corridor",
+   "name": "91002 근처",
+   "at": [
+    -53,
+    -51.95
+   ]
+  },
+  {
+   "id": "VB-910-09",
+   "major": 910,
+   "minor": 9,
+   "building": "uam",
+   "floor": 10,
+   "level": "uam:10",
+   "type": "corridor",
+   "name": "OSCE ROOM Ⅲ 근처",
+   "at": [
+    -44.29,
+    -44.79
+   ]
+  },
+  {
+   "id": "VB-910-10",
+   "major": 910,
+   "minor": 10,
+   "building": "uam",
+   "floor": 10,
+   "level": "uam:10",
+   "type": "corridor",
+   "name": "시뮬레이션룸Ⅲ (아동간호학) 근처",
+   "at": [
+    -36.86,
+    -39.08
+   ]
+  },
+  {
+   "id": "VB-910-11",
+   "major": 910,
+   "minor": 11,
+   "building": "uam",
+   "floor": 10,
+   "level": "uam:10",
+   "type": "corridor",
+   "name": "시뮬레이션룸Ⅰ (성인간호학) 근처",
+   "at": [
+    -32.5,
+    -35.5
+   ]
+  },
+  {
+   "id": "VB-910-12",
+   "major": 910,
+   "minor": 12,
+   "building": "uam",
+   "floor": 10,
+   "level": "uam:10",
+   "type": "corridor",
+   "name": "OSCE ROOM Ⅲ 근처",
+   "at": [
+    -42.06,
+    -39.65
+   ]
+  },
+  {
+   "id": "VB-1092-01",
+   "major": 1092,
+   "minor": 1,
+   "building": "seungji",
+   "floor": -2,
+   "level": "seungji:-2",
+   "type": "stair",
+   "name": "왼쪽 계단 (위쪽)",
+   "at": [
+    -69.06,
+    -105.81
+   ]
+  },
+  {
+   "id": "VB-1092-02",
+   "major": 1092,
+   "minor": 2,
+   "building": "seungji",
+   "floor": -2,
+   "level": "seungji:-2",
+   "type": "stair",
+   "name": "왼쪽 계단 (아래쪽)",
+   "at": [
+    -72.99,
+    -111.28
+   ]
+  },
+  {
+   "id": "VB-1092-03",
+   "major": 1092,
+   "minor": 3,
+   "building": "seungji",
+   "floor": -2,
+   "level": "seungji:-2",
+   "type": "stair",
+   "name": "가운데 계단",
+   "at": [
+    -45.21,
+    -119.08
+   ]
+  },
+  {
+   "id": "VB-1092-04",
+   "major": 1092,
+   "minor": 4,
+   "building": "seungji",
+   "floor": -2,
+   "level": "seungji:-2",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -76.01,
+    -104.9
+   ]
+  },
+  {
+   "id": "VB-1092-05",
+   "major": 1092,
+   "minor": 5,
+   "building": "seungji",
+   "floor": -2,
+   "level": "seungji:-2",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -66.01,
+    -112.09
+   ]
+  },
+  {
+   "id": "VB-1092-06",
+   "major": 1092,
+   "minor": 6,
+   "building": "seungji",
+   "floor": -2,
+   "level": "seungji:-2",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -75.37,
+    -123.71
+   ]
+  },
+  {
+   "id": "VB-1092-07",
+   "major": 1092,
+   "minor": 7,
+   "building": "seungji",
+   "floor": -2,
+   "level": "seungji:-2",
+   "type": "corridor",
+   "name": "B201 근처",
+   "at": [
+    -50.68,
+    -119.14
+   ]
+  },
+  {
+   "id": "VB-1092-08",
+   "major": 1092,
+   "minor": 8,
+   "building": "seungji",
+   "floor": -2,
+   "level": "seungji:-2",
+   "type": "corridor",
+   "name": "B201 근처",
+   "at": [
+    -60.24,
+    -113.4
+   ]
+  },
+  {
+   "id": "VB-1092-09",
+   "major": 1092,
+   "minor": 9,
+   "building": "seungji",
+   "floor": -2,
+   "level": "seungji:-2",
+   "type": "corridor",
+   "name": "B201 근처",
+   "at": [
+    -63.25,
+    -122.28
+   ]
+  },
+  {
+   "id": "VB-1092-10",
+   "major": 1092,
+   "minor": 10,
+   "building": "seungji",
+   "floor": -2,
+   "level": "seungji:-2",
+   "type": "corridor",
+   "name": "B201 근처",
+   "at": [
+    -68.67,
+    -127.09
+   ]
+  },
+  {
+   "id": "VB-1091-01",
+   "major": 1091,
+   "minor": 1,
+   "building": "seungji",
+   "floor": -1,
+   "level": "seungji:-1",
+   "type": "stair",
+   "name": "왼쪽 계단 위에서 1번째",
+   "at": [
+    -68.96,
+    -105.68
+   ]
+  },
+  {
+   "id": "VB-1091-02",
+   "major": 1091,
+   "minor": 2,
+   "building": "seungji",
+   "floor": -1,
+   "level": "seungji:-1",
+   "type": "stair",
+   "name": "왼쪽 계단 위에서 3번째",
+   "at": [
+    -72.79,
+    -111.01
+   ]
+  },
+  {
+   "id": "VB-1091-03",
+   "major": 1091,
+   "minor": 3,
+   "building": "seungji",
+   "floor": -1,
+   "level": "seungji:-1",
+   "type": "stair",
+   "name": "왼쪽 계단 위에서 2번째",
+   "at": [
+    -69.39,
+    -109.36
+   ]
+  },
+  {
+   "id": "VB-1091-04",
+   "major": 1091,
+   "minor": 4,
+   "building": "seungji",
+   "floor": -1,
+   "level": "seungji:-1",
+   "type": "stair",
+   "name": "가운데 계단",
+   "at": [
+    -46.42,
+    -118.06
+   ]
+  },
+  {
+   "id": "VB-1091-05",
+   "major": 1091,
+   "minor": 5,
+   "building": "seungji",
+   "floor": -1,
+   "level": "seungji:-1",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    -29.43,
+    -138.92
+   ]
+  },
+  {
+   "id": "VB-1091-06",
+   "major": 1091,
+   "minor": 6,
+   "building": "seungji",
+   "floor": -1,
+   "level": "seungji:-1",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -75.95,
+    -104.65
+   ]
+  },
+  {
+   "id": "VB-1091-07",
+   "major": 1091,
+   "minor": 7,
+   "building": "seungji",
+   "floor": -1,
+   "level": "seungji:-1",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -49.51,
+    -103.46
+   ]
+  },
+  {
+   "id": "VB-1091-08",
+   "major": 1091,
+   "minor": 8,
+   "building": "seungji",
+   "floor": -1,
+   "level": "seungji:-1",
+   "type": "corridor",
+   "name": "BLS교육장 근처",
+   "at": [
+    -53.45,
+    -109.6
+   ]
+  },
+  {
+   "id": "VB-1091-09",
+   "major": 1091,
+   "minor": 9,
+   "building": "seungji",
+   "floor": -1,
+   "level": "seungji:-1",
+   "type": "corridor",
+   "name": "0101 근처",
+   "at": [
+    -26.68,
+    -131.48
+   ]
+  },
+  {
+   "id": "VB-1091-10",
+   "major": 1091,
+   "minor": 10,
+   "building": "seungji",
+   "floor": -1,
+   "level": "seungji:-1",
+   "type": "corridor",
+   "name": "BLS교육장 근처",
+   "at": [
+    -51.16,
+    -114.38
+   ]
+  },
+  {
+   "id": "VB-1091-11",
+   "major": 1091,
+   "minor": 11,
+   "building": "seungji",
+   "floor": -1,
+   "level": "seungji:-1",
+   "type": "corridor",
+   "name": "학생 식당 근처",
+   "at": [
+    -43.48,
+    -130.38
+   ]
+  },
+  {
+   "id": "VB-1091-12",
+   "major": 1091,
+   "minor": 12,
+   "building": "seungji",
+   "floor": -1,
+   "level": "seungji:-1",
+   "type": "corridor",
+   "name": "편의점 근처",
+   "at": [
+    -65.07,
+    -126.28
+   ]
+  },
+  {
+   "id": "VB-1001-01",
+   "major": 1001,
+   "minor": 1,
+   "building": "seungji",
+   "floor": 1,
+   "level": "seungji:1",
+   "type": "stair",
+   "name": "왼쪽 계단 (위쪽)",
+   "at": [
+    -68.82,
+    -105.49
+   ]
+  },
+  {
+   "id": "VB-1001-02",
+   "major": 1001,
+   "minor": 2,
+   "building": "seungji",
+   "floor": 1,
+   "level": "seungji:1",
+   "type": "stair",
+   "name": "왼쪽 계단 (아래쪽)",
+   "at": [
+    -72.44,
+    -110.52
+   ]
+  },
+  {
+   "id": "VB-1001-03",
+   "major": 1001,
+   "minor": 3,
+   "building": "seungji",
+   "floor": 1,
+   "level": "seungji:1",
+   "type": "stair",
+   "name": "가운데 계단 (위쪽)",
+   "at": [
+    -46.34,
+    -117.95
+   ]
+  },
+  {
+   "id": "VB-1001-04",
+   "major": 1001,
+   "minor": 4,
+   "building": "seungji",
+   "floor": 1,
+   "level": "seungji:1",
+   "type": "stair",
+   "name": "가운데 계단 (아래쪽)",
+   "at": [
+    -57.59,
+    -122.32
+   ]
+  },
+  {
+   "id": "VB-1001-05",
+   "major": 1001,
+   "minor": 5,
+   "building": "seungji",
+   "floor": 1,
+   "level": "seungji:1",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    -28.26,
+    -138.39
+   ]
+  },
+  {
+   "id": "VB-1001-06",
+   "major": 1001,
+   "minor": 6,
+   "building": "seungji",
+   "floor": 1,
+   "level": "seungji:1",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -56.2,
+    -131.64
+   ]
+  },
+  {
+   "id": "VB-1001-07",
+   "major": 1001,
+   "minor": 7,
+   "building": "seungji",
+   "floor": 1,
+   "level": "seungji:1",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -50.02,
+    -104.15
+   ]
+  },
+  {
+   "id": "VB-1001-08",
+   "major": 1001,
+   "minor": 8,
+   "building": "seungji",
+   "floor": 1,
+   "level": "seungji:1",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -67.58,
+    -128.73
+   ]
+  },
+  {
+   "id": "VB-1001-09",
+   "major": 1001,
+   "minor": 9,
+   "building": "seungji",
+   "floor": 1,
+   "level": "seungji:1",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -45.53,
+    -123.12
+   ]
+  },
+  {
+   "id": "VB-1001-10",
+   "major": 1001,
+   "minor": 10,
+   "building": "seungji",
+   "floor": 1,
+   "level": "seungji:1",
+   "type": "corridor",
+   "name": "103 근처",
+   "at": [
+    -54.58,
+    -109.08
+   ]
+  },
+  {
+   "id": "VB-1001-11",
+   "major": 1001,
+   "minor": 11,
+   "building": "seungji",
+   "floor": 1,
+   "level": "seungji:1",
+   "type": "corridor",
+   "name": "103 근처",
+   "at": [
+    -52.2,
+    -113.82
+   ]
+  },
+  {
+   "id": "VB-1001-12",
+   "major": 1001,
+   "minor": 12,
+   "building": "seungji",
+   "floor": 1,
+   "level": "seungji:1",
+   "type": "corridor",
+   "name": "103 근처",
+   "at": [
+    -65.36,
+    -111.16
+   ]
+  },
+  {
+   "id": "VB-1001-13",
+   "major": 1001,
+   "minor": 13,
+   "building": "seungji",
+   "floor": 1,
+   "level": "seungji:1",
+   "type": "corridor",
+   "name": "101 근처",
+   "at": [
+    -37.91,
+    -133.5
+   ]
+  },
+  {
+   "id": "VB-1001-14",
+   "major": 1001,
+   "minor": 14,
+   "building": "seungji",
+   "floor": 1,
+   "level": "seungji:1",
+   "type": "corridor",
+   "name": "101 근처",
+   "at": [
+    -33.2,
+    -136.88
+   ]
+  },
+  {
+   "id": "VB-1002-01",
+   "major": 1002,
+   "minor": 1,
+   "building": "seungji",
+   "floor": 2,
+   "level": "seungji:2",
+   "type": "stair",
+   "name": "가운데 계단 (위쪽)",
+   "at": [
+    -46.27,
+    -117.89
+   ]
+  },
+  {
+   "id": "VB-1002-02",
+   "major": 1002,
+   "minor": 2,
+   "building": "seungji",
+   "floor": 2,
+   "level": "seungji:2",
+   "type": "stair",
+   "name": "가운데 계단 (아래쪽)",
+   "at": [
+    -57.8,
+    -122.65
+   ]
+  },
+  {
+   "id": "VB-1002-03",
+   "major": 1002,
+   "minor": 3,
+   "building": "seungji",
+   "floor": 2,
+   "level": "seungji:2",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    -28.41,
+    -138.61
+   ]
+  },
+  {
+   "id": "VB-1002-04",
+   "major": 1002,
+   "minor": 4,
+   "building": "seungji",
+   "floor": 2,
+   "level": "seungji:2",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -49.83,
+    -103.92
+   ]
+  },
+  {
+   "id": "VB-1002-05",
+   "major": 1002,
+   "minor": 5,
+   "building": "seungji",
+   "floor": 2,
+   "level": "seungji:2",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -68.09,
+    -129.49
+   ]
+  },
+  {
+   "id": "VB-1002-06",
+   "major": 1002,
+   "minor": 6,
+   "building": "seungji",
+   "floor": 2,
+   "level": "seungji:2",
+   "type": "corridor",
+   "name": "202 근처",
+   "at": [
+    -54.13,
+    -117.02
+   ]
+  },
+  {
+   "id": "VB-1002-07",
+   "major": 1002,
+   "minor": 7,
+   "building": "seungji",
+   "floor": 2,
+   "level": "seungji:2",
+   "type": "corridor",
+   "name": "201 근처",
+   "at": [
+    -47.21,
+    -124.53
+   ]
+  },
+  {
+   "id": "VB-1002-08",
+   "major": 1002,
+   "minor": 8,
+   "building": "seungji",
+   "floor": 2,
+   "level": "seungji:2",
+   "type": "corridor",
+   "name": "201 안",
+   "at": [
+    -41.45,
+    -133.96
+   ]
+  },
+  {
+   "id": "VB-1003-01",
+   "major": 1003,
+   "minor": 1,
+   "building": "seungji",
+   "floor": 3,
+   "level": "seungji:3",
+   "type": "stair",
+   "name": "가운데 계단",
+   "at": [
+    -46.4,
+    -117.95
+   ]
+  },
+  {
+   "id": "VB-1003-02",
+   "major": 1003,
+   "minor": 2,
+   "building": "seungji",
+   "floor": 3,
+   "level": "seungji:3",
+   "type": "stair",
+   "name": "왼쪽 계단",
+   "at": [
+    -57.28,
+    -121.88
+   ]
+  },
+  {
+   "id": "VB-1003-03",
+   "major": 1003,
+   "minor": 3,
+   "building": "seungji",
+   "floor": 3,
+   "level": "seungji:3",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    -28.13,
+    -138.18
+   ]
+  },
+  {
+   "id": "VB-1003-04",
+   "major": 1003,
+   "minor": 4,
+   "building": "seungji",
+   "floor": 3,
+   "level": "seungji:3",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -50.5,
+    -104.82
+   ]
+  },
+  {
+   "id": "VB-1003-05",
+   "major": 1003,
+   "minor": 5,
+   "building": "seungji",
+   "floor": 3,
+   "level": "seungji:3",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -66.78,
+    -127.62
+   ]
+  },
+  {
+   "id": "VB-1003-06",
+   "major": 1003,
+   "minor": 6,
+   "building": "seungji",
+   "floor": 3,
+   "level": "seungji:3",
+   "type": "corridor",
+   "name": "303 근처",
+   "at": [
+    -54.24,
+    -116.65
+   ]
+  },
+  {
+   "id": "VB-1003-07",
+   "major": 1003,
+   "minor": 7,
+   "building": "seungji",
+   "floor": 3,
+   "level": "seungji:3",
+   "type": "corridor",
+   "name": "301 근처",
+   "at": [
+    -46.95,
+    -124.15
+   ]
+  },
+  {
+   "id": "VB-1003-08",
+   "major": 1003,
+   "minor": 8,
+   "building": "seungji",
+   "floor": 3,
+   "level": "seungji:3",
+   "type": "corridor",
+   "name": "301 안",
+   "at": [
+    -40.94,
+    -133.08
+   ]
+  },
+  {
+   "id": "VB-1004-01",
+   "major": 1004,
+   "minor": 1,
+   "building": "seungji",
+   "floor": 4,
+   "level": "seungji:4",
+   "type": "stair",
+   "name": "가운데 계단",
+   "at": [
+    -46.41,
+    -117.99
+   ]
+  },
+  {
+   "id": "VB-1004-02",
+   "major": 1004,
+   "minor": 2,
+   "building": "seungji",
+   "floor": 4,
+   "level": "seungji:4",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    -28.09,
+    -138.12
+   ]
+  },
+  {
+   "id": "VB-1004-03",
+   "major": 1004,
+   "minor": 3,
+   "building": "seungji",
+   "floor": 4,
+   "level": "seungji:4",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -50.6,
+    -104.89
+   ]
+  },
+  {
+   "id": "VB-1004-04",
+   "major": 1004,
+   "minor": 4,
+   "building": "seungji",
+   "floor": 4,
+   "level": "seungji:4",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -66.74,
+    -127.48
+   ]
+  },
+  {
+   "id": "VB-1004-05",
+   "major": 1004,
+   "minor": 5,
+   "building": "seungji",
+   "floor": 4,
+   "level": "seungji:4",
+   "type": "corridor",
+   "name": "415 근처",
+   "at": [
+    -54.71,
+    -111.09
+   ]
+  },
+  {
+   "id": "VB-1004-06",
+   "major": 1004,
+   "minor": 6,
+   "building": "seungji",
+   "floor": 4,
+   "level": "seungji:4",
+   "type": "corridor",
+   "name": "409 근처",
+   "at": [
+    -58.13,
+    -115.84
+   ]
+  },
+  {
+   "id": "VB-1004-07",
+   "major": 1004,
+   "minor": 7,
+   "building": "seungji",
+   "floor": 4,
+   "level": "seungji:4",
+   "type": "corridor",
+   "name": "409 근처",
+   "at": [
+    -54.11,
+    -118.72
+   ]
+  },
+  {
+   "id": "VB-1004-08",
+   "major": 1004,
+   "minor": 8,
+   "building": "seungji",
+   "floor": 4,
+   "level": "seungji:4",
+   "type": "corridor",
+   "name": "407 근처",
+   "at": [
+    -50.1,
+    -121.61
+   ]
+  },
+  {
+   "id": "VB-1004-09",
+   "major": 1004,
+   "minor": 9,
+   "building": "seungji",
+   "floor": 4,
+   "level": "seungji:4",
+   "type": "corridor",
+   "name": "407 근처",
+   "at": [
+    -46.09,
+    -124.49
+   ]
+  },
+  {
+   "id": "VB-1004-10",
+   "major": 1004,
+   "minor": 10,
+   "building": "seungji",
+   "floor": 4,
+   "level": "seungji:4",
+   "type": "corridor",
+   "name": "404 근처",
+   "at": [
+    -42.07,
+    -127.38
+   ]
+  },
+  {
+   "id": "VB-1004-11",
+   "major": 1004,
+   "minor": 11,
+   "building": "seungji",
+   "floor": 4,
+   "level": "seungji:4",
+   "type": "corridor",
+   "name": "404 근처",
+   "at": [
+    -38.06,
+    -130.26
+   ]
+  },
+  {
+   "id": "VB-1004-12",
+   "major": 1004,
+   "minor": 12,
+   "building": "seungji",
+   "floor": 4,
+   "level": "seungji:4",
+   "type": "corridor",
+   "name": "401 근처",
+   "at": [
+    -34.05,
+    -133.14
+   ]
+  },
+  {
+   "id": "VB-1004-13",
+   "major": 1004,
+   "minor": 13,
+   "building": "seungji",
+   "floor": 4,
+   "level": "seungji:4",
+   "type": "corridor",
+   "name": "409 근처",
+   "at": [
+    -61.54,
+    -120.59
+   ]
+  },
+  {
+   "id": "VB-1004-14",
+   "major": 1004,
+   "minor": 14,
+   "building": "seungji",
+   "floor": 4,
+   "level": "seungji:4",
+   "type": "corridor",
+   "name": "409 근처",
+   "at": [
+    -51.33,
+    -114.57
+   ]
+  },
+  {
+   "id": "VB-1005-01",
+   "major": 1005,
+   "minor": 1,
+   "building": "seungji",
+   "floor": 5,
+   "level": "seungji:5",
+   "type": "stair",
+   "name": "가운데 계단",
+   "at": [
+    -46.4,
+    -117.98
+   ]
+  },
+  {
+   "id": "VB-1005-02",
+   "major": 1005,
+   "minor": 2,
+   "building": "seungji",
+   "floor": 5,
+   "level": "seungji:5",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    -28.1,
+    -138.14
+   ]
+  },
+  {
+   "id": "VB-1005-03",
+   "major": 1005,
+   "minor": 3,
+   "building": "seungji",
+   "floor": 5,
+   "level": "seungji:5",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -50.6,
+    -104.89
+   ]
+  },
+  {
+   "id": "VB-1005-04",
+   "major": 1005,
+   "minor": 4,
+   "building": "seungji",
+   "floor": 5,
+   "level": "seungji:5",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -66.68,
+    -127.4
+   ]
+  },
+  {
+   "id": "VB-1005-05",
+   "major": 1005,
+   "minor": 5,
+   "building": "seungji",
+   "floor": 5,
+   "level": "seungji:5",
+   "type": "corridor",
+   "name": "509 근처",
+   "at": [
+    -52.28,
+    -113.89
+   ]
+  },
+  {
+   "id": "VB-1005-06",
+   "major": 1005,
+   "minor": 6,
+   "building": "seungji",
+   "floor": 5,
+   "level": "seungji:5",
+   "type": "corridor",
+   "name": "509 안",
+   "at": [
+    -60.48,
+    -110.95
+   ]
+  },
+  {
+   "id": "VB-1005-07",
+   "major": 1005,
+   "minor": 7,
+   "building": "seungji",
+   "floor": 5,
+   "level": "seungji:5",
+   "type": "corridor",
+   "name": "505 안",
+   "at": [
+    -57.38,
+    -121.85
+   ]
+  },
+  {
+   "id": "VB-1005-08",
+   "major": 1005,
+   "minor": 8,
+   "building": "seungji",
+   "floor": 5,
+   "level": "seungji:5",
+   "type": "corridor",
+   "name": "503 안",
+   "at": [
+    -48.67,
+    -132.55
+   ]
+  },
+  {
+   "id": "VB-1005-09",
+   "major": 1005,
+   "minor": 9,
+   "building": "seungji",
+   "floor": 5,
+   "level": "seungji:5",
+   "type": "corridor",
+   "name": "501 안",
+   "at": [
+    -37.8,
+    -140.37
+   ]
+  },
+  {
+   "id": "VB-1006-01",
+   "major": 1006,
+   "minor": 1,
+   "building": "seungji",
+   "floor": 6,
+   "level": "seungji:6",
+   "type": "stair",
+   "name": "가운데 계단",
+   "at": [
+    -46.41,
+    -117.99
+   ]
+  },
+  {
+   "id": "VB-1006-02",
+   "major": 1006,
+   "minor": 2,
+   "building": "seungji",
+   "floor": 6,
+   "level": "seungji:6",
+   "type": "stair",
+   "name": "오른쪽 계단",
+   "at": [
+    -28.1,
+    -138.16
+   ]
+  },
+  {
+   "id": "VB-1006-03",
+   "major": 1006,
+   "minor": 3,
+   "building": "seungji",
+   "floor": 6,
+   "level": "seungji:6",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -50.58,
+    -104.9
+   ]
+  },
+  {
+   "id": "VB-1006-04",
+   "major": 1006,
+   "minor": 4,
+   "building": "seungji",
+   "floor": 6,
+   "level": "seungji:6",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -66.7,
+    -127.47
+   ]
+  },
+  {
+   "id": "VB-1006-05",
+   "major": 1006,
+   "minor": 5,
+   "building": "seungji",
+   "floor": 6,
+   "level": "seungji:6",
+   "type": "corridor",
+   "name": "607 근처",
+   "at": [
+    -52.28,
+    -113.89
+   ]
+  },
+  {
+   "id": "VB-1006-06",
+   "major": 1006,
+   "minor": 6,
+   "building": "seungji",
+   "floor": 6,
+   "level": "seungji:6",
+   "type": "corridor",
+   "name": "607 안",
+   "at": [
+    -58.83,
+    -108.51
+   ]
+  },
+  {
+   "id": "VB-1006-07",
+   "major": 1006,
+   "minor": 7,
+   "building": "seungji",
+   "floor": 6,
+   "level": "seungji:6",
+   "type": "corridor",
+   "name": "606 안",
+   "at": [
+    -64.77,
+    -116.77
+   ]
+  },
+  {
+   "id": "VB-1006-08",
+   "major": 1006,
+   "minor": 8,
+   "building": "seungji",
+   "floor": 6,
+   "level": "seungji:6",
+   "type": "corridor",
+   "name": "603 안",
+   "at": [
+    -57.54,
+    -122.09
+   ]
+  },
+  {
+   "id": "VB-1006-09",
+   "major": 1006,
+   "minor": 9,
+   "building": "seungji",
+   "floor": 6,
+   "level": "seungji:6",
+   "type": "corridor",
+   "name": "601 안",
+   "at": [
+    -40.86,
+    -132.73
+   ]
+  },
+  {
+   "id": "VB-1301-01",
+   "major": 1301,
+   "minor": 1,
+   "building": "seolsan",
+   "floor": 1,
+   "level": "seolsan:1",
+   "type": "stair",
+   "name": "왼쪽 계단 (위쪽)",
+   "at": [
+    -66.47,
+    133.96
+   ]
+  },
+  {
+   "id": "VB-1301-02",
+   "major": 1301,
+   "minor": 2,
+   "building": "seolsan",
+   "floor": 1,
+   "level": "seolsan:1",
+   "type": "stair",
+   "name": "왼쪽 계단 (아래쪽)",
+   "at": [
+    -46.7,
+    107.47
+   ]
+  },
+  {
+   "id": "VB-1301-03",
+   "major": 1301,
+   "minor": 3,
+   "building": "seolsan",
+   "floor": 1,
+   "level": "seolsan:1",
+   "type": "stair",
+   "name": "오른쪽 계단 (위쪽)",
+   "at": [
+    -19.6,
+    161
+   ]
+  },
+  {
+   "id": "VB-1301-04",
+   "major": 1301,
+   "minor": 4,
+   "building": "seolsan",
+   "floor": 1,
+   "level": "seolsan:1",
+   "type": "stair",
+   "name": "오른쪽 계단 (아래쪽)",
+   "at": [
+    -8.35,
+    146.66
+   ]
+  },
+  {
+   "id": "VB-1301-05",
+   "major": 1301,
+   "minor": 5,
+   "building": "seolsan",
+   "floor": 1,
+   "level": "seolsan:1",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -12.67,
+    154.9
+   ]
+  },
+  {
+   "id": "VB-1301-06",
+   "major": 1301,
+   "minor": 6,
+   "building": "seolsan",
+   "floor": 1,
+   "level": "seolsan:1",
+   "type": "entrance",
+   "name": "출입문",
+   "at": [
+    -21.15,
+    118.55
+   ]
+  },
+  {
+   "id": "VB-1301-07",
+   "major": 1301,
+   "minor": 7,
+   "building": "seolsan",
+   "floor": 1,
+   "level": "seolsan:1",
+   "type": "corridor",
+   "name": "1003 근처",
+   "at": [
+    -31.68,
+    163.25
+   ]
+  },
+  {
+   "id": "VB-1301-08",
+   "major": 1301,
+   "minor": 8,
+   "building": "seolsan",
+   "floor": 1,
+   "level": "seolsan:1",
+   "type": "corridor",
+   "name": "1002 근처",
+   "at": [
+    -56.73,
+    139.12
+   ]
+  },
+  {
+   "id": "VB-1301-09",
+   "major": 1301,
+   "minor": 9,
+   "building": "seolsan",
+   "floor": 1,
+   "level": "seolsan:1",
+   "type": "corridor",
+   "name": "1002 근처",
+   "at": [
+    -51.63,
+    143.11
+   ]
+  },
+  {
+   "id": "VB-1301-10",
+   "major": 1301,
+   "minor": 10,
+   "building": "seolsan",
+   "floor": 1,
+   "level": "seolsan:1",
+   "type": "corridor",
+   "name": "1003 근처",
+   "at": [
+    -46.51,
+    147.12
+   ]
+  },
+  {
+   "id": "VB-1301-11",
+   "major": 1301,
+   "minor": 11,
+   "building": "seolsan",
+   "floor": 1,
+   "level": "seolsan:1",
+   "type": "corridor",
+   "name": "1003 근처",
+   "at": [
+    -41.42,
+    151.12
+   ]
+  },
+  {
+   "id": "VB-1301-12",
+   "major": 1301,
+   "minor": 12,
+   "building": "seolsan",
+   "floor": 1,
+   "level": "seolsan:1",
+   "type": "corridor",
+   "name": "1003 근처",
+   "at": [
+    -36.3,
+    155.13
+   ]
+  },
+  {
+   "id": "VB-1301-13",
+   "major": 1301,
+   "minor": 13,
+   "building": "seolsan",
+   "floor": 1,
+   "level": "seolsan:1",
+   "type": "corridor",
+   "name": "1001 근처",
+   "at": [
+    -58.59,
+    131.25
+   ]
+  },
+  {
+   "id": "VB-1301-14",
+   "major": 1301,
+   "minor": 14,
+   "building": "seolsan",
+   "floor": 1,
+   "level": "seolsan:1",
+   "type": "corridor",
+   "name": "2층 태권도 지도자실 근처",
+   "at": [
+    -46.55,
+    115.9
+   ]
+  },
+  {
+   "id": "VB-1301-15",
+   "major": 1301,
+   "minor": 15,
+   "building": "seolsan",
+   "floor": 1,
+   "level": "seolsan:1",
+   "type": "corridor",
+   "name": "1006 근처",
+   "at": [
+    -12.11,
+    136.5
+   ]
+  },
+  {
+   "id": "VB-1301-16",
+   "major": 1301,
+   "minor": 16,
+   "building": "seolsan",
+   "floor": 1,
+   "level": "seolsan:1",
+   "type": "corridor",
+   "name": "1005 근처",
+   "at": [
+    -38.47,
+    115.83
+   ]
+  },
+  {
+   "id": "VB-1301-17",
+   "major": 1301,
+   "minor": 17,
+   "building": "seolsan",
+   "floor": 1,
+   "level": "seolsan:1",
+   "type": "corridor",
+   "name": "1004 근처",
+   "at": [
+    -33.36,
+    119.84
+   ]
+  },
+  {
+   "id": "VB-1301-18",
+   "major": 1301,
+   "minor": 18,
+   "building": "seolsan",
+   "floor": 1,
+   "level": "seolsan:1",
+   "type": "corridor",
+   "name": "1004 근처",
+   "at": [
+    -28.26,
+    123.84
+   ]
+  },
+  {
+   "id": "VB-1301-19",
+   "major": 1301,
+   "minor": 19,
+   "building": "seolsan",
+   "floor": 1,
+   "level": "seolsan:1",
+   "type": "corridor",
+   "name": "1001 근처",
+   "at": [
+    -22.34,
+    128.48
+   ]
+  },
+  {
+   "id": "VB-1301-20",
+   "major": 1301,
+   "minor": 20,
+   "building": "seolsan",
+   "floor": 1,
+   "level": "seolsan:1",
+   "type": "corridor",
+   "name": "1006 근처",
+   "at": [
+    -18.03,
+    131.86
+   ]
+  },
+  {
+   "id": "VB-1301-21",
+   "major": 1301,
+   "minor": 21,
+   "building": "seolsan",
+   "floor": 1,
+   "level": "seolsan:1",
+   "type": "corridor",
+   "name": "1001 안",
+   "at": [
+    -34.37,
+    137.75
+   ]
+  }
+ ]
+}

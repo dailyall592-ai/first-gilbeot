@@ -1,0 +1,822 @@
+{
+ "nodes": {
+  "gate": [
+   94.21,
+   -185.81
+  ],
+  "g1": [
+   72.23,
+   -175.34
+  ],
+  "g2": [
+   60.19,
+   -151.79
+  ],
+  "g3": [
+   48.68,
+   -127.19
+  ],
+  "g4": [
+   42.4,
+   -108.34
+  ],
+  "g5": [
+   41.35,
+   -88.98
+  ],
+  "g6": [
+   47.11,
+   -68.04
+  ],
+  "j1": [
+   51.29,
+   -56
+  ],
+  "w1": [
+   25.12,
+   -52.86
+  ],
+  "w2": [
+   4.19,
+   -50.77
+  ],
+  "w3": [
+   -12.56,
+   -56
+  ],
+  "w4": [
+   -27.22,
+   -66.47
+  ],
+  "w5": [
+   -41.87,
+   -82.17
+  ],
+  "w6": [
+   -63.85,
+   -83.22
+  ],
+  "w7": [
+   -87.41,
+   -76.94
+  ],
+  "w8": [
+   -104.68,
+   -61.24
+  ],
+  "m1": [
+   20.94,
+   -112.53
+  ],
+  "m2": [
+   1.57,
+   -133.47
+  ],
+  "m3": [
+   -15.7,
+   -153.36
+  ],
+  "m4": [
+   -19.89,
+   -163.3
+  ],
+  "s1": [
+   -9.42,
+   -181.62
+  ],
+  "s2": [
+   -1.05,
+   -194.18
+  ],
+  "s3": [
+   13.61,
+   -213.02
+  ],
+  "s4": [
+   27.22,
+   -228.73
+  ],
+  "o1": [
+   97.35,
+   -192.09
+  ],
+  "o2": [
+   77.46,
+   -209.36
+  ],
+  "o3": [
+   36.64,
+   -243.38
+  ],
+  "o4": [
+   26.17,
+   -251.23
+  ],
+  "e1": [
+   74.85,
+   -53.39
+  ],
+  "e2": [
+   97.35,
+   -46.58
+  ],
+  "e3": [
+   104.16,
+   -31.4
+  ],
+  "e4": [
+   102.06,
+   -2.62
+  ],
+  "e5": [
+   98.4,
+   28.79
+  ],
+  "e6": [
+   94.74,
+   65.43
+  ],
+  "e7": [
+   87.41,
+   85.31
+  ],
+  "e8": [
+   75.89,
+   102.06
+  ],
+  "e9": [
+   59.14,
+   123
+  ],
+  "e10": [
+   39.78,
+   142.36
+  ],
+  "n1": [
+   19.89,
+   154.4
+  ],
+  "n2": [
+   1.57,
+   170.11
+  ],
+  "n3": [
+   -12.56,
+   183.19
+  ],
+  "p1": [
+   8.37,
+   130.85
+  ],
+  "p2": [
+   2.62,
+   109.91
+  ],
+  "p3": [
+   2.09,
+   88.98
+  ],
+  "p4": [
+   -4.19,
+   71.71
+  ],
+  "t1": [
+   42.92,
+   -44.49
+  ],
+  "t2": [
+   38.73,
+   -32.97
+  ],
+  "t3": [
+   34.54,
+   2.62
+  ],
+  "t4": [
+   31.4,
+   36.64
+  ],
+  "t5": [
+   26.17,
+   70.14
+  ],
+  "t6": [
+   8.37,
+   69.09
+  ],
+  "k1": [
+   8.37,
+   -45.01
+  ],
+  "k2": [
+   -19.89,
+   -36.64
+  ],
+  "ent-main-1": [
+   -5.71,
+   -127.08
+  ],
+  "ent-b2-1": [
+   7.24,
+   -217.79
+  ],
+  "ent-b2-2": [
+   21.5,
+   -242.87
+  ],
+  "ent-b3-1": [
+   -14.24,
+   -185.3
+  ],
+  "ent-esports-1": [
+   -19.03,
+   -27.4
+  ],
+  "ent-pureun-1": [
+   35.76,
+   -33.05
+  ],
+  "ent-okseol-1": [
+   5.76,
+   -40.18
+  ],
+  "ent-gyomun-1": [
+   74.12,
+   -205.48
+  ],
+  "ent-gyomun-2": [
+   28.01,
+   -232
+  ],
+  "ent-cheyuk-1": [
+   28.73,
+   163.49
+  ],
+  "ent-uam-1": [
+   -37.86,
+   -54.12
+  ],
+  "ent-seungji-1": [
+   -65.01,
+   -100.64
+  ],
+  "ent-cheongnam-1": [
+   90.89,
+   114.06
+  ],
+  "ent-galmoe-1": [
+   2.45,
+   62.53
+  ],
+  "ent-seolsan-1": [
+   -0.11,
+   134.32
+  ]
+ },
+ "edges": [
+  {
+   "id": "gate-g1",
+   "a": "gate",
+   "b": "g1",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "g1-g2",
+   "a": "g1",
+   "b": "g2",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "g2-g3",
+   "a": "g2",
+   "b": "g3",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "g3-g4",
+   "a": "g3",
+   "b": "g4",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "g4-g5",
+   "a": "g4",
+   "b": "g5",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "g5-g6",
+   "a": "g5",
+   "b": "g6",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "g6-j1",
+   "a": "g6",
+   "b": "j1",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "j1-w1",
+   "a": "j1",
+   "b": "w1",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "w1-w2",
+   "a": "w1",
+   "b": "w2",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "w2-w3",
+   "a": "w2",
+   "b": "w3",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "w3-w4",
+   "a": "w3",
+   "b": "w4",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "w4-w5",
+   "a": "w4",
+   "b": "w5",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "w5-w6",
+   "a": "w5",
+   "b": "w6",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "w6-w7",
+   "a": "w6",
+   "b": "w7",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "w7-w8",
+   "a": "w7",
+   "b": "w8",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "g5-m1",
+   "a": "g5",
+   "b": "m1",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "m1-m2",
+   "a": "m1",
+   "b": "m2",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "m2-m3",
+   "a": "m2",
+   "b": "m3",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "m3-m4",
+   "a": "m3",
+   "b": "m4",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "m4-s1",
+   "a": "m4",
+   "b": "s1",
+   "kind": "path",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "s1-s2",
+   "a": "s1",
+   "b": "s2",
+   "kind": "path",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "s2-s3",
+   "a": "s2",
+   "b": "s3",
+   "kind": "path",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "s3-s4",
+   "a": "s3",
+   "b": "s4",
+   "kind": "path",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "gate-o1",
+   "a": "gate",
+   "b": "o1",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "o1-o2",
+   "a": "o1",
+   "b": "o2",
+   "kind": "path",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "o2-o3",
+   "a": "o2",
+   "b": "o3",
+   "kind": "path",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "o3-o4",
+   "a": "o3",
+   "b": "o4",
+   "kind": "path",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "j1-e1",
+   "a": "j1",
+   "b": "e1",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "e1-e2",
+   "a": "e1",
+   "b": "e2",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "e2-e3",
+   "a": "e2",
+   "b": "e3",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "e3-e4",
+   "a": "e3",
+   "b": "e4",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "e4-e5",
+   "a": "e4",
+   "b": "e5",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "e5-e6",
+   "a": "e5",
+   "b": "e6",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "e6-e7",
+   "a": "e6",
+   "b": "e7",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "e7-e8",
+   "a": "e7",
+   "b": "e8",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "e8-e9",
+   "a": "e8",
+   "b": "e9",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "e9-e10",
+   "a": "e9",
+   "b": "e10",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "e10-n1",
+   "a": "e10",
+   "b": "n1",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "n1-n2",
+   "a": "n1",
+   "b": "n2",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "n2-n3",
+   "a": "n2",
+   "b": "n3",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "n1-p1",
+   "a": "n1",
+   "b": "p1",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "p1-p2",
+   "a": "p1",
+   "b": "p2",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "p2-p3",
+   "a": "p2",
+   "b": "p3",
+   "kind": "road",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "p3-p4",
+   "a": "p3",
+   "b": "p4",
+   "kind": "path",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "p4-t6",
+   "a": "p4",
+   "b": "t6",
+   "kind": "path",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "t6-t5",
+   "a": "t6",
+   "b": "t5",
+   "kind": "path",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "t5-t4",
+   "a": "t5",
+   "b": "t4",
+   "kind": "path",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "t4-t3",
+   "a": "t4",
+   "b": "t3",
+   "kind": "path",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "t3-t2",
+   "a": "t3",
+   "b": "t2",
+   "kind": "path",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "t2-t1",
+   "a": "t2",
+   "b": "t1",
+   "kind": "path",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "t1-j1",
+   "a": "t1",
+   "b": "j1",
+   "kind": "path",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "w2-k1",
+   "a": "w2",
+   "b": "k1",
+   "kind": "path",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "w3-k2",
+   "a": "w3",
+   "b": "k2",
+   "kind": "path",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "m2-ent-main-1",
+   "a": "m2",
+   "b": "ent-main-1",
+   "kind": "door",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "s3-ent-b2-1",
+   "a": "s3",
+   "b": "ent-b2-1",
+   "kind": "door",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "o4-ent-b2-2",
+   "a": "o4",
+   "b": "ent-b2-2",
+   "kind": "door",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "s1-ent-b3-1",
+   "a": "s1",
+   "b": "ent-b3-1",
+   "kind": "door",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "k2-ent-esports-1",
+   "a": "k2",
+   "b": "ent-esports-1",
+   "kind": "door",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "t2-ent-pureun-1",
+   "a": "t2",
+   "b": "ent-pureun-1",
+   "kind": "door",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "k1-ent-okseol-1",
+   "a": "k1",
+   "b": "ent-okseol-1",
+   "kind": "door",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "o2-ent-gyomun-1",
+   "a": "o2",
+   "b": "ent-gyomun-1",
+   "kind": "door",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "s4-ent-gyomun-2",
+   "a": "s4",
+   "b": "ent-gyomun-2",
+   "kind": "door",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "n1-ent-cheyuk-1",
+   "a": "n1",
+   "b": "ent-cheyuk-1",
+   "kind": "door",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "w4-ent-uam-1",
+   "a": "w4",
+   "b": "ent-uam-1",
+   "kind": "door",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "w6-ent-seungji-1",
+   "a": "w6",
+   "b": "ent-seungji-1",
+   "kind": "door",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "e8-ent-cheongnam-1",
+   "a": "e8",
+   "b": "ent-cheongnam-1",
+   "kind": "door",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "p4-ent-galmoe-1",
+   "a": "p4",
+   "b": "ent-galmoe-1",
+   "kind": "door",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  },
+  {
+   "id": "p1-ent-seolsan-1",
+   "a": "p1",
+   "b": "ent-seolsan-1",
+   "kind": "door",
+   "status": "estimated",
+   "wheelchair": "unknown"
+  }
+ ]
+}

@@ -1,0 +1,197 @@
+{
+ "generated": "2026-12-23",
+ "issues": [
+  {
+   "building": "main",
+   "level": "check",
+   "text": "엘리베이터 존재 여부"
+  },
+  {
+   "building": "main",
+   "level": "check",
+   "text": "3호관·승지원과 이어지는 층"
+  },
+  {
+   "building": "main",
+   "level": "check",
+   "text": "실제 출입구 위치(지금은 가장 가까운 외벽으로 추정)"
+  },
+  {
+   "building": "b2",
+   "level": "check",
+   "text": "실제 출입구 위치(지금은 가장 가까운 외벽으로 추정)"
+  },
+  {
+   "building": "b3",
+   "level": "info",
+   "text": "사용자 제공 대표 좌표가 추적한 외곽선에서 1.8m 떨어져 있음"
+  },
+  {
+   "building": "b3",
+   "level": "check",
+   "text": "1층↔본관 4층 연결"
+  },
+  {
+   "building": "b3",
+   "level": "check",
+   "text": "2층↔본관 3층 연결"
+  },
+  {
+   "building": "b3",
+   "level": "check",
+   "text": "실제 출입구 위치(지금은 가장 가까운 외벽으로 추정)"
+  },
+  {
+   "building": "esports",
+   "level": "info",
+   "text": "사용자 제공 대표 좌표가 추적한 외곽선에서 10.5m 떨어져 있음"
+  },
+  {
+   "building": "esports",
+   "level": "check",
+   "text": "실제 출입구 위치(지금은 가장 가까운 외벽으로 추정)"
+  },
+  {
+   "building": "pureun",
+   "level": "info",
+   "text": "사용자 제공 대표 좌표가 추적한 외곽선에서 5.5m 떨어져 있음"
+  },
+  {
+   "building": "pureun",
+   "level": "check",
+   "text": "대표 좌표 현장 확인"
+  },
+  {
+   "building": "pureun",
+   "level": "check",
+   "text": "실제 출입구 위치(지금은 가장 가까운 외벽으로 추정)"
+  },
+  {
+   "building": "okseol",
+   "level": "info",
+   "text": "사용자 제공 대표 좌표가 추적한 외곽선에서 0.7m 떨어져 있음"
+  },
+  {
+   "building": "okseol",
+   "level": "check",
+   "text": "실제 출입구 위치(지금은 가장 가까운 외벽으로 추정)"
+  },
+  {
+   "building": "gyomun",
+   "level": "info",
+   "text": "사용자 제공 대표 좌표가 추적한 외곽선에서 1.9m 떨어져 있음"
+  },
+  {
+   "building": "gyomun",
+   "level": "check",
+   "text": "실제 출입구 위치(지금은 가장 가까운 외벽으로 추정)"
+  },
+  {
+   "building": "cheyuk",
+   "level": "info",
+   "text": "사용자 제공 대표 좌표가 추적한 외곽선에서 4.8m 떨어져 있음"
+  },
+  {
+   "building": "cheyuk",
+   "level": "check",
+   "text": "대표 좌표 현장 확인"
+  },
+  {
+   "building": "cheyuk",
+   "level": "check",
+   "text": "실제 출입구 위치(지금은 가장 가까운 외벽으로 추정)"
+  },
+  {
+   "building": "uam",
+   "level": "info",
+   "text": "사용자 제공 대표 좌표가 추적한 외곽선에서 3.1m 떨어져 있음"
+  },
+  {
+   "building": "uam",
+   "level": "check",
+   "text": "실제 출입구 위치(지금은 가장 가까운 외벽으로 추정)"
+  },
+  {
+   "building": "seungji",
+   "level": "info",
+   "text": "사용자 제공 대표 좌표가 추적한 외곽선에서 11.0m 떨어져 있음"
+  },
+  {
+   "building": "seungji",
+   "level": "check",
+   "text": "출입문 누락 가능성"
+  },
+  {
+   "building": "seungji",
+   "level": "check",
+   "text": "본관과 이어지는 층"
+  },
+  {
+   "building": "seungji",
+   "level": "check",
+   "text": "실제 출입구 위치(지금은 가장 가까운 외벽으로 추정)"
+  },
+  {
+   "building": "cheongnam",
+   "level": "info",
+   "text": "사용자 제공 대표 좌표가 추적한 외곽선에서 3.1m 떨어져 있음"
+  },
+  {
+   "building": "cheongnam",
+   "level": "warn",
+   "text": "실제 층수 자료 없음"
+  },
+  {
+   "building": "cheongnam",
+   "level": "check",
+   "text": "대표 좌표 현장 확인"
+  },
+  {
+   "building": "cheongnam",
+   "level": "check",
+   "text": "층수"
+  },
+  {
+   "building": "cheongnam",
+   "level": "check",
+   "text": "실제 출입구 위치(지금은 가장 가까운 외벽으로 추정)"
+  },
+  {
+   "building": "galmoe",
+   "level": "warn",
+   "text": "실제 층수 자료 없음"
+  },
+  {
+   "building": "galmoe",
+   "level": "check",
+   "text": "대표 좌표 현장 확인"
+  },
+  {
+   "building": "galmoe",
+   "level": "check",
+   "text": "층수"
+  },
+  {
+   "building": "galmoe",
+   "level": "check",
+   "text": "실제 출입구 위치(지금은 가장 가까운 외벽으로 추정)"
+  },
+  {
+   "building": "seolsan",
+   "level": "check",
+   "text": "실제 출입구 위치(지금은 가장 가까운 외벽으로 추정)"
+  },
+  {
+   "level": "check",
+   "text": "모든 보행 구간의 경사·계단·휠체어 통행 여부"
+  },
+  {
+   "level": "check",
+   "text": "어린이집의 정확한 위치(북측 참고 지점만 있음)"
+  },
+  {
+   "level": "check",
+   "text": "후문 존재 여부와 위치"
+  }
+ ]
+}

@@ -1,0 +1,1501 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "gate-g1",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1328355,
+      35.2748251
+     ],
+     [
+      127.1325939,
+      35.2749195
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "g1-g2",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1325939,
+      35.2749195
+     ],
+     [
+      127.1324616,
+      35.2751318
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "g2-g3",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1324616,
+      35.2751318
+     ],
+     [
+      127.1323351,
+      35.2753535
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "g3-g4",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1323351,
+      35.2753535
+     ],
+     [
+      127.132266,
+      35.2755234
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "g4-g5",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.132266,
+      35.2755234
+     ],
+     [
+      127.1322545,
+      35.275698
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "g5-g6",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1322545,
+      35.275698
+     ],
+     [
+      127.1323178,
+      35.2758867
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "g6-j1",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1323178,
+      35.2758867
+     ],
+     [
+      127.1323637,
+      35.2759952
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "j1-w1",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1323637,
+      35.2759952
+     ],
+     [
+      127.1320761,
+      35.2760235
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "w1-w2",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1320761,
+      35.2760235
+     ],
+     [
+      127.1318461,
+      35.2760424
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "w2-w3",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1318461,
+      35.2760424
+     ],
+     [
+      127.1316619,
+      35.2759952
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "w3-w4",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1316619,
+      35.2759952
+     ],
+     [
+      127.1315008,
+      35.2759009
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "w4-w5",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1315008,
+      35.2759009
+     ],
+     [
+      127.1313398,
+      35.2757593
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "w5-w6",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1313398,
+      35.2757593
+     ],
+     [
+      127.1310982,
+      35.2757499
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "w6-w7",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1310982,
+      35.2757499
+     ],
+     [
+      127.1308392,
+      35.2758065
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "w7-w8",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1308392,
+      35.2758065
+     ],
+     [
+      127.1306494,
+      35.275948
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "g5-m1",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1322545,
+      35.275698
+     ],
+     [
+      127.1320302,
+      35.2754857
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m1-m2",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1320302,
+      35.2754857
+     ],
+     [
+      127.1318173,
+      35.2752969
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m2-m3",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1318173,
+      35.2752969
+     ],
+     [
+      127.1316274,
+      35.2751176
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m3-m4",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1316274,
+      35.2751176
+     ],
+     [
+      127.1315814,
+      35.275028
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m4-s1",
+   "properties": {
+    "kind": "path",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1315814,
+      35.275028
+     ],
+     [
+      127.1316965,
+      35.2748629
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "s1-s2",
+   "properties": {
+    "kind": "path",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1316965,
+      35.2748629
+     ],
+     [
+      127.1317885,
+      35.2747497
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "s2-s3",
+   "properties": {
+    "kind": "path",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1317885,
+      35.2747497
+     ],
+     [
+      127.1319496,
+      35.2745799
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "s3-s4",
+   "properties": {
+    "kind": "path",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1319496,
+      35.2745799
+     ],
+     [
+      127.1320992,
+      35.2744383
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "gate-o1",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1328355,
+      35.2748251
+     ],
+     [
+      127.13287,
+      35.2747685
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "o1-o2",
+   "properties": {
+    "kind": "path",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.13287,
+      35.2747685
+     ],
+     [
+      127.1326514,
+      35.2746129
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "o2-o3",
+   "properties": {
+    "kind": "path",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1326514,
+      35.2746129
+     ],
+     [
+      127.1322027,
+      35.2743062
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "o3-o4",
+   "properties": {
+    "kind": "path",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1322027,
+      35.2743062
+     ],
+     [
+      127.1320876,
+      35.2742355
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "j1-e1",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1323637,
+      35.2759952
+     ],
+     [
+      127.1326227,
+      35.2760188
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "e1-e2",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1326227,
+      35.2760188
+     ],
+     [
+      127.13287,
+      35.2760801
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "e2-e3",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.13287,
+      35.2760801
+     ],
+     [
+      127.1329449,
+      35.276217
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "e3-e4",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1329449,
+      35.276217
+     ],
+     [
+      127.1329218,
+      35.2764764
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "e4-e5",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1329218,
+      35.2764764
+     ],
+     [
+      127.1328816,
+      35.2767595
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "e5-e6",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1328816,
+      35.2767595
+     ],
+     [
+      127.1328413,
+      35.2770898
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "e6-e7",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1328413,
+      35.2770898
+     ],
+     [
+      127.1327608,
+      35.277269
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "e7-e8",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1327608,
+      35.277269
+     ],
+     [
+      127.1326341,
+      35.2774199
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "e8-e9",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1326341,
+      35.2774199
+     ],
+     [
+      127.13245,
+      35.2776087
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "e9-e10",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.13245,
+      35.2776087
+     ],
+     [
+      127.1322372,
+      35.2777832
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "e10-n1",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1322372,
+      35.2777832
+     ],
+     [
+      127.1320186,
+      35.2778917
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "n1-n2",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1320186,
+      35.2778917
+     ],
+     [
+      127.1318173,
+      35.2780333
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "n2-n3",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1318173,
+      35.2780333
+     ],
+     [
+      127.1316619,
+      35.2781512
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "n1-p1",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1320186,
+      35.2778917
+     ],
+     [
+      127.131892,
+      35.2776795
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "p1-p2",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.131892,
+      35.2776795
+     ],
+     [
+      127.1318288,
+      35.2774907
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "p2-p3",
+   "properties": {
+    "kind": "road",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1318288,
+      35.2774907
+     ],
+     [
+      127.131823,
+      35.277302
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "p3-p4",
+   "properties": {
+    "kind": "path",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.131823,
+      35.277302
+     ],
+     [
+      127.1317539,
+      35.2771464
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "p4-t6",
+   "properties": {
+    "kind": "path",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1317539,
+      35.2771464
+     ],
+     [
+      127.131892,
+      35.2771228
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t6-t5",
+   "properties": {
+    "kind": "path",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.131892,
+      35.2771228
+     ],
+     [
+      127.1320876,
+      35.2771322
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t5-t4",
+   "properties": {
+    "kind": "path",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1320876,
+      35.2771322
+     ],
+     [
+      127.1321451,
+      35.2768303
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t4-t3",
+   "properties": {
+    "kind": "path",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1321451,
+      35.2768303
+     ],
+     [
+      127.1321796,
+      35.2765236
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t3-t2",
+   "properties": {
+    "kind": "path",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1321796,
+      35.2765236
+     ],
+     [
+      127.1322257,
+      35.2762028
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t2-t1",
+   "properties": {
+    "kind": "path",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1322257,
+      35.2762028
+     ],
+     [
+      127.1322718,
+      35.276099
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t1-j1",
+   "properties": {
+    "kind": "path",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1322718,
+      35.276099
+     ],
+     [
+      127.1323637,
+      35.2759952
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "w2-k1",
+   "properties": {
+    "kind": "path",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1318461,
+      35.2760424
+     ],
+     [
+      127.131892,
+      35.2760943
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "w3-k2",
+   "properties": {
+    "kind": "path",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1316619,
+      35.2759952
+     ],
+     [
+      127.1315814,
+      35.2761697
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "m2-ent-main-1",
+   "properties": {
+    "kind": "door",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1318173,
+      35.2752969
+     ],
+     [
+      127.1317372,
+      35.2753545
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "s3-ent-b2-1",
+   "properties": {
+    "kind": "door",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1319496,
+      35.2745799
+     ],
+     [
+      127.1318796,
+      35.2745369
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "o4-ent-b2-2",
+   "properties": {
+    "kind": "door",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1320876,
+      35.2742355
+     ],
+     [
+      127.1320363,
+      35.2743108
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "s1-ent-b3-1",
+   "properties": {
+    "kind": "door",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1316965,
+      35.2748629
+     ],
+     [
+      127.1316435,
+      35.2748297
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "k2-ent-esports-1",
+   "properties": {
+    "kind": "door",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1315814,
+      35.2761697
+     ],
+     [
+      127.1315908,
+      35.276253
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t2-ent-pureun-1",
+   "properties": {
+    "kind": "door",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1322257,
+      35.2762028
+     ],
+     [
+      127.1321931,
+      35.2762021
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "k1-ent-okseol-1",
+   "properties": {
+    "kind": "door",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.131892,
+      35.2760943
+     ],
+     [
+      127.1318633,
+      35.2761378
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "o2-ent-gyomun-1",
+   "properties": {
+    "kind": "door",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1326514,
+      35.2746129
+     ],
+     [
+      127.1326147,
+      35.2746478
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "s4-ent-gyomun-2",
+   "properties": {
+    "kind": "door",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1320992,
+      35.2744383
+     ],
+     [
+      127.1321079,
+      35.2744088
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "n1-ent-cheyuk-1",
+   "properties": {
+    "kind": "door",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1320186,
+      35.2778917
+     ],
+     [
+      127.1321158,
+      35.2779737
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "w4-ent-uam-1",
+   "properties": {
+    "kind": "door",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1315008,
+      35.2759009
+     ],
+     [
+      127.1313839,
+      35.2760122
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "w6-ent-seungji-1",
+   "properties": {
+    "kind": "door",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1310982,
+      35.2757499
+     ],
+     [
+      127.1310854,
+      35.2755929
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "e8-ent-cheongnam-1",
+   "properties": {
+    "kind": "door",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1326341,
+      35.2774199
+     ],
+     [
+      127.132799,
+      35.2775281
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "p4-ent-galmoe-1",
+   "properties": {
+    "kind": "door",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.1317539,
+      35.2771464
+     ],
+     [
+      127.1318269,
+      35.2770636
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "p1-ent-seolsan-1",
+   "properties": {
+    "kind": "door",
+    "status": "estimated",
+    "wheelchair": "unknown"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      127.131892,
+      35.2776795
+     ],
+     [
+      127.1317988,
+      35.2777107
+     ]
+    ]
+   }
+  }
+ ]
+}

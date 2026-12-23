@@ -1,0 +1,15 @@
+[
+ {"id":"main","no":1,"name":["본관","Main Building","本馆","Tòa nhà chính"],"alias":["1호관","대학본부"],"rep":[35.275462,127.131726],"floors":[1,2,3,4],"floorsSource":"학교 홈페이지 층별 도면","h":16,"todo":["엘리베이터 존재 여부","3호관·승지원과 이어지는 층"]},
+ {"id":"b2","no":2,"name":["2호관","Building 2","2号馆","Tòa nhà 2"],"alias":["이호관"],"rep":[35.27452,127.131715],"floors":[1,2,3,4,5],"floorsSource":"학교 홈페이지 층별 도면","h":19,"todo":[]},
+ {"id":"b3","no":3,"name":["3호관","Building 3","3号馆","Tòa nhà 3"],"alias":["삼호관"],"rep":[35.274845,127.131407],"floors":[1,2,3,4,5],"floorsSource":"학교 홈페이지 층별 도면","h":19,"todo":["1층↔본관 4층 연결","2층↔본관 3층 연결"]},
+ {"id":"esports","no":4,"name":["e스포츠동","e-Sports Building","电竞楼","Tòa nhà e-Sports"],"alias":["4호관","이스포츠동","사호관"],"rep":[35.276413,127.131467],"floors":[1,2,3,4],"floorsSource":"학교 홈페이지 층별 도면","h":14,"todo":[]},
+ {"id":"pureun","no":5,"name":["푸른바위동","Pureunbawi Building","青岩楼","Tòa nhà Pureunbawi"],"alias":["5호관","푸른바위"],"rep":[35.27658,127.131979],"floors":[-1,1,2,3,4],"h":14,"todo":["대표 좌표 현장 확인"],"floorsSource":"학교 홈페이지 층별 도면"},
+ {"id":"okseol","no":6,"name":["옥설관","Okseol Hall","玉雪馆","Tòa nhà Okseol"],"alias":["6호관"],"rep":[35.276246,127.131654],"floors":[1,2,3,4],"h":15,"todo":[],"floorsSource":"학교 홈페이지 층별 도면"},
+ {"id":"gyomun","no":7,"name":["교문동","Gate Building","校门楼","Tòa nhà cổng trường"],"alias":["7호관"],"rep":[35.274597,127.132369],"floors":[1,2,3],"h":12,"todo":[],"floorsSource":"학교 홈페이지 층별 도면"},
+ {"id":"cheyuk","no":8,"name":["체육동","Sports Building","体育楼","Tòa nhà thể dục"],"alias":["8호관"],"rep":[35.278058,127.131935],"floors":[-1,1,2,3,4],"h":14,"todo":["대표 좌표 현장 확인"],"floorsSource":"학교 홈페이지 층별 도면"},
+ {"id":"uam","no":9,"name":["우암관","Uam Hall","友岩馆","Tòa nhà Uam"],"alias":["9호관"],"rep":[35.276039,127.131],"floors":[1,2,3,4,5,6,7,8,9,10],"h":36,"todo":[],"floorsSource":"학교 홈페이지 층별 도면"},
+ {"id":"seungji","no":10,"name":["승지원","Seungjiwon","承志苑","Tòa nhà Seungjiwon"],"alias":["10호관"],"rep":[35.2753,127.13105],"floors":[-2,-1,1,2,3,4,5,6],"h":24,"todo":["출입문 누락 가능성","본관과 이어지는 층"],"floorsSource":"학교 홈페이지 층별 도면"},
+ {"id":"cheongnam","no":null,"name":["청람학숙","Cheongnam Dormitory","青蓝学舍","Ký túc xá Cheongnam"],"alias":["기숙사","청람"],"rep":[35.277139,127.132973],"floors":null,"h":14,"todo":["대표 좌표 현장 확인","층수"]},
+ {"id":"galmoe","no":null,"name":["갈뫼학숙","Galmoe Dormitory","葛山学舍","Ký túc xá Galmoe"],"alias":["기숙사","갈뫼"],"rep":[35.276864,127.131852],"floors":null,"h":10,"todo":["대표 좌표 현장 확인","층수"]},
+ {"id":"seolsan","no":null,"name":["설산관","Seolsan Hall","雪山馆","Tòa nhà Seolsan"],"alias":["설산"],"rep":[35.277733,127.13133],"floors":[1],"h":10,"todo":[],"floorsSource":"학교 홈페이지 층별 도면"}
+]

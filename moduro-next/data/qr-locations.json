@@ -1,0 +1,9 @@
+{"baseUrl":"https://moduro-campus-guide-k7m.finaldream5.chatgpt.site/#qr=","note":"사용자가 알려 준 기존 QR 번호. place가 null이면 원본(moduro-qr.pdf)이 없어 위치를 확정하지 않은 번호","items":[
+{"id":"M001","label":"청람학숙","place":"b:cheongnam"},{"id":"M002","label":"중앙광장","place":null,"why":"광장의 정확한 위치 확인 필요"},{"id":"M003","label":"본관 1층","place":"b:main","floor":1},
+{"id":"M004","label":"우암관 학과사무실","place":"b:uam"},{"id":"M005","label":"본관 상담 장소","place":"b:main","floor":2},{"id":"M006","label":"우암관 1층","place":"b:uam","floor":1},
+{"id":"M007","label":"미확인","place":null},{"id":"M008","label":"미확인","place":null},{"id":"M009","label":"미확인","place":null},
+{"id":"M010","label":"우암관 301호","place":"b:uam","floor":3},{"id":"M011","label":"미확인","place":null},{"id":"M012","label":"승지원 지하 1층 학생식당","place":"f:cafeteria","floor":-1},
+{"id":"M013","label":"e스포츠동","place":"b:esports"},{"id":"M014","label":"체육동","place":"b:cheyuk"},{"id":"M015","label":"교문동 정문","place":"n:gate"},{"id":"M016","label":"미확인","place":null},
+{"id":"M017","label":"우암관 205호","place":"b:uam","floor":2},{"id":"M018","label":"미확인","place":null},{"id":"M019","label":"미확인","place":null},
+{"id":"M020","label":"2호관","place":"b:b2"},{"id":"M021","label":"3호관","place":"b:b3"},{"id":"M022","label":"푸른바위동","place":"b:pureun"},{"id":"M023","label":"옥설관","place":"b:okseol"},{"id":"M024","label":"갈뫼학숙","place":"b:galmoe"},{"id":"M025","label":"설산관","place":"b:seolsan"},
+{"id":"M026","label":"어린이집","place":null,"why":"정확한 위치 확인 필요(북측 참고 지점만 있음)"},{"id":"M027","label":"승지원 중앙도서관","place":"f:library"},{"id":"M028","label":"3203호 e-Learning 11","place":"r:3203","floor":2},{"id":"M029","label":"2404호 e-Learning 27","place":"r:2404","floor":4}]}

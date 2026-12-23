@@ -1,0 +1,332 @@
+{
+ "note": "공모전 시연용으로 만든 가상 인물과 시간표. 실제 학생이나 학사 시스템과 무관함",
+ "people": [
+  {
+   "id": "minji",
+   "no": "20260001",
+   "name": [
+    "김민지",
+    "Kim Minji",
+    "金敏智",
+    "Kim Minji"
+   ],
+   "call": [
+    "민지님",
+    "Minji",
+    "敏智",
+    "Minji"
+   ],
+   "age": 20,
+   "type": [
+    "신입생",
+    "Freshman",
+    "新生",
+    "Tân sinh viên"
+   ],
+   "from": [
+    "대한민국",
+    "Korea",
+    "韩国",
+    "Hàn Quốc"
+   ],
+   "lang": "ko",
+   "classes": [
+    [
+     "c1",
+     540,
+     590,
+     [
+      "대학생활과 진로",
+      "College Life & Career",
+      "大学生活与职业",
+      "Đời sống đại học và nghề nghiệp"
+     ],
+     "r:3203"
+    ],
+    [
+     "c2",
+     600,
+     650,
+     [
+      "디지털 기초교육",
+      "Digital Basics",
+      "数字基础教育",
+      "Kỹ năng số cơ bản"
+     ],
+     "r:2404"
+    ],
+    [
+     "c3",
+     660,
+     710,
+     [
+      "신입생 오리엔테이션",
+      "Freshman Orientation",
+      "新生说明会",
+      "Định hướng tân sinh viên"
+     ],
+     "b:uam"
+    ],
+    [
+     "c4",
+     720,
+     780,
+     [
+      "점심시간",
+      "Lunch",
+      "午餐",
+      "Ăn trưa"
+     ],
+     "f:cafeteria"
+    ],
+    [
+     "c5",
+     780,
+     840,
+     [
+      "학생증 발급 및 행정 업무",
+      "Student ID & paperwork",
+      "学生证与行政事务",
+      "Thẻ sinh viên và hành chính"
+     ],
+     "b:main"
+    ]
+   ],
+   "tasks": [
+    "login",
+    "enroll",
+    "idcard",
+    "dept",
+    "admission",
+    "library",
+    "orientation",
+    "guide"
+   ]
+  },
+  {
+   "id": "lian",
+   "no": "20260002",
+   "name": [
+    "리안",
+    "Lian",
+    "Lian",
+    "Lian"
+   ],
+   "call": [
+    "리안님",
+    "Lian",
+    "Lian",
+    "Lian"
+   ],
+   "age": 21,
+   "type": [
+    "교환학생",
+    "Exchange student",
+    "交换生",
+    "Sinh viên trao đổi"
+   ],
+   "from": [
+    "베트남",
+    "Vietnam",
+    "越南",
+    "Việt Nam"
+   ],
+   "lang": "vi",
+   "classes": [
+    [
+     "d1",
+     540,
+     590,
+     [
+      "한국어 기초",
+      "Basic Korean",
+      "基础韩语",
+      "Tiếng Hàn cơ bản"
+     ],
+     "r:2404"
+    ],
+    [
+     "d2",
+     600,
+     650,
+     [
+      "한국문화의 이해",
+      "Korean Culture",
+      "韩国文化",
+      "Văn hóa Hàn Quốc"
+     ],
+     "r:3203"
+    ],
+    [
+     "d3",
+     660,
+     720,
+     [
+      "외국인 학생 행정 안내",
+      "International student services",
+      "外国学生行政说明",
+      "Hướng dẫn thủ tục cho sinh viên quốc tế"
+     ],
+     "b:main"
+    ],
+    [
+     "d4",
+     720,
+     780,
+     [
+      "점심시간",
+      "Lunch",
+      "午餐",
+      "Ăn trưa"
+     ],
+     "f:cafeteria"
+    ]
+   ],
+   "tasks": [
+    "intl",
+    "idcard",
+    "papers",
+    "dorm",
+    "enroll",
+    "korean",
+    "guide"
+   ]
+  }
+ ],
+ "tasks": {
+  "login": {
+   "name": [
+    "학사 시스템 로그인",
+    "Log in to academic system",
+    "登录教务系统",
+    "Đăng nhập hệ thống học vụ"
+   ]
+  },
+  "enroll": {
+   "name": [
+    "수강신청 확인",
+    "Check course registration",
+    "确认选课",
+    "Kiểm tra đăng ký môn học"
+   ]
+  },
+  "idcard": {
+   "name": [
+    "학생증 발급",
+    "Get student ID card",
+    "办理学生证",
+    "Làm thẻ sinh viên"
+   ],
+   "place": "f2",
+   "wait": 30,
+   "serve": 5,
+   "prio": 3,
+   "open": 540,
+   "close": 1080
+  },
+  "dept": {
+   "name": [
+    "학과 사무실 방문",
+    "Visit department office",
+    "前往系办公室",
+    "Đến văn phòng khoa"
+   ],
+   "place": "uamoffice",
+   "wait": 5,
+   "serve": 10,
+   "prio": 2,
+   "open": 540,
+   "close": 1080
+  },
+  "admission": {
+   "name": [
+    "교무입학처 방문",
+    "Visit Academic & Admissions Office",
+    "前往教务入学处",
+    "Đến Phòng Đào tạo và Tuyển sinh"
+   ],
+   "place": "f1",
+   "wait": 20,
+   "serve": 10,
+   "prio": 2,
+   "open": 540,
+   "close": 1080
+  },
+  "library": {
+   "name": [
+    "도서관 이용 등록",
+    "Register at the library",
+    "图书馆注册",
+    "Đăng ký thư viện"
+   ],
+   "place": "library",
+   "wait": 10,
+   "serve": 5,
+   "prio": 1,
+   "open": 540,
+   "close": 1080,
+   "after": "idcard"
+  },
+  "orientation": {
+   "name": [
+    "신입생 오리엔테이션 참석",
+    "Attend orientation",
+    "参加新生说明会",
+    "Tham gia buổi định hướng"
+   ]
+  },
+  "guide": {
+   "name": [
+    "학교생활 안내 확인",
+    "Read campus life guide",
+    "查看校园生活指南",
+    "Đọc hướng dẫn đời sống"
+   ]
+  },
+  "intl": {
+   "name": [
+    "국제학생 담당 부서 방문",
+    "Visit international office",
+    "前往国际学生部门",
+    "Đến bộ phận sinh viên quốc tế"
+   ],
+   "place": "f3",
+   "wait": 20,
+   "serve": 10,
+   "prio": 3,
+   "open": 540,
+   "close": 1080
+  },
+  "papers": {
+   "name": [
+    "교환학생 등록 서류 확인",
+    "Check exchange documents",
+    "确认交换生材料",
+    "Kiểm tra hồ sơ trao đổi"
+   ],
+   "place": "f1",
+   "wait": 20,
+   "serve": 10,
+   "prio": 2,
+   "open": 540,
+   "close": 1080,
+   "after": "intl"
+  },
+  "dorm": {
+   "name": [
+    "기숙사 입실 안내 확인",
+    "Check dormitory move-in",
+    "确认宿舍入住",
+    "Kiểm tra nhận phòng ký túc xá"
+   ]
+  },
+  "korean": {
+   "name": [
+    "한국어 교육 일정 확인",
+    "Check Korean class schedule",
+    "确认韩语课程",
+    "Kiểm tra lịch học tiếng Hàn"
+   ]
+  }
+ }
+}
