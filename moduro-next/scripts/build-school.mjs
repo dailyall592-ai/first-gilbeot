@@ -8,6 +8,7 @@ const minrect = poly => { let b; poly.forEach((p, i) => { const q = poly[(i + 1)
 const ext = f => { const all = [...f.rooms, ...f.spaces, ...f.stairs, ...f.elevators].map(r => r.box); return [Math.min(...all.map(q => q[0])), Math.min(...all.map(q => q[1])), Math.max(...all.map(q => q[0] + q[2])), Math.max(...all.map(q => q[1] + q[3]))] }
 const cross = (a, b, skip) => { for (let t = .04; t < .96; t += .04) { const p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; if (C.buildings.some(x => x.polys.some(g => inside(p, g))) || C.structures.some(x => inside(p, x.poly))) return true } return false }
 
+const JOIN = J('data/building-links.json').links, ports = {}
 const EXTRA = J('data/original/school-extra-halls.json').halls
 for (const b of L.buildings) for (const f of b.floors) for (const [x, y, w, h] of EXTRA[`${b.id}:${f.floor}`] ?? []) f.spaces.push({ id: `extra-${x}-${y}`, type: 'corridor', box: [x, y, w, h], polygon: [[x, y], [x + w, y], [x + w, y + h], [x, y + h]] })
 
@@ -36,7 +37,7 @@ const KEEP = { 3203: ['3203호 e-Learning 11', 'Room 3203 e-Learning 11', '3203�
 const plans = [], entrances = {}, links = {}, beacons = [], log = []
 for (const b of L.buildings) {
   const F = FIT[b.id], app = C.buildings.find(x => x.id === F.app), poly = app.polys.reduce((a, p) => minrect(p).w > minrect(a).w ? p : a), R = minrect(poly)
-  const affine = f => { const o = F.floors[f.floor]; if (!o) return p => p; const [[a, A], [c, K]] = o.x, k = (K - A) / (c - a); return ([x, y]) => [A + (x - a) * k, o.y[1] + (y - o.y[0]) * k] }
+  const affine = f => { const o = F.floors[f.floor]; if (!o) return p => p; const [[a, A], [c, K]] = o.x, k = (K - A) / (c - a), ky = o.ky ?? k; return ([x, y]) => [A + (x - a) * k, o.y[1] + (y - o.y[0]) * ky] }
   const base = b.floors.find(f => f.floor === F.base), [x0, y0, x1, y1] = ext(base), sx = R.w / (x1 - x0), sy = Math.max(sx * .8, Math.min(sx * 1.25, R.h / (y1 - y0))), one = b.floors.find(f => f.floor === '1')
   const place = turn => ([x, y]) => { let u = (x - (x0 + x1) / 2) * sx, v = -(y - (y0 + y1) / 2) * sy; if (turn) { u = -u; v = -v } return [r2(R.c[0] + u * Math.cos(R.a) - v * Math.sin(R.a)), r2(R.c[1] + u * Math.sin(R.a) + v * Math.cos(R.a))] }
   const outN = app.entrances.map(e => NG.nodes[e.node]), ax = affine(one)
@@ -44,9 +45,9 @@ for (const b of L.buildings) {
   const turn = F.turn ?? score(true) < score(false), T = place(turn); const line = `${app.id} ${turn ? '180도' : '그대로'} 문-길 ${score(turn).toFixed(0)}m(반대 ${score(!turn).toFixed(0)}m) 축척 ${sx.toFixed(3)}/${sy.toFixed(3)}`
   const shafts = [] // 층마다 같은 자리의 계단을 하나로 묶음
   for (const f of b.floors) {
-    const A = affine(f), M = p => T(A(p)), no = floorNo(f.floor), k = F.floors[f.floor] ? (F.floors[f.floor].x[1][1] - F.floors[f.floor].x[0][1]) / (F.floors[f.floor].x[1][0] - F.floors[f.floor].x[0][0]) : 1
+    const A = affine(f), M = p => T(A(p)), no = floorNo(f.floor), k = F.floors[f.floor] ? (F.floors[f.floor].x[1][1] - F.floors[f.floor].x[0][1]) / (F.floors[f.floor].x[1][0] - F.floors[f.floor].x[0][0]) : 1, ky = F.floors[f.floor]?.ky ?? k
     const box = q => [[q[0], q[1]], [q[0] + q[2], q[1]], [q[0] + q[2], q[1] + q[3]], [q[0], q[1] + q[3]]], mid = q => [q[0] + q[2] / 2, q[1] + q[3] / 2]
-    const N = network(f, [], sx * k, sy * k), met = p => [p[0] * sx * k, p[1] * sy * k]
+    const N = network(f, [], sx * k, sy * ky), met = p => [p[0] * sx * k, p[1] * sy * ky]
     const vs = [...f.stairs.map(s => ({ type: 'stair', b: s.box })), ...f.elevators.map(s => ({ type: 'elevator', b: s.box })).sort((p, q) => p.b[0] - q.b[0])].map((v, i, all) => {
       const at = M(mid(v.b)); if (v.type === 'elevator') { const n = all.filter(z => z.type === 'elevator').indexOf(v); return { ...v, id: 'elev-' + 'AB'[n], name: 'AB'[n], at } }
       let h = shafts.filter(s => !s.used.has(no)).map(s => [D(s.at, at), s]).sort((p, q) => p[0] - q[0])[0]; if (!h || h[0] > 7) { const s = { id: `stair-${shafts.length + 1}`, at, used: new Set() }; shafts.push(s); h = [0, s] } h[1].used.add(no); h[1].at = at; return { ...v, id: h[1].id, at } })
@@ -55,6 +56,7 @@ for (const b of L.buildings) {
     const add = (goal, own) => { const { path } = N.dij(used, goal, own); if (path.length > 1) paths.push(path); path.forEach(i => used.add(i)); return path }
     vs.forEach(v => add(N.cell(mid(v.b))))
     const exits = f.exteriorDoors.map(p => ({ p, c: N.cell(p) })); if (f.floor === '1') exits.forEach(e => add(e.c))
+    const out = JOIN.flatMap(l => ['a', 'b'].filter(s => l[s].building === app.id && l[s].floor === no).map(s => ({ l, s, c: N.cell(l[s].px) }))); out.forEach(o => { add(o.c); ports[o.l.id + o.s] = M(N.P(o.c)) })
     const rooms = f.rooms.map((r, ri) => {
       const own = 1000 + f.rooms.map(q => q.box.join()).lastIndexOf(r.box.join()) // 벽 없이 한 공간인 두 방은 같은 문을 쓴다
       const inC = N.cell(r.labelAt), path = N.dij(used, inC, own).path, i = path.findIndex(z => N.kind[z] !== own), out = path.slice(Math.max(0, i)), doors = f.doors.filter(d => d.connects.includes(r.id)).map(d => mid(d.box)), enter = i < 0 ? paths.map(p => p.filter((z, k) => N.kind[z] === own && ((p[k - 1] != null && N.kind[p[k - 1]] !== own) || (p[k + 1] != null && N.kind[p[k + 1]] !== own)))).find(l => l.length)?.at(-1) : null, edge = N.P(enter ?? path[Math.max(0, i - 1)]) // 길이 이미 이 방을 지나면 들어서는 자리가 문
@@ -66,7 +68,7 @@ for (const b of L.buildings) {
     // 경로 조각 → 갈림점에서 나눈 선
     const deg = new Map(), ek = new Set(); for (const p of paths) for (let i = 1; i < p.length; i++) { const e = [p[i - 1], p[i]].sort((x, y) => x - y).join(); if (ek.has(e)) continue; ek.add(e); for (const z of [p[i - 1], p[i]]) deg.set(z, (deg.get(z) ?? 0) + 1) }
     const adj = new Map(); for (const e of ek) { const [x, y] = e.split(',').map(Number); (adj.get(x) ?? adj.set(x, []).get(x)).push(y); (adj.get(y) ?? adj.set(y, []).get(y)).push(x) }
-    const keep = new Set([...vs.map(v => N.cell(mid(v.b))), ...(f.floor === '1' ? exits.map(e => e.c) : [])]), len = c => c.slice(1).reduce((s, z, i) => s + D(met(N.P(z)), met(N.P(c[i]))), 0)
+    const keep = new Set([...vs.map(v => N.cell(mid(v.b))), ...(f.floor === '1' ? exits.map(e => e.c) : []), ...out.map(o => o.c)]), len = c => c.slice(1).reduce((s, z, i) => s + D(met(N.P(z)), met(N.P(c[i]))), 0)
     const chains = () => { const out = [], seen = new Set(); for (const [n, l] of adj) if (l.length !== 2) for (const m of l) { const c = [n, m]; if (seen.has(n + '-' + m)) continue; while (adj.get(c[c.length - 1]).length === 2) { const z = c[c.length - 1], nx = adj.get(z).find(q => q !== c[c.length - 2]); if (nx == null) break; c.push(nx) } seen.add(n + '-' + m); seen.add(c[c.length - 1] + '-' + c[c.length - 2]); out.push(c) } return out }
     for (let pass = 0; pass < 3; pass++) for (const c of chains()) for (const cc of [c, [...c].reverse()]) { const e = cc[cc.length - 1]; if (adj.get(e)?.length === 1 && !keep.has(e) && adj.get(cc[0])?.length > 1 && len(cc) < 2.4) { for (let i = cc.length - 1; i > 0; i--) { adj.delete(cc[i]); const q = cc[i - 1]; if (adj.has(q)) adj.set(q, adj.get(q).filter(z => z !== cc[i])) } break } }
     // 선을 펴되, 펴다가 방을 가로지르면 덜 편다
@@ -77,7 +79,7 @@ for (const b of L.buildings) {
     const corridors = pieces.map(({ c, room }) => { const l = c.map(N.P); let best = null; for (const e of [.7, .45, .25, .1]) { const x = rdp(l, e, met), n = hits(x); if (!best || n < best.n * .6) best = { x, n }; if (!n) break } const x = best.x.map(M); x.room = room; return x }).filter(c => c.length > 1)
     corridors.forEach((c, i) => { if (c.room != null && c.slice(1).reduce((s, q, k) => s + D(q, c[k]), 0) > .4) thru[i] = rooms[c.room].id })
     const crossed = new Set(); for (const c of chains()) for (const z of c) crossed.add(N.kind[z])
-    const blocks = f.spaces.filter((s, i) => s.type !== 'corridor' && !crossed.has(i) && s.box[2] * sx * k * s.box[3] * sy * k > 1.5).map(s => s.polygon.map(M))
+    const blocks = f.spaces.filter((s, i) => s.type !== 'corridor' && !crossed.has(i) && s.box[2] * sx * k * s.box[3] * sy * ky > 1.5).map(s => s.polygon.map(M))
     const halls = f.spaces.filter((s, i) => s.type === 'corridor' || crossed.has(i)).map(s => s.polygon.map(M)), rot = r2(-((R.a * 180 / Math.PI + (turn ? 180 : 0) + 540) % 360 - 180))
     plans.push({ building: app.id, floor: no, status: 'estimated', source: 'school', rot, halls, rooms, blocks, corridors, ...(Object.keys(thru).length ? { thru } : {}), corridorWidth: 1.8, verticals: vs.map(v => ({ id: v.id, type: v.type, ...(v.name ? { name: v.name } : {}), at: v.at, poly: box(v.b).map(M) })) })
     if (f.floor === '1') {
@@ -93,6 +95,13 @@ for (const b of L.buildings) {
   }
   log.push(line)
 }
-fs.writeFileSync(U('data/generated/school-plans.json'), JSON.stringify({ note: '학교 층별 도면에서 만든 추정 도면. scripts/build-school.mjs가 생성', plans, entrances, links }))
+// 건물 사이 통로: 두 복도 끝을 곧게 잇는 바닥을 두 층 도면에 함께 그린다
+const joins = JOIN.map(l => {
+  const p = ports[l.id + 'a'], q = ports[l.id + 'b'], d = D(p, q) || 1, n = [-(q[1] - p[1]) / d * 1.3, (q[0] - p[0]) / d * 1.3], strip = [[p[0] + n[0], p[1] + n[1]], [q[0] + n[0], q[1] + n[1]], [q[0] - n[0], q[1] - n[1]], [p[0] - n[0], p[1] - n[1]]].map(z => z.map(r2))
+  const A = plans.find(x => x.building === l.a.building && x.floor === l.a.floor), B = plans.find(x => x.building === l.b.building && x.floor === l.b.floor), st = B.verticals.find(v => v.id === l.b.stair)
+  A.exits = [...(A.exits ?? []), { at: q, to: [l.b.building, l.b.floor], floor: strip, ...(st ? { stair: st.poly } : {}) }]; B.exits = [...(B.exits ?? []), { at: p, to: [l.a.building, l.a.floor], floor: strip }]
+  log.push(`통로 ${l.id}: ${d.toFixed(1)}m`); return { id: l.id, a: `${l.a.building}:${l.a.floor}`, b: `${l.b.building}:${l.b.floor}`, pa: p, pb: q, status: l.status, wheelchair: l.wheelchair }
+})
+fs.writeFileSync(U('data/generated/school-plans.json'), JSON.stringify({ note: '학교 층별 도면에서 만든 추정 도면. scripts/build-school.mjs가 생성', plans, entrances, links, joins }))
 const { beacons: _, ...head } = BC; fs.writeFileSync(U('data/generated/beacons.json'), JSON.stringify({ ...head, status: 'demo', positionUnit: '캠퍼스 로컬 미터(원점 기준 동쪽 x, 북쪽 y)', signalModel: { ...BC.signalModel, metersPerPixel: undefined }, count: beacons.length, beacons }, null, 1))
 console.log(`학교 도면 ${plans.length}층 · 방 ${plans.reduce((s, p) => s + p.rooms.length, 0)} · 비콘 ${beacons.length} · 문 추정 ${plans.flatMap(p => p.rooms).filter(r => r.doorStatus === 'estimated').length}`); log.forEach(l => console.log(' -', l))

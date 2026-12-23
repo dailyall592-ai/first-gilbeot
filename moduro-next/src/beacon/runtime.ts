@@ -22,7 +22,7 @@ export const beaconHere = (s = get()) => !!s.beacon && covered(pos(s).level)
 function spot(r: Route, d: number) {
   const a = along(r, d), p = r.pts[a.seg - 1], q = r.pts[a.seg] ?? p, f = (l: string) => +l.split(':')[1]
   if (a.level === OUT) return { at: a.at, level: OUT, z: 0, b: '' }
-  const t = q.cum > p.cum ? Math.max(0, Math.min(1, (d - p.cum) / (q.cum - p.cum))) : 1, z = p.level === OUT || q.level === OUT ? f(a.level) : f(p.level) + (f(q.level) - f(p.level)) * t
+  const t = q.cum > p.cum ? Math.max(0, Math.min(1, (d - p.cum) / (q.cum - p.cum))) : 1, z = p.level.split(':')[0] !== q.level.split(':')[0] ? f(a.level) : f(p.level) + (f(q.level) - f(p.level)) * t
   return { at: a.at, level: a.level, z, b: a.level.split(':')[0] }
 }
 const stand = (h: Here): Person => { const [b, f] = h.level.split(':'); return { route: null, d: 0, shift: [0, 0], shiftFor: 0, stray: null, at: h.at, level: h.level, z: h.level === OUT ? 0 : +f, b: h.level === OUT ? '' : b } }

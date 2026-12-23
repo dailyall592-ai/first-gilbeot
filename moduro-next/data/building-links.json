@@ -1,0 +1,20 @@
+{
+  "note": "건물 사이를 잇는 실내 통로. 확인된 것만 넣는다. px는 학교 도면 그림에서 복도가 끝나는 자리(통로의 정확한 자리는 추정)",
+  "links": [
+    { "id": "b2-3-b3-1", "status": "verified", "sameHeight": true, "wheelchair": "yes", "checked": "2026-12-23",
+      "source": "사용자 확인: 2호관 3층과 3호관 1층은 같은 높이이고, 2304 옆 계단을 사이에 두고 3101 쪽과 이어진다. 통로에 문턱이 없다. 학교 층별 도면의 글도 같다: 2호관 3층 '[3호관] 1층과 연결', 3호관 1층 '[2호관] 3층과 연결'",
+      "drawing": "학교 홈페이지 층별 도면(moduro/data/floorplans/b02-3F.png, b03-1F.png)",
+      "todo": "통로의 폭과 문이 있는지",
+      "a": { "building": "b2", "floor": 3, "px": [2982, 274] }, "b": { "building": "b3", "floor": 1, "px": [14, 274], "stair": "stair-1" } },
+    { "id": "b2-4-b3-2", "status": "verified", "sameHeight": true, "wheelchair": "unknown", "checked": "2026-12-23",
+      "source": "사용자 확인: 실제로 이어져 있다. 학교 층별 도면의 글도 같다: 2호관 4층 '[3호관] 2층과 연결', 3호관 2층 '[2호관] 4층과 연결'",
+      "drawing": "학교 홈페이지 층별 도면(moduro/data/floorplans/b02-4F.png, b03-2F.png)",
+      "todo": "문과 문턱이 있는지",
+      "a": { "building": "b2", "floor": 4, "px": [2982, 274] }, "b": { "building": "b3", "floor": 2, "px": [28, 274], "stair": "stair-1" } },
+    { "id": "b2-5-b3-3", "status": "verified", "sameHeight": true, "wheelchair": "unknown", "checked": "2026-12-23",
+      "source": "사용자 확인: 실제로 이어져 있다. 학교 층별 도면의 글도 같다: 2호관 5층 '[3호관] 3층과 연결', 3호관 3층 '[2호관] 5층과 연결'. 3호관 3층 도면에는 2호관 쪽 끝에 양쪽으로 여는 문이 그려져 있다",
+      "drawing": "학교 홈페이지 층별 도면(moduro/data/floorplans/b02-5F.png, b03-3F.png)",
+      "todo": "문턱이 있는지. 2호관 5층 도면에는 통로 쪽 문이 그려져 있지 않아 복도 끝으로 추정",
+      "a": { "building": "b2", "floor": 5, "px": [2980, 372] }, "b": { "building": "b3", "floor": 3, "px": [20, 213], "stair": "stair-1" } }
+  ]
+}

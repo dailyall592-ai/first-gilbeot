@@ -1,4 +1,4 @@
-import type { FloorPlan, Graph, GEdge, GNode, Here, Incidents, Leg, Mode, Pt, Route, Step, Building } from '../types'
+import type { FloorPlan, Graph, GEdge, GNode, Here, Incidents, Leg, Join, Mode, Pt, Route, Step, Building } from '../types'
 import { angDiff, bearing, dist, project } from '../utils/geo'
 
 export const OUT = 'out'
@@ -11,7 +11,7 @@ const FLOOR_M = 4
 export interface RawGraph { nodes: Record<string, number[]>; edges: { id: string; a: string; b: string; kind: string; status: string; wheelchair: string }[] }
 
 /** 야외 보행 그래프와 층별 도면을 하나의 그래프로 묶는다. 방 안을 지나는 구간은 만들지 않는다. */
-export function buildGraph(raw: RawGraph, buildings: Building[], plans: FloorPlan[]): Graph {
+export function buildGraph(raw: RawGraph, buildings: Building[], plans: FloorPlan[], joins: Join[] = []): Graph {
   const nodes = new Map<string, GNode>(), adj = new Map<string, GEdge[]>(), edges: GEdge[] = []
   const node = (id: string, at: Pt, level: string) => { if (!nodes.has(id)) { nodes.set(id, { id, at, level }); adj.set(id, []) } return id }
   const link = (e: Omit<GEdge, 'len'> & { len?: number }) => { const g = { ...e, len: e.len ?? dist(nodes.get(e.a)!.at, nodes.get(e.b)!.at) }; edges.push(g); adj.get(g.a)!.push(g); adj.get(g.b)!.push(g) }
@@ -35,9 +35,12 @@ export function buildGraph(raw: RawGraph, buildings: Building[], plans: FloorPla
       const id = `${L}/in:${e.id}`; attach(id, e.door ?? e.at, 'corridor')
       if (nodes.has(id)) link({ id: `door:${e.id}`, a: e.id, b: id, kind: 'entrance', status: p.status, wheelchair: 'unknown', len: e.door ? Math.max(1, dist(e.at, e.door)) : 1 })
     })
+    joins.forEach(j => { if (j.a === L) attach(`${L}/j:${j.id}`, j.pa, 'corridor'); if (j.b === L) attach(`${L}/j:${j.id}`, j.pb, 'corridor') })
     segs.forEach(s => { s.on.sort((x, y) => x.t - y.t); s.on.forEach((n, i) => { const m = s.on[i + 1]; if (m && m.id !== n.id) link({ id: `${L}#${s.key}.${i}`, a: n.id, b: m.id, kind: 'corridor', status: p.status, wheelchair: 'unknown', ...(s.thru ? { thru: s.thru } : {}) }) }) })
   }
   for (const [k, l] of shafts) { l.sort((a, b) => a.f - b.f); l.forEach((n, i) => { const m = l[i + 1]; if (m && nodes.has(n.id) && nodes.has(m.id)) link({ id: `${k}:${n.f}-${m.f}`, a: n.id, b: m.id, kind: n.type, status: n.status, wheelchair: n.type === 'elevator' ? 'unknown' : 'no', shaft: k, len: (m.f - n.f) * FLOOR_M }) }) }
+  // 확인된 건물 사이 통로
+  for (const j of joins) { const a = `${j.a}/j:${j.id}`, b = `${j.b}/j:${j.id}`; if (nodes.has(a) && nodes.has(b)) link({ id: `join:${j.id}`, a, b, kind: 'join', status: j.status, wheelchair: j.wheelchair, len: Math.max(1, dist(j.pa, j.pb)) }) }
   return { nodes, adj, edges }
 }
 
@@ -80,6 +83,8 @@ export function findRoute(g: Graph, from: { at: Pt; level: string }, goals: stri
   const goalSet = new Set(goals.filter(x => g.nodes.has(x))); if (!goalSet.size) return null
   // 출발·도착 건물이 아닌 건물은 통과하지 않는다. 현장 확인(verified)된 실내 통로만 예외
   const own = new Set([from.level, ...[...goalSet].map(i => g.nodes.get(i)!.level)].map(l => l.split(':')[0]))
+  // 확인된 통로로 바로 이어진 옆 건물은 그 층만 지나갈 수 있다(예: 3호관 1층 입구 → 2호관 3층). 옆 건물의 계단이나 다른 층은 쓰지 않는다
+  const next = new Set(g.edges.filter(e => e.kind === 'join' && e.status === 'verified').flatMap(e => { const [a, b] = [e.a, e.b].map(x => g.nodes.get(x)!.level), A = own.has(a.split(':')[0]), B = own.has(b.split(':')[0]); return [...(A && !B ? [b] : []), ...(B && !A ? [a] : [])] }))
   const vmax = Math.max(o.speed ?? SPEED[o.mode], 1), gp = [...goalSet].map(i => g.nodes.get(i)!.at), h = (p: Pt) => Math.min(...gp.map(q => dist(p, q))) / vmax
   type S = { id: string; e?: GEdge; c: number; f: number; p?: S; at: Pt }
   const open: S[] = [], done = new Map<string, number>()
@@ -92,7 +97,7 @@ export function findRoute(g: Graph, from: { at: Pt; level: string }, goals: stri
     if (goalSet.has(cur.id)) return assemble(g, cur, starts, o)
     if ((done.get(key) ?? 1e9) <= cur.c) continue
     done.set(key, cur.c)
-    for (const e of g.adj.get(cur.id)!) { if (!usable(e, o)) continue; const to = e.a === cur.id ? e.b : e.a, n = g.nodes.get(to)!; if (n.level !== OUT && e.status !== 'verified' && !own.has(n.level.split(':')[0])) continue; const c = cur.c + cost(e, o, cur.e); open.push({ id: to, e, c, f: c + h(n.at), p: cur, at: n.at }) }
+    for (const e of g.adj.get(cur.id)!) { if (!usable(e, o)) continue; const to = e.a === cur.id ? e.b : e.a, n = g.nodes.get(to)!; if (n.level !== OUT && (e.status !== 'verified' || e.kind === 'join') && !own.has(n.level.split(':')[0]) && (e.shaft || !next.has(n.level))) continue; const c = cur.c + cost(e, o, cur.e); open.push({ id: to, e, c, f: c + h(n.at), p: cur, at: n.at }) }
   }
   return null
   function assemble(g: Graph, end: S, st: S, o: Opt): Route {
@@ -105,7 +110,7 @@ export function findRoute(g: Graph, from: { at: Pt; level: string }, goals: stri
       if (e.shaft && e.kind === 'stair') stairs++
       if (e.wheelchair === 'unknown') unk += e.len
       if (e.status === 'demo') demo = true
-      pts.push({ at: n.at, level: n.level, cum, kind: e.shaft ? e.kind : e.kind === 'entrance' ? 'entrance' : 'walk', status: e.status }); prev = e
+      pts.push({ at: n.at, level: n.level, cum, kind: e.shaft ? e.kind : e.kind === 'entrance' || e.kind === 'join' ? e.kind : 'walk', status: e.status }); prev = e
     }
     return { pts, length: cum, seconds: end.c, wait, stairs, elevators: [...el], unknownAccess: unk, demo, edges: chain.slice(1).map(c => c.e!.id), thru: [...new Set(chain.slice(1).flatMap(c => c.e!.thru && !goals.some(x => x.endsWith('/r:' + c.e!.thru)) ? [c.e!.thru] : []))], steps: makeSteps(pts) }
   }
@@ -118,6 +123,7 @@ export function makeSteps(pts: Leg[]): Step[] {
   for (let i = 1; i < pts.length; i++) {
     const p = pts[i], q = pts[i - 1]
     if (p.kind === 'elevator' || p.kind === 'stair') { const prev = s[s.length - 1], f = +p.level.split(':')[1]; if (prev.type === p.kind && prev.at >= last) prev.floor = f; else push({ type: p.kind, at: q.cum, floor: f }); last = prev.at; continue }
+    if (p.kind === 'join') { const [b, f] = p.level.split(':'); push({ type: 'join', at: q.cum, floor: +f, name: b }); push({ type: 'straight', at: p.cum }); continue }
     if (p.kind === 'entrance') { push({ type: p.level === OUT ? 'exit' : 'enter', at: q.cum }); continue }
     const n = pts[i + 1]
     if (n && n.kind === 'walk' && n.level === p.level && dist(q.at, p.at) > .4 && dist(p.at, n.at) > .4) {

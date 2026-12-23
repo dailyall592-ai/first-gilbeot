@@ -14,7 +14,7 @@ export interface Note { id: number; text: string; kind: 'info' | 'warn' | 'ok'; 
 export interface Trip { d: number; playing: boolean; rate: number }
 interface S {
   user: string | null; per: Record<string, PerUser>; page: Page; lang: Lang
-  prefs: { voice: boolean; vrate: number; big: boolean; contrast: boolean; dark: boolean; reduce: boolean }
+  prefs: { voice: boolean; vrate: number; big: boolean; contrast: boolean; dark: boolean; reduce: boolean; glass?: boolean }
   clock: { virtual: boolean; min: number }; tick: number
   view: View; sel: { b: string | null; f: number | null; r: string | null }; fit: number
   here: Here; dest: string | null; world: World; ov: Overrides; demo: boolean
@@ -151,7 +151,7 @@ export function departure(s = get()) {
   const r = s.dest === c[4] && s.route ? s.route : findRoute(s.world.graph, s.here, goalNodes(s.world, c[4]).nodes, opt(s)); if (!r) return { c, r: null, leave: 0, mins: 0, arrive: 0 }
   const mins = Math.ceil(r.seconds / 60); return { c, r, mins, leave: c[1] - mins - per(s).margin, arrive: now(s) + mins }
 }
-export const stepText = (st: { type: string; dist: number; floor?: number }) => T(st.type, { d: Math.max(1, Math.round(st.dist)), f: st.floor ?? '' })
+export const stepText = (st: { type: string; dist: number; floor?: number; name?: string }) => T(st.type, { d: Math.max(1, Math.round(st.dist)), f: st.floor ?? '', b: st.name ? bName(st.name) : '' })
 let lastStep = ''
 function announceStep(force = false) { const s = get(); if (!s.trip || !s.route) return; const st = s.route.steps.filter(x => x.at <= s.trip!.d + 3).pop()!; const k = `${st.type}${st.at}`; if (force || k !== lastStep) { lastStep = k; if (st.type !== 'arrive') say(stepText(st)) } }
 function follow() { const s = get(), p = pos(s); if (p.level === OUT) { if (s.sel.f != null) set({ sel: { b: null, f: null, r: null } }) } else { const [b, f] = p.level.split(':'); if (s.sel.b !== b || s.sel.f !== +f) set({ sel: { b, f: +f, r: s.dest?.startsWith('r:') && s.world.rooms.get(s.dest.slice(2))?.plan.floor === +f ? s.dest.slice(2) : null } }) } }

@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "data": "node scripts/build-data.mjs && node scripts/build-school.mjs",
+    "data": "node scripts/build-data.mjs && node scripts/build-school.mjs && node scripts/build-terrain.mjs",
     "dev": "npm run data && vite --host",
     "build": "npm run data && tsc --noEmit && vite build",
     "build:single": "npm run data && SINGLE=1 vite build --outDir dist-single",

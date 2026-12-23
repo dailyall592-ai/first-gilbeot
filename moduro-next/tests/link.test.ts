@@ -1,0 +1,22 @@
+import { describe, expect, it } from 'vitest'
+import { findRoute, NO_INCIDENT, OUT } from '../src/navigation/graph'
+import { EMPTY, goalNodes, makeWorld } from '../src/services/data'
+import type { Mode, Pt } from '../src/types'
+import { centroid, dist, inside } from '../src/utils/geo'
+const w = makeWorld(EMPTY, true), at = (id: string) => w.graph.nodes.get(goalNodes(w, 'r:' + id).nodes[0])!
+const go = (a: string, b: string, mode: Mode = 'walk') => findRoute(w.graph, a === 'gate' ? w.graph.nodes.get('gate')! : at(a), goalNodes(w, 'r:' + b).nodes, { mode, inc: NO_INCIDENT })
+const plan = (b: string, f: number) => w.plans.find(p => p.building === b && p.floor === f)!
+describe('2호관 3층 = 3호관 1층', () => {
+  it('2304에서 3101까지 계단과 바깥길 없이 간다', () => { for (const m of ['walk', 'wheel'] as Mode[]) { const r = go('2304', '3101', m)!; expect(r).not.toBeNull(); expect(r.stairs).toBe(0); expect(r.pts.some(p => p.level === OUT)).toBe(false); expect([...new Set(r.pts.map(p => p.level))]).toEqual(['b2:3', 'b3:1']); expect(r.length).toBeLessThan(45); expect(r.steps.filter(s => s.type === 'join')).toHaveLength(1); console.log('2304→3101', r.length.toFixed(1) + 'm') } })
+  it('돌아오는 길도 같은 길이다', () => expect(go('3101', '2304')!.length).toBeCloseTo(go('2304', '3101')!.length, 1))
+  it('2304 옆에 3호관 계단이 있다', () => { const st = plan('b3', 1).verticals.find(v => v.id === 'stair-1')!, d = (id: string) => dist(centroid(w.rooms.get(id)!.room.poly), st.at); expect(plan('b2', 3).exits![0].stair).toBeTruthy(); for (const x of plan('b2', 3).rooms.filter(r => r.no && !['2304'].includes(r.no))) expect(d('2304'), x.id).toBeLessThan(d(x.id)); expect(dist(at('2304').at, st.at)).toBeLessThan(12) })
+  it('2호관 3층 방이 3호관 1층 방이나 계단과 겹치지 않는다', () => { const A = plan('b2', 3), c = plan('b3', 1).rooms.map(r => centroid(r.poly)); const mid = centroid(A.rooms.flatMap(r => [centroid(r.poly)]) as Pt[]); expect(mid).toBeTruthy(); for (const q of c) for (const r of A.rooms) expect(dist(q, centroid(r.poly)), r.id).toBeGreaterThan(4) })
+  it('2호관 위층 벽이 아래층 벽과 겹친다(축척 확인)', () => { const e = (id: string) => w.rooms.get(id)!.room.poly; expect(dist(e('2304')[2], e('2204')[2])).toBeLessThan(2.5); expect(dist(e('2302')[2], e('2203')[2])).toBeLessThan(2.5) })
+  it('계단 없이 2호관 3층은 갈 수 있고 4층은 여전히 갈 수 없다', () => { const r = go('gate', '2304', 'nostairs')!; expect(r).not.toBeNull(); expect(r.stairs).toBe(0); expect(r.pts.some(p => p.level === 'b3:1')).toBe(true); expect(go('gate', '2404', 'nostairs')).toBeNull(); expect(go('gate', '3203', 'nostairs')).toBeNull() })
+  it('2호관 4층 = 3호관 2층, 2호관 5층 = 3호관 3층도 계단 없이 이어진다', () => { for (const [a, b, l] of [['2404', '3201', ['b2:4', 'b3:2']], ['2501-1', '3301', ['b2:5', 'b3:3']]] as [string, string, string[]][]) { const r = go(a, b, 'nostairs')!, q = go(b, a, 'nostairs')!; expect(r, a).not.toBeNull(); expect(r.stairs).toBe(0); expect([...new Set(r.pts.map(p => p.level))]).toEqual(l); expect(q.length).toBeCloseTo(r.length, 1); console.log(a, b, r.length.toFixed(1) + 'm') } })
+  it('통로는 확인된 세 곳뿐이고 길이가 짧다', () => { const j = w.graph.edges.filter(e => e.kind === 'join'); expect(j.map(e => e.id).sort()).toEqual(['join:b2-3-b3-1', 'join:b2-4-b3-2', 'join:b2-5-b3-3']); for (const e of j) { expect(e.len, e.id).toBeLessThan(8); console.log(e.id, e.len.toFixed(1) + 'm') } })
+  it('통로가 두 건물의 방이나 닫힌 공간, 계단을 뚫지 않는다', () => { const bad: string[] = []; for (const [b, f, c, g] of [['b2', 3, 'b3', 1], ['b2', 4, 'b3', 2], ['b2', 5, 'b3', 3]] as [string, number, string, number][]) { const A = plan(b, f), B = plan(c, g), q = A.exits![0].at, p = B.exits![0].at; for (const P of [A, B]) for (const [n, l] of [...P.rooms.map(r => [r.id, r.poly]), ...(P.blocks ?? []).map((l, i) => ['닫힌 곳 ' + i, l]), ...P.verticals.map(v => [v.id, v.poly!])] as [string, Pt[]][]) for (let k = 0; k <= 1; k += .05) if (inside([p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k], l)) { bad.push(`${b}:${f} ${P.building} ${n} ${k.toFixed(2)}`); break } } expect(bad).toEqual([]) })
+  it('옆 건물의 계단은 쓰지 않는다', () => { for (const [id, b] of [['2404', 'b3'], ['2501-1', 'b3'], ['3203', 'b2'], ['3301', 'b2']]) expect(go('gate', id)!.pts.some(p => p.kind === 'stair' && p.level.startsWith(b + ':')), id).toBe(false) })
+  it('관계없는 길은 2호관, 3호관을 지나가지 않는다', () => { for (const id of ['1106', '303', '9301']) expect(go('gate', id)!.pts.some(p => /^b[23]:/.test(p.level))).toBe(false) })
+  it('실내를 끄면 통로도 없다', () => expect(makeWorld(EMPTY, false).graph.edges.some(e => e.kind === 'join')).toBe(false))
+})

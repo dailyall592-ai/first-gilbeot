@@ -1,4 +1,4 @@
-import type { Building, FloorPlan, Graph, L4, Lang, Place, Pt, Room } from '../types'
+import type { Building, FloorPlan, Graph, Join, L4, Lang, Place, Pt, Room } from '../types'
 import campus from '../../data/generated/campus.json'
 import raw from '../../data/generated/navigation-graph.json'
 import school from '../../data/generated/school-plans.json'
@@ -47,7 +47,7 @@ export function makeWorld(o: Overrides, indoor: boolean): World {
   const buildings = (campus.buildings as unknown as Building[]).map(b => ({ ...b, ...o.buildings[b.id], entrances: b.entrances.map(e => ({ ...e, at: (nodes[e.id] ?? e.at) as Pt, ...(moved[e.id] && links[e.id] ? { node: links[e.id].node, door: links[e.id].door } : {}) })) }))
   const plans = [...o.plans, ...used.map(p => ({ ...p, rooms: p.rooms.map(r => GIVEN[r.id] ? { ...r, name: GIVEN[r.id], kw: `${r.kw ?? ''} ${r.name[0]}` } : inLang(r)) }))]
   const rg = { nodes, edges: raw.edges.map(e => ({ ...e, ...(moved[e.b] && links[e.b] ? { a: links[e.b].node } : moved[e.a] && links[e.a] ? { b: links[e.a].node } : {}), wheelchair: o.wheelchair[e.id] ?? e.wheelchair, status: o.closed.includes(e.id) ? 'unknown' : e.status })) }
-  const graph = buildGraph(rg, buildings, plans), rooms = new Map<string, { room: Room; plan: FloorPlan }>()
+  const graph = buildGraph(rg, buildings, plans, used.length ? school.joins as unknown as Join[] : []), rooms = new Map<string, { room: Room; plan: FloorPlan }>()
   plans.forEach(p => p.rooms.forEach(r => rooms.set(r.id, { room: r, plan: p })))
   const bn = (id: string) => buildings.find(b => b.id === id)!
   const places: Place[] = [

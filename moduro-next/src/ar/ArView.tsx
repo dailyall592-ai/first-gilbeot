@@ -1,3 +1,4 @@
+import { useTer } from '../terrain/store'
 import { useEffect, useRef, useState, lazy, Suspense } from 'react'
 import { act, get, hm, now, pName, pos, repeat, stepText, T, useApp, where, notify } from '../stores/app'
 import { along, lv, nextStep } from '../navigation/graph'
@@ -35,14 +36,14 @@ export default function ArView() {
       const w = c.clientWidth, h = c.clientHeight, dp = Math.min(2, devicePixelRatio); if (c.width !== Math.round(w * dp)) { c.width = Math.round(w * dp); c.height = Math.round(h * dp) }
       const x = c.getContext('2d')!; x.setTransform(dp, 0, 0, dp, 0, 0); x.clearRect(0, 0, w, h); if (!a.route || !a.trip) return
       const P = pos(a), look = along(a.route, Math.min(a.route.length, a.trip.d + 1.6)), V = arView.cur, target = stream.current && sensor.current.raw != null ? sensor.current.raw + sensor.current.off : look.level === P.level ? look.heading : P.heading ?? 0
-      V.heading = (V.heading + angDiff(V.heading, target) * .09 + 360) % 360; const jump = dist(V.at, P.at) > 12; V.at = jump ? P.at : [V.at[0] + (P.at[0] - V.at[0]) * .25, V.at[1] + (P.at[1] - V.at[1]) * .25]
+      V.heading = (V.heading + angDiff(V.heading, target) * Math.min(.36, .09 * arView.boost) + 360) % 360; const jump = dist(V.at, P.at) > 12; V.at = jump ? P.at : [V.at[0] + (P.at[0] - V.at[0]) * .25, V.at[1] + (P.at[1] - V.at[1]) * .25]
       // 실제 경로 점을 바닥(z=0)에 투영해 띠와 화살표를 그린다
       const pts: { p: Pt; d: number }[] = []; for (let d = a.trip.d + 1.2; d < Math.min(a.route.length, a.trip.d + 34); d += .5) { const q = along(a.route, d); if (q.level !== P.level) break; if (!pts.length || dist(pts[pts.length - 1].p, q.at) > .05) pts.push({ p: q.at, d }) }
       const side = (i: number, o: number): Pt => { const u = pts[Math.max(0, i - 1)].p, v = pts[Math.min(pts.length - 1, i + 1)].p, l = dist(u, v) || 1; return [pts[i].p[0] + (v[1] - u[1]) / l * o, pts[i].p[1] - (v[0] - u[0]) / l * o] }
-      const hw = P.level === 'out' ? .95 : .55, L: number[][] = [], Rr: number[][] = []
+      const hw = P.level === 'out' ? useTer.getState().on ? .7 : .95 : .55, L: number[][] = [], Rr: number[][] = []
       pts.forEach((_, i) => { const l = toScreen(side(i, -hw), 0, w, h), r = toScreen(side(i, hw), 0, w, h); if (l && r) { L.push(l); Rr.push(r) } })
       if (L.length > 1) {
-        const g = x.createLinearGradient(0, h, 0, L[L.length - 1][1]); g.addColorStop(0, 'rgba(0,229,255,.62)'); g.addColorStop(1, 'rgba(0,217,217,.12)')
+        const g = x.createLinearGradient(0, h, 0, L[L.length - 1][1]); g.addColorStop(0, useTer.getState().on && P.level === 'out' ? 'rgba(0,205,235,.3)' : 'rgba(0,229,255,.62)'); g.addColorStop(1, 'rgba(0,217,217,.12)')
         x.beginPath(); L.forEach((q, i) => i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1])); [...Rr].reverse().forEach(q => x.lineTo(q[0], q[1])); x.closePath(); x.fillStyle = g; x.fill()
         x.shadowColor = '#00E5FF'; x.shadowBlur = 12; x.strokeStyle = 'rgba(0,229,255,.95)'; x.lineWidth = 3; for (const E of [L, Rr]) { x.beginPath(); E.forEach((q, i) => i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1])); x.stroke() } x.shadowBlur = 0
         const gap = 5, ph = still ? 0 : (t / 420) % gap
